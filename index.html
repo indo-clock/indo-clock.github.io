@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indonesia bankruptcy Doomsday Clock</title>
+<meta name="claude:search" content="An interactive Doomsday Clock that scores Indonesia's risk of state bankruptcy for every year from 1945 to today, where doomsday means default. People scrub through history, re-weight ecological, social, economic and governance factors, compare presidents and crisis countries such as Sri Lanka and Venezuela, scan the news for new signals and generate analytical reports. Dark clock face with a vermilion danger sector, timeline charts and scorecards; a country risk dashboard and early-warning model.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&family=Oxanium:wght@300;400;600&family=Anton&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#14110f;--bg2:#1d1916;--bg3:#27211d;--ink:#f1eae1;--mute:#ab9f94;--line:#3a322c;--acc:#ff4a1c;--eco:#7bb07a;--soc:#e08a6c;--econ:#e9d3a0;--gov:#93aee0;--ok:#7bb07a;--warn:#e9c46a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:22px;font-weight:600}
+p{margin:0 0 1em;max-width:70ch}
+a{color:var(--ink);text-decoration-color:var(--acc);text-underline-offset:3px}
+small,.s{font-size:13px;color:var(--mute)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);border-top:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+pre,.scroll{overflow-x:auto}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--bg3);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--mute)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#140804;font-weight:700}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+select,input[type=number],input[type=text],textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 10px;font-size:16px}
+textarea{width:100%;min-height:180px;color:var(--ink);font:13px/1.4 ui-monospace,monospace}
+input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
+label{display:block}
+label select,label input[type=number]{width:100%;display:block;margin-top:4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+/* hero */
+#hero{border-top:0;padding-top:20px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:8px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+#clock{width:100%;max-width:560px;display:block;margin:0 auto}
+#clock .hand{transition:transform .6s cubic-bezier(.3,.7,.3,1)}
+@media(prefers-reduced-motion:reduce){#clock .hand{transition:none}}
+.yr{font:800 clamp(64px,10vw,120px)/0.9 "Sofia Sans Condensed",sans-serif;letter-spacing:-.02em}
+.mins{font:800 clamp(28px,4vw,44px)/1 "Sofia Sans Condensed",sans-serif;color:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.kpis b{display:block;font:800 28px/1 "Sofia Sans Condensed",sans-serif}
+.pb{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.bar{height:12px;background:var(--bg3);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.ctl input[type=range]{flex:1 1 260px}
+.flag{display:inline-block;background:var(--acc);color:#140804;font-weight:700;border-radius:6px;padding:2px 8px;font-size:13px}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);background:var(--bg);border-top:1px solid var(--line);white-space:nowrap}
+nav.scroll a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--mute);font-size:15px}
+nav.scroll a:hover{color:var(--ink);background:var(--bg3)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+svg text{fill:var(--mute);font:12px "Instrument Sans",sans-serif}
+.chart{width:100%;display:block;touch-action:pan-y}
+.chip{display:inline-block;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:600;color:#140804}
+.lst{list-style:none;padding:0;margin:0}
+.lst li{padding:12px 0;border-bottom:1px solid var(--line)}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px}
+.alt .card{background:var(--bg)}
+.big{font:800 clamp(36px,5vw,56px)/1 "Sofia Sans Condensed",sans-serif}
+.hm{border-collapse:separate;border-spacing:2px;font-size:12px;width:auto}
+.hm td,.hm th{padding:0;border:0;width:26px;height:26px;text-align:center}
+.hm th{color:var(--mute);font-weight:500;white-space:nowrap}
+.hm th.r{text-align:right;padding-right:6px}
+.hm th.c{height:150px;vertical-align:bottom}
+.hm th.c span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg)}
+.rep{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,32px);white-space:pre-wrap;font-size:16px;line-height:1.6;max-height:640px;overflow:auto}
+.rec{border-left:3px solid var(--acc);padding:4px 0 4px 14px;margin:14px 0}
+.g{color:var(--ok)}.a{color:var(--warn)}.r{color:var(--acc)}
+.tog{display:flex;gap:10px;align-items:center;min-height:44px}
+.tog input{width:22px;height:22px;accent-color:var(--acc)}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis b{font-size:22px}}
+
+/* ---------- Liquid glass theme (matches the Extinction clock page) ---------- */
+:root{--bg:#0b0b0d;--bg2:rgba(255,255,255,.05);--bg3:rgba(255,255,255,.09);--ink:#f2f1ea;--mute:#a7a29b;--line:rgba(242,241,234,.14);--acc:#ff5a4a;--card:rgba(255,255,255,.07);--card-b:rgba(255,255,255,.2);--shadow:0 10px 30px rgba(0,0,0,.45);--display:'Space Grotesk',Inter,system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace}
+body{font:400 15.5px/1.55 Inter,system-ui,sans-serif;background:radial-gradient(1100px 620px at 10% -8%,rgba(255,74,48,.16),transparent 60%),radial-gradient(900px 600px at 100% 30%,rgba(61,120,255,.10),transparent 60%),radial-gradient(900px 700px at 0% 85%,rgba(255,90,74,.08),transparent 60%),var(--bg);background-attachment:fixed}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.01em}
+h3{font-weight:500}
+.yr,.mins,.big,.kpis b{font-family:Oxanium,var(--display);font-weight:400}
+.yr{font-weight:300;letter-spacing:0}
+.num,.kpis b,td.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.band{border-top:0}
+.alt{background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0))}
+#hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 120% at 85% 0%,rgba(255,74,48,.22),transparent 60%),radial-gradient(ellipse 50% 90% at 0% 100%,rgba(61,120,255,.16),transparent 60%),#0b0b0d;border-bottom:1px solid var(--line)}
+#hero::after{content:"";position:absolute;left:0;right:0;top:0;height:35%;background:linear-gradient(180deg,transparent,rgba(255,120,100,.06),transparent);animation:scan 7s linear infinite;pointer-events:none}
+@keyframes scan{from{transform:translateY(-100%)}to{transform:translateY(300%)}}
+@media(prefers-reduced-motion:reduce){#hero::after{display:none}}
+#hero .wrap{position:relative;z-index:1}
+#headline{font-family:Anton,'Arial Narrow',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(34px,6.4vw,88px);line-height:1.02;text-align:center;margin:18px auto 20px;max-width:none;background:linear-gradient(180deg,#fff 30%,#f2c9c0);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 30px rgba(255,74,48,.18)}
+.card,.rep,.kpis>div{border-radius:22px;background:linear-gradient(145deg,var(--card-b),var(--card) 45%,var(--card));border:1px solid var(--card-b);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 var(--card-b),var(--shadow)}
+.alt .card{background:linear-gradient(145deg,var(--card-b),var(--card) 45%,var(--card))}
+.card{padding:18px 20px}
+.kpis>div{padding:12px 14px;border-radius:16px;background:var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+nav.scroll{gap:2px;margin:14px auto;width:max-content;max-width:calc(100% - 24px);padding:4px;border-radius:999px;border:1px solid var(--card-b);background:rgba(20,20,24,.55);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 0 var(--card-b),var(--shadow);overflow-x:auto;scrollbar-width:none}
+@media(min-width:900px){nav.scroll{top:10px}}
+nav.scroll a{font:500 13px var(--display);letter-spacing:.03em;border-radius:999px;padding:9px 14px;border:1px solid transparent;transition:background .25s,box-shadow .25s}
+nav.scroll a:hover{background:linear-gradient(180deg,var(--card-b),var(--card));border-color:var(--card-b);box-shadow:inset 0 1px 1px var(--card-b)}
+button{font:500 13.5px var(--display);letter-spacing:.03em;border-radius:999px;padding:0 18px;border:1px solid var(--card-b);background:linear-gradient(180deg,var(--card-b),var(--card));box-shadow:inset 0 1px 0 var(--card-b);transition:transform .2s cubic-bezier(.3,1.4,.5,1),background .2s}
+button:hover:not(:disabled){transform:translateY(-1px);border-color:rgba(255,255,255,.4)}
+button:active:not(:disabled){transform:scale(.97)}
+button.pri{color:#fff;border-color:rgba(255,255,255,.4);background:linear-gradient(180deg,#ff8a7a,#ff4a3a 60%,#d9301f);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 16px rgba(255,74,58,.35)}
+select,input[type=number],input[type=text],textarea{background:var(--card);border:1px solid var(--line);border-radius:12px}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:28px;min-height:28px}
+input[type=range]{--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(90deg,#3d9bff var(--p),rgba(242,241,234,.12) var(--p))}
+input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:rgba(255,255,255,.15)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:999px;background:#3d9bff}
+input[type=range]:focus-visible{outline:2px solid #3d9bff;outline-offset:3px;border-radius:999px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:18px;margin-top:-6px;border-radius:999px;background:linear-gradient(160deg,#fff,#dde2ea 60%,#f0f2f7);border:1px solid rgba(255,255,255,.8);box-shadow:0 3px 8px rgba(0,0,0,.35)}
+input[type=range]::-moz-range-thumb{width:27px;height:17px;border-radius:999px;background:#eceff5;border:1px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.bar{height:10px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.bar i{border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.flag{border-radius:999px;padding:3px 10px;color:#fff;background:linear-gradient(180deg,#ff8a7a,#e0301f)}
+table{font-size:14.5px}
+th{font:600 12px var(--display);letter-spacing:.06em;text-transform:uppercase}
+.rec{border-left-color:var(--acc)}
+svg text{font-family:Inter,sans-serif}
+
+.st{display:inline-flex;align-items:center;gap:7px;font:700 13px var(--display);letter-spacing:.04em;text-transform:uppercase;padding:5px 12px 5px 6px;border-radius:999px;border:1px solid;white-space:nowrap}
+.st i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:12px;color:#111}
+.st-clr{color:#8fe3a8;border-color:rgba(111,227,154,.5);background:rgba(111,227,154,.12)}.st-clr i{background:#6fe39a}
+.st-wat{color:#ffd166;border-color:rgba(255,209,102,.55);background:rgba(255,209,102,.13)}.st-wat i{background:#ffd166}
+.st-red{color:#fff;border-color:#ff5a4a;background:linear-gradient(180deg,#ff6b5a,#d9271a);box-shadow:0 0 0 0 rgba(255,74,58,.6);animation:pulse 2s infinite}.st-red i{background:#fff;color:#d9271a}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,74,58,.55)}70%{box-shadow:0 0 0 12px rgba(255,74,58,0)}100%{box-shadow:0 0 0 0 rgba(255,74,58,0)}}
+@media(prefers-reduced-motion:reduce){.st-red{animation:none}}
+#sig tr.row-red td{background:rgba(255,74,58,.12)}#sig tr.row-wat td{background:rgba(255,209,102,.05)}
+#sig tr td:first-child{border-left:4px solid transparent}#sig tr.row-red td:first-child{border-left-color:#ff4a3a}#sig tr.row-wat td:first-child{border-left-color:#ffd166}#sig tr.row-clr td:first-child{border-left-color:#6fe39a}
+.sigsum{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin:6px 0 18px;padding:16px 20px;border-radius:22px;background:linear-gradient(145deg,var(--card-b),var(--card) 45%,var(--card));border:1px solid var(--card-b);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.tl{display:flex;gap:10px;flex-wrap:wrap}.st.big2{font-size:17px;padding:8px 16px 8px 8px}.st.big2 i{width:26px;height:26px;font-size:15px}
+.gauge{display:inline-flex;gap:6px}.gauge b{width:34px;height:12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}.gauge b.on{background:#ff4a3a;border-color:#ff8a7a;box-shadow:0 0 10px rgba(255,74,58,.7)}
+
+.kpis>div{min-width:0;overflow:hidden}
+#kP{font-family:var(--display);font-weight:700;font-size:clamp(18px,2.1vw,24px);line-height:1.1;overflow-wrap:anywhere}
+
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}@media(max-width:1000px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.rgrid .card ul{padding-left:18px;margin:8px 0 0}.rgrid .card li{margin-bottom:6px;font-size:14.5px}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band" id="hero"><div class="wrap">
+ <h1 id="headline">Indonesia Doomsday Clock</h1>
+ <div class="hero">
+  <svg id="clock" viewBox="0 0 400 400" role="img" aria-label="Doomsday clock"></svg>
+  <div>
+   <div class="yr" id="yr">2026</div>
+   <div class="mins" id="mins">—</div>
+   <p class="s" id="mv" style="margin:8px 0 0"></p>
+   <p class="s" id="unc" style="margin:4px 0 0"></p>
+   <div id="flag" style="margin-top:8px"></div>
+   <div class="kpis">
+    <div><b id="kR">—</b><span class="s">risk score, 0–100</span></div>
+    <div><b id="kD">—</b><span class="s" id="kDl">change over 5 years</span></div>
+    <div><b id="kP">—</b><span class="s" id="kPl">president</span></div>
+   </div>
+   <div id="pbars"></div>
+   <p class="s" id="drv" style="margin-top:12px"></p>
+  </div>
+ </div>
+ <div class="ctl">
+  <button id="play" aria-label="Play history">Play 1945–2030</button>
+  <input type="range" id="year" min="1945" max="2030" value="2026" aria-label="Year">
+  <button id="now">Today</button>
+  <label for="scen" class="s" style="display:flex;gap:8px;align-items:center">Projection<select id="scen"><option value="reform">Reform</option><option value="base">Baseline</option><option value="crisis">Crisis</option></select></label>
+ </div>
+</div></section>
+<nav class="scroll" aria-label="Sections">
+ <a href="#signals">Warning signals</a><a href="#survive">Survival guide</a><a href="#timeline">Timeline</a><a href="#weights">Model weights</a><a href="#drivers">Drivers</a><a href="#corr">Correlations</a><a href="#presidents">Presidents</a><a href="#spending">Spending</a><a href="#compare">Comparisons</a><a href="#news">News monitor</a><a href="#remedies">Remedies</a><a href="#nextpres">Next president</a><a href="#leaders">Choosing leaders</a><a href="#scorecard">Official scorecard</a><a href="#method">Method and data</a>
+</nav>
+
+<section class="band" id="signals"><div class="wrap">
+ <h2>Early-warning signals, mid-December 2026</h2>
+ <p class="s">Indonesia’s past crises showed several of these at once, so the tool flags a crisis pattern when three or more are red together. Status reflects data gathered in mid-December 2026 and is not updated automatically.</p>
+ <div id="sigs" class="sigsum"></div>
+ <div class="scroll"><table class="stack" id="sig"><thead><tr><th>Status</th><th>Signal</th><th>Now</th><th>Red line</th></tr></thead><tbody></tbody></table></div>
+ 
+</div></section>
+
+<section class="band alt" id="survive"><div class="wrap">
+ <h2 id="svh">How to get through it</h2>
+ <p>A practical guide built on the model: when a crisis could come, which signals to watch, how households can protect themselves, and how investors have handled past crashes on the IDX. General education, not personal financial advice.</p>
+ <h3 style="margin-top:24px">When could a crisis come?</h3>
+ <p class="s">Each card shows where the clock would stand in 2030, then extends the scenario past 2030 with the same rules. “Crisis zone” means composite risk of 60 or more, as in 1966 and 1998.</p>
+ <div class="grid4" id="when" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+ <h3 style="margin-top:24px">What bankruptcy looks like in the data</h3>
+ <p class="s">The clock can only enter its last 3 minutes as fast as hard solvency data allow, and it reaches doomsday only when solvency stress hits 70 of 100, the level of Indonesia’s 1966 payment stop. Bad governance alone moves it toward doomsday but cannot finish the job. Today Indonesia’s debt, reserves and currency are far from the levels of countries that actually defaulted, which is why no scenario reaches doomsday by 2030. Solvency stress is the average 0–100 stress of government debt, debt service, deficit, reserves, external debt and currency fall. Indonesian rows are the model’s own figures; Sri Lanka from the IMF (March 2023), Ghana from Al Jazeera (20 Dec 2022).</p>
+ <div class="tw"><table id="solv"><thead><tr><th>Case</th><th>Government debt (% GDP)</th><th>Debt service (% revenue)</th><th>Deficit (% GDP)</th><th>Reserves</th><th>Currency weakening (%)</th><th>Inflation</th><th>Solvency stress</th></tr></thead><tbody></tbody></table></div>
+
+ <div class="grid2" style="margin-top:28px">
+  <div><h3>For households</h3><ol id="hhl"></ol></div>
+  <div><h3>Your crisis runway</h3>
+   <p class="s">How many months your savings last if the rupiah falls and prices rise. Values stay on this device.</p>
+   <div class="grid2" style="gap:12px">
+    <label>Monthly spending, Rp<input type="number" id="rx" min="0" step="100000"></label>
+    <label>Savings in rupiah, Rp<input type="number" id="ri" min="0" step="1000000"></label>
+    <label>Savings in dollars or gold, Rp value<input type="number" id="rf" min="0" step="1000000"></label>
+    <label>Monthly income kept in a crisis, Rp<input type="number" id="rin" min="0" step="100000"></label>
+    <label>Rupiah fall, %<input type="number" id="rd" min="0" max="90" step="5"></label>
+    <label>Price rise, %<input type="number" id="rp" min="0" max="200" step="5"></label>
+   </div>
+   <p class="big" id="rr" style="margin:16px 0 4px"></p><p class="s" id="rrn"></p>
+   <p class="s">Example values are samples; the 1998 crisis saw the rupiah fall about 80% and prices rise 58% in a year.</p>
+  </div>
+ </div>
+ <h3 style="margin-top:32px">Stocks: what past crashes teach</h3>
+ <div class="scroll"><table class="stack" id="crash"><thead><tr><th>Crash</th><th>Peak to bottom</th><th>Fall</th><th>Back to the old peak</th><th>Lesson</th></tr></thead><tbody></tbody></table></div>
+ <p class="s">IHSG levels are approximate closing values from IDX history.</p>
+ <div class="grid2" style="margin-top:24px">
+  <div><h3>Positioning by risk level</h3><p class="s">Illustrative ranges for a long-term investor; the row for the year on the clock is highlighted.</p><div class="scroll"><table id="alloc"><thead><tr><th>Risk</th><th class="num">Cash and deposits</th><th class="num">Government bonds</th><th class="num">Gold</th><th class="num">Stocks</th></tr></thead><tbody></tbody></table></div></div>
+  <div><h3>When to sell, when to buy</h3><div id="bs"></div></div>
+ </div>
+ <h3 style="margin-top:28px">Sectors in a rupiah crisis</h3>
+ <div class="grid2" id="sect"></div>
+ <p class="s" style="margin-top:18px">Use only OJK-registered brokers and products. Scams such as fake trading robots, binary options and “guaranteed return” schemes multiply during crises; check names on the OJK and Satgas PASTI lists. Bank deposits are guaranteed by LPS up to Rp 2 billion per depositor per bank, only at or below the LPS guarantee rate.</p>
+</div></section>
+
+<section class="band" id="timeline"><div class="wrap">
+ <h2 id="tlh">Eight decades of distance from doomsday, and where it leads by 2030</h2>
+ <p>Composite risk for every year since independence; the clock itself accumulates these readings year by year. Shaded bands are presidencies; red ticks mark recorded sovereign credit events. Dashed lines from 2027 are projections under three scenarios; the bold one drives the clock. Tap or click the chart to jump to a year.</p>
+ <svg class="chart" id="tl" height="320" aria-label="Risk timeline"></svg>
+ <div class="grid4" id="small" style="margin-top:22px"></div>
+ <h3 style="margin-top:28px" id="evh">Events</h3>
+ <ul class="lst" id="evs"></ul>
+</div></section>
+
+<section class="band alt" id="weights"><div class="wrap">
+ <h2>Model weights</h2>
+ <p>Each pillar’s weight sets its share of the composite. Choose a preset or set your own; the clock, charts and reports recompute at once. Your settings are remembered on this device.</p>
+ <div class="ctl" id="presets"></div>
+ <div class="grid2" style="margin-top:12px">
+  <div id="wsl"></div>
+  <div>
+   <label for="kspd">Clock speed: how hard bad years push the hands <b id="kv">8</b> <span class="s">(default 8: the 1998 default year then sits about 7 minutes from doomsday; higher values bring doomsday much sooner)</span><input type="range" id="kspd" min="3" max="15" step="1"></label>
+   <label class="tog"><input type="checkbox" id="cum" checked> Cumulative clock: starts at 11:30 pm in 1945 and only moves forward, faster in bad years</label>
+   <label class="tog"><input type="checkbox" id="gate" checked> Solvency gate: the last 3 minutes need bankruptcy-level debt, reserves and currency data, and doomsday needs the levels of Indonesia’s 1965–66 default</label>
+   <label class="tog"><input type="checkbox" id="snap"> When the cumulative clock is off, set doomsday in years with a recorded sovereign default</label>
+   <label class="tog"><input type="checkbox" id="newsadj" checked> Let scanned news adjust the latest year</label>
+   <details><summary>Switch individual indicators on or off</summary><div id="indt"></div></details>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="drivers"><div class="wrap">
+ <h2 id="drh">What drives the score</h2>
+ <p>Every indicator is scaled from 0 (no stress) to 100 (crisis level). Contribution is the share of the composite each indicator accounts for under the current weights. Quality: A official series, B reconstructed from studies, C analyst estimate or back-cast.</p>
+ <div class="scroll"><table class="stack" id="drt"><thead><tr><th>Indicator</th><th>Value</th><th>Stress</th><th class="num">Contribution</th><th>Quality</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="corr"><div class="wrap">
+ <h2>How the variables move together</h2>
+ <p>Pearson correlations of the yearly stress scores, 1945–2026 (IHSG from 1990, internet from 1995). Vermilion is positive, blue negative. Correlation shows co-movement, not cause.</p>
+ <div class="grid2">
+  <div class="scroll"><table class="hm" id="hm"></table></div>
+  <div><h3>Strongest links</h3><ul class="lst" id="pairs"></ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="presidents"><div class="wrap">
+ <h2>Presidents on the clock</h2>
+ <p>How far each president moved the clock, with handover years split by months in office (Habibie took over on 21 May 1998, so most of 1998’s crash before then is Suharto’s). Average risk and the change from the year before each presidency to its last full year. The grade judges each president from the state of the country when they took power, mostly on what they changed (75%) and partly on conditions during the term (25%), net of global shocks they did not cause.</p>
+ <div id="prs"></div>
+</div></section>
+
+<section class="band alt" id="spending"><div class="wrap">
+ <h2>The ledger of unproductive spending</h2>
+ <p>Programmes and cases that consumed public money with little or negative return. Amounts are as reported by the auditor (BPK), prosecutors or the budget; evidence grade follows the same A–C scale.</p>
+ <div class="scroll"><table class="stack" id="led"><thead><tr><th>Programme or case</th><th>Years</th><th>Money involved</th><th>Loss or concern</th><th>Type</th><th>Evidence</th></tr></thead><tbody></tbody></table></div>
+ <h3 style="margin-top:32px">Opportunity-cost calculator</h3>
+ <p>Net economic loss = spending × (return of the best alternative − return of the programme). Returns are fiscal multipliers: output gained per rupiah spent. The defaults are illustrative assumptions drawn from the multiplier literature, not measured results; change them to test your own view.</p>
+ <div class="grid4">
+  <label>Programme<select id="ocp"></select></label>
+  <label>Spending, Rp trillion<input type="number" id="ocs" min="0" step="1"></label>
+  <label>Programme multiplier<input type="number" id="ocm" step="0.05"></label>
+  <label>Alternative multiplier<input type="number" id="oca" step="0.05"></label>
+ </div>
+ <p class="big" id="ocr" style="margin:18px 0 6px"></p><p class="s" id="ocn"></p>
+</div></section>
+
+<section class="band" id="compare"><div class="wrap">
+ <h2 id="cmh">Indonesia beside countries that broke</h2>
+ <p>Each country is scored in its crisis year on the eight indicators that exist for all of them, with Indonesia’s own thresholds. The bars show stress from 0 to 100.</p>
+ <div id="cmp"></div>
+</div></section>
+
+<section class="band alt" id="news"><div class="wrap">
+ <h2>News monitor</h2>
+ <p>Stories on corruption cases, financial irregularities, market stress, unrest and ecological damage are collected and classified by pillar, direction and severity. On claude.ai, Claude searches the news on demand; on a standalone site, a free daily job reads public news feeds and sorts them with keyword rules. Stories from the last 90 days nudge the latest year’s pillar scores, each pillar by at most 10 points.</p>
+ <div class="ctl"><button class="pri" id="scan">Scan the news now</button><label class="tog"><input type="checkbox" id="auto"> Scan automatically when the tool opens and the last scan is over a day old</label></div>
+ <p class="s" id="nst" style="margin-top:8px">Connecting to the shared news store…</p>
+ <div id="nadj" class="grid4" style="margin:14px 0"></div>
+ <ul class="lst" id="nl"></ul>
+</div></section>
+
+<section class="band" id="report" hidden><div class="wrap">
+ <h2>Analytical report</h2>
+ <p>A full report for the year on the clock, written from the model. Claude can expand it into a longer narrative using the same numbers.</p>
+ <div class="ctl" style="margin-bottom:14px"><button id="rcopy">Copy</button><button id="rdl">Download</button><button class="pri" id="rai">Write extended report with Claude</button><span class="s" id="rst"></span></div>
+ <div class="rep" id="rep"></div>
+</div></section>
+
+<section class="band alt" id="remedies"><div class="wrap">
+ <h2 id="rmh">What would move the hands back</h2>
+ <p>The first set is ranked by what is pushing the score up in the year on the clock. The second is the standing agenda for each pillar. The hands never move back, but these steps slow the clock and bring the risk score down.</p>
+ <h3>Priorities for this year</h3><div id="prio" class="rgrid"></div>
+ <h3 style="margin-top:28px">Standing agenda by pillar</h3><div id="agenda" class="rgrid"></div>
+</div></section>
+
+
+<section class="band alt" id="nextpres"><div class="wrap">
+ <h2>What the next president must do to stop the clock</h2>
+ <p>The clock moves every year by an amount set by that year’s risk and governance stress. It almost stood still in 2016–2018, at about one second a year, when risk was in the low 20s and governance stress near 22. The targets below are those 2016–2018 levels, or today’s value where it is already better. Meeting most of them stops the clock. By design the hands never move back, because damage already done does not disappear; reversal shows instead as a falling risk score.</p>
+ <div class="kpis" id="npk" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
+ <div class="scroll"><table class="stack" id="npt"><thead><tr><th>Requirement</th><th>Now (2026)</th><th>Target</th><th>What it takes</th></tr></thead><tbody></tbody></table></div>
+ <p class="s" style="margin-top:12px">Targets come from the model’s own data for 2016–2018. Use the gates and scorecard below to judge whether a candidate is likely to deliver them.</p>
+</div></section>
+
+<section class="band" id="leaders"><div class="wrap">
+ <h2>A framework for choosing presidents</h2>
+ <p>Gates first: a candidate who fails any gate is out, whatever their score. Candidates who pass are scored on eight weighted criteria tied to the indicators that predict state failure. Rate a candidate below; the example ratings are sample values.</p>
+ <div class="grid2">
+  <div><h3>Gates</h3><ul class="lst" id="gates"></ul></div>
+  <div><h3>Score a candidate</h3><div id="crit"></div><p class="big" id="cscore" style="margin-top:12px"></p><p class="s" id="cband"></p></div>
+ </div>
+ <div class="card" style="margin-top:24px">
+  <h3>What the evidence says about leaders</h3>
+  <ul class="lst">
+   <li><b>Leaders matter, most when unchecked.</b> Using leaders who died in office as natural experiments, Jones and Olken find “robust evidence that leaders matter for growth”, with the strongest effects “in autocratic settings” where leaders face fewer constraints, and visible effects on monetary policy. <span class="s">Quarterly Journal of Economics 120(3), 2005.</span></li>
+   <li><b>Education and competence pay.</b> Across more than 1,000 leaders from 1875 to 2004, growth is higher under more educated leaders. <span class="s">Besley, Montalvo and Reynal-Querol, Economic Journal 121, 2011.</span></li>
+   <li><b>Watch behaviour, not promises.</b> Four warning signs of an elected leader turning authoritarian: rejecting democratic rules, denying opponents’ legitimacy, tolerating violence, and curbing civil liberties of rivals and media. <span class="s">Levitsky and Ziblatt, How Democracies Die, 2018.</span></li>
+   <li><b>Institutions outlast leaders.</b> Prosperity lasts where institutions are inclusive and power is constrained; extractive elites eventually run states down. <span class="s">Acemoglu and Robinson, Why Nations Fail, 2012.</span></li>
+   <li><b>Defaults have a pattern.</b> Debt build-ups, banking crises and currency collapses come before sovereign defaults, again and again. <span class="s">Reinhart and Rogoff, This Time Is Different, 2009.</span></li>
+   <li><b>Indonesia’s own record in this model.</b> The three B grades built or protected independent institutions: Habibie (Bank Indonesia independence 1999, free press, free elections), Megawati (KPK 2002, the 3% deficit cap in the 2003 State Finance Law, exit from the IMF programme) and Yudhoyono (first directly elected president, falling debt). The E grades combine concentrated power with costly programmes.</li>
+  </ul>
+ </div>
+
+</div></section>
+
+<section class="band alt" id="scorecard"><div class="wrap">
+ <h2 id="sch">Official performance scorecard</h2>
+ <p>Sixteen indicators with fixed green, amber and red thresholds, so that a president, finance minister or regional head is judged on the same public numbers. Green earns 2 points, amber 1, red 0, rescaled to 24 points a year. A leader’s term grade is fair to what they inherited: 75% is the change they delivered in composite risk, measured from the year they took power to their last year and net of global shocks (each point of risk reduced is worth 2.5 points, and no change scores 50); 25% is the average scorecard level during the term. Grades: A from 75, B from 60, C from 45, D from 30, otherwise E. Below: the national scorecard for the year on the clock.</p>
+ <div class="scroll"><table class="stack" id="sct"><thead><tr><th>Indicator</th><th>Value</th><th>Green</th><th>Red</th><th>Rating</th></tr></thead><tbody></tbody></table></div>
+ <p class="big" id="scs" style="margin-top:18px"></p>
+ <p>For regional heads the same rubric applies to provincial or district data: deforestation and fire area in the jurisdiction, BPK audit opinion, corruption cases, local inflation, own-source revenue, and conflict deaths. A red rating on three or more lines for two consecutive years should trigger a public review by the DPRD and the Home Affairs ministry.</p>
+</div></section>
+
+<section class="band" id="method"><div class="wrap">
+ <h2>Method and data</h2>
+ <div class="grid2">
+  <div>
+   <h3>How the score is built</h3>
+   <p>1. Each of the 58 indicators has an annual value. Gaps between known years are interpolated in a straight line; values before a series begins are back-cast from historical studies and marked quality C.</p>
+   <p>2. Each value is scaled to stress between 0 and 1 using two thresholds: the level that signals no stress and the level seen in past crises. Inflation, fire area, disaster and conflict deaths are scaled on a log axis.</p>
+   <p>3. A pillar is the weighted mean of its indicators; the composite R is the weighted mean of the pillars.</p>
+   <p>4. Each year’s own reading is 60 × (1 − R)<sup>2.2</sup> minutes to doomsday. The exponent makes the reading fall faster as stress accumulates, which matches how fast the 1965 and 1997 collapses unfolded.</p>
+   <p>5. The clock is cumulative and only moves forward, like a debt that is never forgiven. It starts at 11:30 pm in 1945. Each year it advances by k × R<sup>4</sup> × (0.5 + governance stress) minutes, with k = 8 by default, chosen so that the clock stood about 7 minutes from doomsday in 1998, the last year Indonesia actually defaulted (adjustable under Model weights). A calm, well-governed year moves it a few seconds; a crisis year with failing institutions moves it minutes (the worst possible year would move it 9). The fourth power makes bad years count far more than good ones. Untick “Cumulative clock” to see each year’s own reading instead.</p>
+   <p>5b. Solvency gate: inside the last 3 minutes each yearly step is multiplied by (D ÷ 0.7)², with a minimum of 10%, where D is the average stress of government debt, debt service, deficit, reserves, external debt and currency weakening. While D is below 0.7 (Indonesia 1966 ≈ 0.71, 1998 ≈ 0.67, 2026 ≈ 0.16) the clock stops 30 seconds short of doomsday. Doomsday therefore needs bankruptcy-level finances, not only bad governance. The gate can be switched off in Model controls.</p>
+   <p>7. Projections for 2027–2030 start from 2026. Volatile series (fires, peat, disasters, markets, currency, conflict, unrest, growth, inflation) move halfway back to their ten-year average each year; structural series (debt, corruption, institutions, trust, spending quality) continue their 2023–2026 trend, fading by 40% a year. The scenarios then shift stress for society, the economy and governance by −4 points a year (Reform), 0 (Baseline) or +6 (Crisis), and ecology by half as much. They are conditional paths, not forecasts.</p>
+   <p>8. Uncertainty: the model is run 300 times, each time adding a persistent error and a yearly error to every indicator, sized by data quality (about ±4 stress points for official series, ±8 for reconstructed ones and ±15 for estimates). The shaded band on the timeline and the range under the clock show the middle 90% of those runs, and the worst run.</p>
+   <p>6. Scanned news adjusts only the latest year, within ±10 points a pillar, and every adjustment is listed in the news monitor.</p>
+   <h3 style="margin-top:20px">Limits</h3>
+   <p>This is an early-warning index, not a forecast with a probability. Indonesia’s debt ratios remain moderate; the 2026 deterioration is driven by confidence, institutions and ecology, which are harder to measure. Back-cast values for the Sukarno and early Suharto years carry wide uncertainty.</p>
+  </div>
+  <div>
+   <h3>Sources</h3>
+   <ul class="lst" id="srcs"></ul>
+  </div>
+ </div>
+ <details style="margin-top:20px"><summary>Refine the data: edit or paste your own anchor values</summary>
+  <p class="s">JSON object of indicator id → {year: value}. Your values replace or add to the built-in anchors on this device. Example: {"cpi":{"2026":32}}</p>
+  <textarea id="ovr" spellcheck="false"></textarea>
+  <div class="ctl"><button id="ovra">Apply</button><button id="ovrr">Reset to built-in data</button><button id="csv">Download the full dataset (CSV)</button><span class="s" id="ovs"></span></div>
+ </details>
+</div></section>
+<script>{
+// ---------- DATA ----------
+// Each indicator: anchors {year:value}; values between anchors are interpolated linearly,
+// held flat outside them. `lo` = value that scores 0 risk, `hi` = value that scores full risk.
+// log:true scales on log10. q: data quality A (official series) B (reconstructed from studies) C (analyst estimate / back-cast).
+const PILLARS=[
+ {id:'eco',name:'Ecology and natural resources',short:'Ecology',w:9},
+ {id:'soc',name:'Socio-political and civil',short:'Society',w:12},
+ {id:'econ',name:'Economy and finance',short:'Economy',w:26},
+ {id:'gov',name:'Governance and public trust',short:'Governance',w:14},
+ {id:'ext',name:'External and geopolitical pressure',short:'External',w:7},
+ {id:'dem',name:'Poverty, demography and public health',short:'Welfare',w:9},
+ {id:'res',name:'Energy, food and water',short:'Resources',w:6},
+ {id:'sys',name:'Systemic and structural vulnerability',short:'Systemic',w:5},
+ {id:'unc',name:'Hidden risks and uncertainty',short:'Hidden risks',w:12}
+];
+const IND=[
+ // ECOLOGY
+ {id:'fire',p:'eco',name:'Forest and land fires',unit:'million ha burned',lo:0.1,hi:3,log:true,q:'B',
+  src:'KLHK SiPongi (2015–2025); Nusantara Atlas 2026; Page et al. 2002 and Tacconi 2003 for 1982–1998',
+  a:{1945:0.15,1981:0.2,1982:1.5,1983:2.0,1984:0.3,1987:0.6,1988:0.2,1991:0.5,1992:0.2,1994:5.1,1995:0.3,1996:0.2,1997:8.0,1998:2.0,1999:0.3,2002:0.9,2003:0.3,2006:1.0,2007:0.3,2009:0.5,2010:0.1,2012:0.3,2014:0.5,2015:2.61,2016:0.44,2017:0.17,2018:0.53,2019:1.65,2020:0.30,2021:0.36,2022:0.20,2023:1.16,2024:0.38,2025:0.33,2026:2.88}},
+ {id:'peat',p:'eco',name:'Peatland fires',unit:'million ha of peat burned',lo:0.03,hi:1.5,log:true,q:'C',
+  src:'Page et al. 2002 (1997), Lohberger et al. 2018 (2015), KLHK peat share; 2026 estimated from 2019 peat share',
+  a:{1945:0.02,1981:0.03,1982:0.25,1983:0.35,1984:0.05,1991:0.12,1994:1.2,1995:0.05,1997:2.0,1998:0.5,1999:0.06,2002:0.3,2006:0.35,2009:0.15,2012:0.08,2014:0.2,2015:0.87,2016:0.1,2018:0.12,2019:0.49,2020:0.06,2021:0.08,2022:0.05,2023:0.30,2024:0.09,2025:0.08,2026:0.85}},
+ {id:'forest',p:'eco',name:'Habitat conversion (forest loss)',unit:'million ha per year',lo:0.15,hi:2.0,log:false,q:'B',
+  src:'Forest Watch Indonesia 2002 (1950–2000); Hansen/GFW primary forest loss (2001–2024); Auriga Nusantara 2025',
+  a:{1945:0.25,1965:0.3,1970:0.5,1980:0.8,1990:1.7,1997:2.0,2000:1.9,2005:1.1,2010:0.9,2012:0.93,2014:0.8,2016:0.93,2017:0.34,2020:0.27,2021:0.20,2022:0.23,2023:0.29,2024:0.26,2025:0.43,2026:0.5}},
+ {id:'disaster',p:'eco',name:'Major disaster deaths',unit:'deaths per year',lo:100,hi:100000,log:true,q:'A',
+  src:'BNPB DIBI, EM-DAT; event records listed on the timeline',
+  a:{1945:150,1962:150,1963:1300,1964:150,1991:150,1992:2300,1993:150,1994:400,1995:150,2003:150,2004:167000,2005:1100,2006:7000,2007:300,2008:200,2009:1300,2010:1000,2011:300,2017:300,2018:5300,2019:600,2020:350,2021:800,2022:850,2023:300,2024:500,2025:1500,2026:600}},
+ {id:'species',p:'eco',name:'Threatened species pressure',unit:'IUCN threatened taxa',lo:150,hi:2500,log:false,q:'C',
+  src:'IUCN Red List country totals (1996 onward); earlier values back-cast. Extinctions: Bali tiger 1940s, Javan tiger c.1976–1980s',
+  a:{1945:80,1970:150,1990:400,1996:600,2004:780,2010:1100,2015:1350,2020:1800,2024:2300,2026:2450}},
+ // SOCIETY
+ {id:'conflict',p:'soc',name:'Civil conflict deaths',unit:'deaths per year',lo:100,hi:100000,log:true,q:'B',
+  src:'UCDP, CAVR (Timor-Leste), Komnas HAM, Cribb 1990; Aceh and Papua NGO tallies',
+  a:{1945:20000,1946:30000,1947:25000,1948:25000,1949:20000,1950:5000,1951:3000,1953:3000,1957:2000,1958:10000,1959:5000,1961:2000,1962:2000,1963:500,1964:500,1965:350000,1966:150000,1967:3000,1969:2000,1974:500,1975:8000,1976:15000,1977:20000,1978:25000,1979:15000,1980:5000,1981:2000,1989:2000,1991:1800,1993:1000,1997:1000,1998:3000,1999:6000,2000:5000,2001:3000,2002:2000,2003:2000,2004:1000,2005:300,2006:150,2018:150,2019:300,2020:200,2021:250,2022:350,2023:250,2024:250,2025:270,2026:250}},
+ {id:'state',p:'soc',name:'State-attributable fatalities',unit:'deaths per year',lo:30,hi:50000,log:true,q:'C',
+  src:'Komnas HAM 2012 (1965–66), CAVR, Amnesty International, KontraS; includes Petrus 1983–85, Tanjung Priok 1984, Talangsari 1989, Dili 1991, May 1998, Semanggi, Kanjuruhan 2022, Aug 2025 unrest',
+  a:{1945:500,1950:1500,1957:1500,1958:5000,1959:2000,1964:500,1965:300000,1966:150000,1967:3000,1970:1000,1975:6000,1976:12000,1977:16000,1978:20000,1979:12000,1980:4000,1981:1000,1983:2500,1984:2500,1985:1500,1986:500,1989:1200,1990:1500,1991:1500,1993:700,1997:600,1998:1500,1999:2000,2000:1000,2002:800,2003:1500,2004:500,2005:150,2006:80,2018:80,2019:120,2020:80,2021:90,2022:300,2023:80,2024:80,2025:110,2026:90}},
+ {id:'hr',p:'soc',name:'Human rights violations',unit:'Political Terror Scale, 1–5',lo:1.5,hi:5,log:false,q:'B',
+  src:'Political Terror Scale (1976 onward, Amnesty/State Dept average); earlier years coded by the same rubric',
+  a:{1945:4,1950:3,1958:3.5,1964:3.5,1965:5,1966:5,1967:4.5,1975:4.5,1976:4.5,1998:4.5,1999:4.5,2003:4,2005:3.5,2007:3,2019:3,2020:3,2025:3.5,2026:3.5}},
+ {id:'unrest',p:'soc',name:'Political instability and unrest',unit:'event index, 0–10',lo:1,hi:10,log:false,q:'C',
+  src:'Coded from Cross-National Time-Series event counts, ACLED (2015 onward) and news archives',
+  a:{1945:9,1949:8,1950:7,1956:7,1957:8,1958:8,1959:6,1964:6,1965:10,1966:9,1967:6,1968:5,1972:4,1973:4,1974:7,1975:4,1977:4,1978:5,1979:3,1995:3,1996:6,1997:6,1998:10,1999:8,2000:7,2001:8,2002:5,2004:5,2005:3,2015:3,2016:5,2017:5,2018:3,2019:6,2020:6,2021:4,2022:4,2023:3,2024:5,2025:8,2026:8}},
+ // ECONOMY
+ {id:'infl',p:'econ',name:'Inflation',unit:'% per year',lo:3,hi:100,log:true,q:'A',
+  src:'BPS CPI; Bank Indonesia; Grenville 1981 and Booth 1998 for 1950–1968; 1945–49 reconstructed',
+  a:{1945:100,1946:150,1947:150,1948:100,1949:60,1950:30,1951:20,1952:10,1953:8,1954:14,1955:30,1956:12,1957:40,1958:35,1959:25,1960:20,1961:95,1962:155,1963:120,1964:110,1965:595,1966:635,1967:112,1968:85,1969:10,1970:9,1971:4,1972:7,1973:31,1974:41,1975:19,1976:20,1977:11,1978:8,1979:21,1980:18,1981:12,1982:9.5,1983:12,1984:10.5,1985:4.7,1986:5.8,1987:9.3,1988:8,1989:6.4,1990:7.8,1991:9.4,1992:7.5,1993:9.7,1994:8.5,1995:9.4,1996:7,1997:6.2,1998:58,1999:20.5,2000:3.7,2001:11.5,2002:11.9,2003:6.8,2004:6.1,2005:10.5,2006:13.1,2007:6.4,2008:10.2,2009:4.4,2010:5.1,2011:5.4,2012:4.3,2013:6.4,2014:6.4,2015:6.4,2016:3.5,2017:3.8,2018:3.2,2019:2.8,2020:2,2021:1.6,2022:4.2,2023:3.7,2024:2.3,2025:1.9,2026:3.0}},
+ {id:'fx',p:'econ',name:'Currency depreciation',unit:'% fall vs US dollar',lo:0,hi:60,log:false,q:'A',
+  src:'Bank Indonesia JISDOR and year-end rates; IMF IFS; parallel-market rates for 1950–1966',
+  a:{1945:50,1949:50,1950:66,1951:10,1952:10,1953:15,1956:15,1957:30,1958:30,1959:75,1960:30,1961:60,1962:100,1963:150,1964:200,1965:500,1966:300,1967:80,1968:30,1969:20,1970:10,1971:10,1972:0,1977:0,1978:51,1979:0,1980:1,1981:2,1982:7,1983:38,1984:7,1985:5,1986:45,1987:1,1988:4,1990:4,1996:4,1997:95,1998:72,1999:0,2000:35,2001:7,2002:0,2003:0,2004:9,2005:6,2006:0,2007:4,2008:16,2009:0,2010:0,2011:1,2012:6,2013:26,2014:2,2015:11,2016:0,2017:1,2018:6,2019:0,2020:1,2021:1,2022:9,2023:0,2024:5,2025:3,2026:10}},
+ {id:'debt',p:'econ',name:'Government debt',unit:'% of GDP',lo:25,hi:90,log:false,q:'B',
+  src:'Kemenkeu DJPPR; IMF Historical Public Debt Database; Q3 2026 ratio 40.3%',
+  a:{1945:30,1950:30,1955:25,1960:30,1964:50,1965:60,1966:65,1970:40,1974:30,1975:45,1980:25,1985:35,1987:45,1990:40,1996:24,1997:38,1998:70,1999:85,2000:89,2001:77,2002:67,2003:61,2004:56,2005:47,2006:40,2007:35,2008:33,2009:28,2010:26,2011:25,2012:24,2013:25,2014:25,2015:27,2016:28,2017:29,2018:30,2019:30.2,2020:39.4,2021:41,2022:39.6,2023:39.2,2024:39.8,2025:40.5,2026:40.3}},
+ {id:'service',p:'econ',name:'Debt-service burden',unit:'% of revenue (external debt service vs exports before 1990)',lo:10,hi:60,log:false,q:'B',
+  src:'World Bank IDS; Kemenkeu LKPP interest/revenue; Posthumus 1971 for the 1966 moratorium',
+  a:{1945:20,1960:30,1964:60,1965:100,1966:110,1967:60,1970:20,1975:25,1980:15,1986:35,1990:30,1996:33,1998:45,1999:35,2001:33,2005:15,2010:11,2015:11,2019:15,2020:20,2022:15,2024:20,2025:21,2026:23}},
+ {id:'deficit',p:'econ',name:'Fiscal deficit',unit:'% of GDP',lo:1,hi:8,log:false,q:'B',
+  src:'Kemenkeu APBN/LKPP; 1950–1966 from Mackie 1967 (deficit monetised by BI); 2025 realisation 2.92%, 2026 outlook 2.85%',
+  a:{1945:10,1949:8,1950:2,1955:4,1959:5,1961:6,1964:8,1965:10,1966:4,1967:1.5,1997:1.5,1998:2.5,1999:2.5,2000:1.1,2001:2.4,2002:1.3,2004:1,2008:0.1,2009:1.6,2012:1.9,2014:2.3,2015:2.6,2018:1.8,2019:2.2,2020:6.1,2021:4.6,2022:2.4,2023:1.6,2024:2.3,2025:2.92,2026:2.85}},
+ {id:'reserves',p:'econ',name:'Reserve cover',unit:'months of imports',lo:6,hi:1,log:false,q:'B',
+  src:'Bank Indonesia SEKI; IMF IFS; usable reserves for 1997',
+  a:{1945:1,1949:1.5,1950:6,1952:4,1955:3,1960:2,1963:1,1965:0.3,1966:0.5,1970:2,1975:3,1980:5,1985:4.5,1990:4,1996:4.5,1997:2.5,1998:4,2000:5,2005:4.5,2008:4,2013:5.5,2015:7,2020:9,2024:6.5,2025:6.2,2026:5.8}},
+ {id:'growth',p:'econ',name:'Real GDP growth',unit:'% per year',lo:7,hi:-5,log:false,q:'A',
+  src:'BPS national accounts; Maddison Project and van der Eng 2010 for 1945–1959',
+  a:{1945:-10,1946:-5,1947:-5,1948:-2,1949:1,1950:6,1951:7,1952:5,1953:4,1954:5,1955:3,1956:2,1957:6,1958:-1,1959:3,1960:5.7,1961:5.7,1962:1.8,1963:-2.2,1964:3.5,1965:1.1,1966:2.8,1967:1.4,1968:10.9,1969:6.4,1970:7.5,1971:7,1972:9.4,1973:11.3,1974:7.6,1975:5,1976:6.9,1977:8.8,1978:7.8,1979:6.3,1980:9.9,1981:7.9,1982:2.2,1983:4.2,1984:7,1985:2.5,1986:5.9,1987:4.9,1988:5.8,1989:7.5,1990:7.2,1991:7,1992:6.5,1993:6.8,1994:7.5,1995:8.2,1996:7.8,1997:4.7,1998:-13.1,1999:0.8,2000:4.9,2001:3.6,2002:4.5,2003:4.8,2004:5,2005:5.7,2006:5.5,2007:6.3,2008:6,2009:4.6,2010:6.2,2011:6.2,2012:6,2013:5.6,2014:5,2015:4.9,2016:5,2017:5.1,2018:5.2,2019:5,2020:-2.1,2021:3.7,2022:5.3,2023:5.05,2024:5.03,2025:5.1,2026:5.1}},
+ {id:'ihsg',p:'econ',name:'IHSG drawdown',unit:'max fall within the year, %',lo:5,hi:60,log:false,q:'A',start:1990,
+  src:'IDX / Bloomberg daily closes; 2026: 8,647 at end-2025 to about 5,260 on 9 Dec 2026',
+  a:{1990:35,1991:45,1992:15,1993:10,1994:30,1995:15,1996:12,1997:55,1998:45,1999:25,2000:40,2001:25,2002:20,2003:10,2004:12,2005:15,2006:15,2007:12,2008:61,2009:12,2010:12,2011:22,2012:12,2013:25,2014:8,2015:25,2016:10,2017:6,2018:15,2019:10,2020:38,2021:10,2022:10,2023:8,2024:15,2025:25,2026:42}},
+ {id:'sent',p:'econ',name:'Investor confidence deficit',unit:'composite, 0–10',lo:2,hi:10,log:false,q:'C',
+  src:'Built from net foreign portfolio flows (BI, IDX), FDI trend (BKPM), sovereign rating actions and episodes such as the 1957 nationalisations, the 1965 exit from the IMF, the 2013 taper tantrum and the 2026 MSCI freeze',
+  a:{1945:9,1949:8,1950:6,1956:6,1957:8,1958:8,1964:8,1965:10,1966:9,1967:6,1968:4,1973:4,1974:6,1975:6,1976:4,1981:4,1982:5,1986:5,1987:3,1996:3,1997:9,1998:10,1999:8,2000:8,2001:7,2002:6,2003:5,2005:5,2006:4,2007:4,2008:6,2009:3,2012:3,2013:5,2014:4,2015:5,2016:3,2017:3,2018:4,2019:3,2020:5,2021:3,2023:3,2024:4,2025:6,2026:8.5}},
+ {id:'cpi',p:'econ',name:'Corruption Perceptions Index',unit:'TI score, 0–100 (higher is cleaner)',lo:50,hi:15,log:false,q:'A',
+  src:'Transparency International CPI 1995–2025 (2025 score 34); pre-1995 values back-cast from ICRG and historical record',
+  a:{1945:30,1956:30,1957:22,1965:22,1966:20,1974:20,1975:18,1994:18,1995:19.4,1996:26.5,1997:27.2,1998:20,1999:17,2000:17,2001:19,2003:19,2004:20,2005:22,2006:24,2007:23,2008:26,2009:28,2010:28,2011:30,2012:32,2013:32,2014:34,2015:36,2016:37,2017:37,2018:38,2019:40,2020:37,2021:38,2022:34,2023:34,2024:37,2025:34,2026:34}},
+ {id:'graft',p:'econ',name:'Grand-corruption intensity',unit:'internal metric, 0–10',lo:3,hi:10,log:false,q:'C',
+  src:'Internal metric coded from the size of state losses in major cases (BPK, KPK, Kejaksaan Agung, ICW annual trend reports); see the spending ledger',
+  a:{1945:4,1956:4,1957:6,1965:6,1970:6,1974:8,1976:8,1977:6,1989:6,1990:8,1997:8,1998:10,1999:10,2000:8,2003:8,2004:6,2014:6,2015:5,2018:5,2019:6,2020:7,2021:6,2022:6,2023:7,2024:8,2025:9,2026:8}},
+ {id:'waste',p:'econ',name:'Low-return state spending',unit:'% of central spending (estimate)',lo:4,hi:25,log:false,q:'C',
+  src:'Analyst estimate from APBN outturns: prestige projects 1959–65, Pertamina 1974–76, bank bailouts 1998–2000, fuel subsidies 2005–2014, MBG/KDMP/food estates 2025–26',
+  a:{1945:8,1958:6,1959:20,1962:25,1965:25,1966:10,1973:8,1974:15,1976:15,1977:8,1989:8,1990:12,1997:12,1998:20,2000:20,2001:10,2004:10,2005:15,2008:20,2012:18,2014:15,2015:6,2016:5,2019:5,2020:6,2022:7,2024:8,2025:14,2026:18}},
+ {id:'shock',p:'ext',name:'Global shock exposure',unit:'index, 0–10',lo:1,hi:10,log:false,q:'C',
+  src:'Coded from commodity price cycles, global recessions and capital-flow reversals (IMF WEO, World Bank)',
+  a:{1945:5,1949:5,1950:2,1952:2,1953:5,1958:5,1960:4,1966:4,1967:3,1973:3,1974:1,1981:2,1982:6,1986:6,1987:3,1996:3,1997:10,1998:10,1999:6,2000:4,2007:3,2008:7,2009:5,2010:3,2012:3,2013:5,2014:4,2015:5,2016:3,2019:3,2020:9,2021:5,2022:5,2023:4,2024:4,2025:5,2026:6}},
+ // GOVERNANCE
+ {id:'trust',p:'gov',name:'Citizen trust in government',unit:'index, 0–100',lo:75,hi:20,log:false,q:'C',
+  src:'LSI, Indikator, Poltracking and Edelman (2004 onward; Poltracking/NST July 2026 approval 51.1%); earlier years back-cast',
+  a:{1945:70,1949:70,1950:55,1957:55,1958:45,1964:45,1965:25,1966:30,1967:50,1973:50,1974:40,1975:50,1989:50,1990:45,1996:45,1997:30,1998:15,1999:50,2000:40,2001:30,2002:40,2004:40,2005:60,2006:55,2008:55,2009:70,2010:50,2013:50,2014:55,2015:50,2016:65,2019:65,2020:60,2021:65,2022:70,2024:70,2025:62,2026:51}},
+ {id:'demo',p:'gov',name:'Checks and balances',unit:'V-Dem liberal democracy, 0–1',lo:0.6,hi:0.1,log:false,q:'B',
+  src:'V-Dem v15 liberal democracy index (2025–26 extrapolated from trend)',
+  a:{1945:0.15,1949:0.15,1950:0.35,1956:0.35,1957:0.25,1958:0.2,1959:0.1,1965:0.1,1966:0.08,1997:0.1,1998:0.2,1999:0.4,2004:0.5,2010:0.5,2014:0.48,2017:0.43,2019:0.38,2022:0.37,2024:0.33,2025:0.29,2026:0.27}},
+ {id:'eff',p:'gov',name:'Policy effectiveness',unit:'WGI government effectiveness percentile',lo:70,hi:15,log:false,q:'B',
+  src:'World Bank Worldwide Governance Indicators (1996 onward); earlier back-cast; 2025–26 estimated',
+  a:{1945:20,1949:20,1950:30,1958:30,1959:15,1965:15,1966:30,1968:35,1975:35,1976:45,1989:45,1990:55,1996:55,1998:30,2000:35,2004:40,2010:47,2015:55,2019:61,2022:65,2023:66,2024:62,2025:58,2026:55}},
+ {id:'lead',p:'gov',name:'Leadership and succession crisis',unit:'index, 0–10',lo:1,hi:10,log:false,q:'C',
+  src:'Coded from irregular transfers of power, impeachments and constitutional disputes (1965–67, 1998, 2001, 2023 Constitutional Court ruling, 2026 vice-presidential resignation)',
+  a:{1945:6,1949:6,1950:5,1964:5,1965:9,1966:10,1967:7,1968:2,1997:2,1998:10,1999:6,2000:6,2001:9,2002:3,2004:3,2005:1,2014:1,2015:2,2023:3,2024:4,2025:5,2026:7}}
+];
+
+// ---- Added variables (external, welfare, resources, systemic) ----
+IND.push(
+ {id:'war',p:'ext',name:'War and foreign military confrontation',unit:'intensity index, 0–10',lo:1,hi:10,log:false,q:'B',
+  src:'Coded from COW/UCDP interstate conflict records: war of independence, West New Guinea (Trikora 1961–62), Konfrontasi 1963–66, East Timor 1975–99, Natuna tensions',
+  a:{1945:10,1949:10,1950:2,1956:2,1957:4,1960:5,1961:6,1962:7,1963:7,1966:6,1967:1,1974:1,1975:6,1979:5,1980:2,1998:2,1999:4,2000:1,2015:1,2016:2,2020:3,2021:2,2026:2}},
+ {id:'trade',p:'ext',name:'Loss of trade partners and allies',unit:'index, 0–10',lo:1,hi:10,log:false,q:'C',
+  src:'Coded: Dutch blockade 1945–49, expulsion of Dutch firms 1957, exit from the UN, IMF and World Bank 1965, IGGI dissolved 1992, aid suspended over East Timor 1999, US tariff threats 2025',
+  a:{1945:8,1949:8,1950:4,1956:4,1957:7,1958:7,1959:6,1964:6,1965:9,1966:7,1967:2,1991:2,1992:4,1993:2,1996:2,1997:3,1998:5,1999:6,2000:3,2004:3,2005:2,2024:2,2025:4,2026:4}},
+ {id:'xconc',p:'ext',name:'Commodity export dependence',unit:'% of exports from top commodities',lo:25,hi:75,log:false,q:'B',
+  src:'BPS export composition: rubber in the 1950s, oil and gas 1970s–80s, coal, palm oil and nickel since 2010',
+  a:{1945:55,1950:50,1960:45,1966:45,1970:55,1974:70,1980:75,1985:68,1990:43,1995:30,2000:25,2005:28,2010:32,2015:30,2020:33,2022:45,2024:42,2026:42}},
+ {id:'xdebt',p:'ext',name:'External debt',unit:'% of GDP (public and private)',lo:30,hi:100,log:false,q:'B',
+  src:'Bank Indonesia SULNI; World Bank International Debt Statistics',
+  a:{1945:20,1960:25,1965:40,1966:45,1970:30,1980:28,1985:45,1988:60,1996:57,1997:63,1998:150,1999:100,2000:87,2005:46,2010:26,2015:36,2020:39,2024:30,2026:31}},
+ {id:'poverty',p:'dem',name:'Poverty rate',unit:'% of population below the national line',lo:5,hi:45,log:false,q:'A',
+  src:'BPS Susenas (1976 onward; 8.47% in March 2025); 1945–1975 back-cast from Sayogyo and Booth. On the World Bank upper-middle-income line, about 60% of Indonesians are poor',
+  a:{1945:70,1965:65,1970:60,1976:40.1,1980:28.6,1984:21.6,1987:17.4,1990:15.1,1993:13.7,1996:17.5,1998:24.2,1999:23.4,2002:18.2,2005:16,2006:17.8,2010:13.3,2014:11,2019:9.2,2020:10.2,2022:9.6,2023:9.4,2024:8.6,2025:8.5,2026:8.6}},
+ {id:'gini',p:'dem',name:'Inequality',unit:'Gini ratio',lo:0.30,hi:0.45,log:false,q:'A',
+  src:'BPS Gini ratio (consumption); 1964–1990 from Booth and SUSENAS rounds',
+  a:{1945:0.33,1964:0.35,1976:0.34,1990:0.32,1996:0.36,1999:0.31,2005:0.36,2011:0.41,2015:0.41,2019:0.38,2022:0.384,2024:0.381,2025:0.375,2026:0.38}},
+ {id:'unemp',p:'dem',name:'Unemployment',unit:'% of labour force',lo:3,hi:12,log:false,q:'B',
+  src:'BPS Sakernas (1976 onward); earlier estimates; 2026 reflects layoffs in manufacturing',
+  a:{1945:8,1965:8,1970:5,1980:2.8,1990:2.5,1997:4.7,1998:5.5,2002:9.1,2005:11.2,2010:7.1,2015:6.2,2019:5.3,2020:7.07,2023:5.3,2024:4.9,2025:4.8,2026:5.1}},
+ {id:'epi',p:'dem',name:'Epidemics and pandemics',unit:'burden index, 0–10',lo:1,hi:10,log:false,q:'C',
+  src:'Coded from WHO and Kemenkes records: malaria and smallpox (1940s–60s), El Tor cholera 1961, H5N1 2005–07, COVID-19 2020–22 (Delta wave 2021)',
+  a:{1945:6,1949:6,1950:5,1960:5,1961:6,1962:5,1966:5,1970:3,1980:2,2004:2,2005:3,2007:3,2008:2,2019:2,2020:8,2021:10,2022:4,2023:2,2026:2}},
+ {id:'life',p:'dem',name:'Life expectancy shortfall',unit:'life expectancy at birth, years',lo:75,hi:40,log:false,q:'A',
+  src:'UN World Population Prospects 2024; BPS',
+  a:{1945:35,1950:38,1960:44,1970:51,1980:58,1990:63,2000:66,2010:69,2019:71.3,2021:68,2023:71,2024:71.5,2026:72}},
+ {id:'depend',p:'dem',name:'Demographic pressure',unit:'dependency ratio, per 100 working-age',lo:45,hi:90,log:false,q:'A',
+  src:'UN World Population Prospects 2024 (the demographic bonus ends in the late 2030s as ageing begins)',
+  a:{1945:75,1950:75,1970:87,1980:80,1990:67,2000:55,2010:51,2020:47,2026:46.5}},
+ {id:'displace',p:'dem',name:'Mass displacement',unit:'thousand people newly displaced',lo:20,hi:1500,log:true,q:'B',
+  src:'IDMC (1999 onward); revolution, 1965–66 and East Timor from historical studies; 2025 Sumatra floods about 450,000',
+  a:{1945:1000,1949:1000,1950:200,1958:300,1959:150,1964:100,1965:500,1966:500,1967:100,1975:300,1980:300,1981:50,1998:300,1999:1000,2001:1400,2002:800,2003:300,2004:500,2005:200,2006:300,2007:80,2017:80,2018:300,2019:100,2024:80,2025:500,2026:150}},
+ {id:'oilimp',p:'res',name:'Energy import dependence',unit:'% of oil consumption imported (net)',lo:0,hi:80,log:false,q:'B',
+  src:'Energy Institute Statistical Review; ESDM. Net oil exporter until 2004; left OPEC in 2008',
+  a:{1945:0,1995:0,2000:10,2004:25,2010:40,2015:50,2020:55,2024:60,2026:62}},
+ {id:'esub',p:'res',name:'Energy subsidy burden',unit:'% of central spending',lo:5,hi:30,log:false,q:'A',
+  src:'Kemenkeu LKPP: fuel and electricity subsidies and compensation',
+  a:{1945:3,1979:5,1985:5,1997:5,1998:15,2001:15,2005:25,2008:30,2012:25,2014:20,2015:6,2019:7,2022:21,2024:12,2026:12}},
+ {id:'food',p:'res',name:'Food insecurity',unit:'% undernourished',lo:5,hi:35,log:false,q:'B',
+  src:'FAO SOFI (2001 onward); earlier back-cast from rice availability and the 1963–64 and 1972 food crises',
+  a:{1945:30,1959:30,1963:40,1966:40,1970:28,1972:30,1974:25,1984:18,1990:20,1997:22,1998:25,2001:19,2005:17,2010:13,2015:8.3,2019:7.6,2022:8.5,2024:8,2026:8}},
+ {id:'rice',p:'res',name:'Rice import dependence',unit:'% of consumption imported',lo:0,hi:20,log:false,q:'B',
+  src:'BPS, Bulog, USDA PSD: self-sufficient 1984; 6 Mt imported 1998; record 4.5 Mt in 2024; no imports in 2025',
+  a:{1945:10,1960:8,1970:8,1977:15,1980:10,1984:0,1990:1,1995:9,1998:18,1999:15,2004:1,2011:9,2018:7,2023:9,2024:13,2025:0,2026:1}},
+ {id:'drought',p:'res',name:'Drought and water stress',unit:'index, 0–10 (El Niño years)',lo:1,hi:10,log:false,q:'C',
+  src:'Coded from BMKG and NOAA ENSO records: 1963, 1972, 1982, 1987, 1991, 1994, 1997, 2015, 2019, 2023, 2026',
+  a:{1945:2,1962:2,1963:6,1964:3,1965:5,1966:2,1971:2,1972:7,1973:2,1981:2,1982:8,1983:4,1984:2,1986:2,1987:6,1988:2,1990:2,1991:6,1992:2,1993:2,1994:7,1995:2,1996:2,1997:10,1998:4,1999:2,2001:2,2002:5,2003:2,2005:2,2006:5,2007:2,2014:2,2015:8,2016:2,2018:2,2019:6,2020:2,2022:2,2023:6,2024:3,2025:2,2026:8}},
+ {id:'bloat',p:'sys',name:'Diminishing returns on complexity',unit:'administrative bloat index, 0–10',lo:2,hi:10,log:false,q:'C',
+  src:'Coded from regulatory density (over 40,000 regulations by 2019), post-1999 regional regulations, and cabinet size (48 ministries and 56 deputy ministers from 2024)',
+  a:{1945:4,1965:4,1966:4,1998:4,1999:6,2001:7,2002:6,2014:6,2019:6,2020:5,2023:5,2024:7,2025:7.5,2026:7.5}},
+ {id:'infra',p:'sys',name:'Infrastructure gap',unit:'% of households without electricity',lo:1,hi:70,log:false,q:'A',
+  src:'PLN and ESDM electrification ratio; World Bank WDI',
+  a:{1945:97,1970:95,1980:84,1990:72,2000:47,2005:37,2010:33,2015:12,2019:1.1,2024:0.2,2026:0.2}},
+ {id:'digital',p:'sys',name:'Technology adaptation gap',unit:'% of population offline',lo:15,hi:95,log:false,q:'A',start:1995,
+  src:'ITU and APJII internet penetration',
+  a:{1995:100,2000:99,2005:96,2010:89,2015:78,2018:60,2020:46,2022:34,2024:21,2026:18}},
+ {id:'rigid',p:'sys',name:'Cultural and ideological rigidity',unit:'elite capture and rigidity index, 0–10',lo:2,hi:10,log:false,q:'C',
+  src:'Coded from V-Dem elite and civil-society indicators and the historical record: Guided Democracy, New Order KKN, oligarchic consolidation after 2019, the 2025 TNI law revision',
+  a:{1945:3,1949:3,1950:4,1956:4,1957:7,1965:7,1966:7,1997:7,1998:4,2004:4,2014:4,2015:5,2019:5,2020:6,2023:6,2024:7,2025:8,2026:8}}
+);
+
+// ---- Hidden risks and uncertainty (Indonesia-specific) ----
+IND.push(
+ {id:'taxr',p:'unc',name:'Weak revenue base',unit:'tax revenue, % of GDP',lo:15,hi:7,log:false,q:'A',
+  src:'Kemenkeu LKPP; OECD Revenue Statistics in Asia. Among the lowest tax ratios in the G20, so little room to absorb shocks',
+  a:{1945:6,1950:10,1960:9,1965:4,1966:4,1970:8,1975:15,1980:18,1985:17,1990:16,1996:13,1998:11,2005:12.5,2008:13.3,2012:11.4,2015:10.8,2020:8.3,2022:10.4,2023:10.2,2024:10.1,2025:9.3,2026:9.4}},
+ {id:'soe',p:'unc',name:'Contingent liabilities of SOEs and Danantara',unit:'state-enterprise debt, % of GDP (estimate)',lo:4,hi:25,log:false,q:'C',
+  src:'Kemenkeu fiscal risk statements; BUMN ministry; rating-agency notes on Danantara. Includes Pertamina 1975, bank recapitalisation 1998, toll-road and rail builders after 2015',
+  a:{1945:2,1970:4,1974:20,1976:20,1977:6,1997:8,1998:20,2000:15,2004:8,2010:5,2015:8,2019:12,2023:12,2025:15,2026:17}},
+ {id:'cbind',p:'unc',name:'Central-bank independence at risk',unit:'index, 0–10 (10 = politically controlled)',lo:2,hi:10,log:false,q:'C',
+  src:'BI was a government arm until the 1999 BI law; 2020 burden-sharing; P2SK law 2023; 2025 parliamentary moves to revise the BI law and widen its mandate',
+  a:{1945:8,1965:10,1966:9,1968:7,1998:7,1999:2,2019:2,2020:5,2022:4,2023:4,2025:6,2026:7}},
+ {id:'polunc',p:'unc',name:'Policy unpredictability',unit:'index, 0–10',lo:2,hi:10,log:false,q:'C',
+  src:'Coded from abrupt measures: 1957 nationalisations, 1965 aid rejection, 1997 project cancellations, 2022 palm-oil export ban, mineral export bans, 2025 sudden budget cuts and finance-minister change, 2026 market interventions',
+  a:{1945:7,1950:5,1957:8,1958:7,1964:8,1965:10,1966:7,1968:4,1996:4,1997:6,1998:8,2000:7,2002:5,2004:4,2014:4,2015:4,2020:5,2022:6,2023:5,2024:6,2025:8,2026:8}},
+ {id:'milciv',p:'unc',name:'Military role in civilian affairs',unit:'index, 0–10',lo:1,hi:10,log:false,q:'B',
+  src:'Dwifungsi under the New Order, abolished after 1998; 2025 TNI law revision widening posts for active officers; troops in food estates and MBG kitchens',
+  a:{1945:6,1957:8,1965:9,1966:10,1997:10,1998:8,2000:5,2004:3,2014:2,2019:3,2023:3,2024:4,2025:7,2026:7.5}},
+ {id:'preman',p:'unc',name:'Ormas and preman extortion (pungli)',unit:'index, 0–10 (10 = firms routinely pay protection money)',lo:2,hi:10,log:false,q:'C',
+  src:'Analyst index. Protection rackets by mass organisations (ormas) and thugs (preman) that demand "security" or "coordination" money, forced vendors and holiday payments from licensed firms. HKI (Feb 2025): losses of "hundreds of trillions" of rupiah in Bekasi, Karawang, Batam and East Java; TII: illegal levies up to 30% of production costs; BYD and VinFast sites in Subang disrupted (Apr 2025); World Bank 2023: 20.3% of firms faced a bribe request; police chief order on pungli and premanisme (Sep 2026); reported Japanese auto-parts relocations to Vietnam (Jun 2026, causes unconfirmed)',
+  a:{1945:5,1965:6,1970:7,1990:7,1998:8,2000:7,2005:6,2010:5,2015:5,2019:5,2023:6,2024:6.5,2025:8,2026:8}},
+ {id:'datacred',p:'unc',name:'Credibility of official data',unit:'index, 0–10',lo:2,hi:10,log:false,q:'C',
+  src:'Coded: weak statistics before the 1960s and in 1965–66; disputes over rice and poverty data; economists questioning 2025 growth figures and the gap between official and World Bank poverty lines',
+  a:{1945:8,1960:7,1965:9,1967:6,1980:5,1998:6,2005:4,2018:4,2019:5,2024:5,2025:7,2026:7}},
+ {id:'midcls',p:'unc',name:'Middle-class erosion',unit:'index, 0–10',lo:1,hi:10,log:false,q:'B',
+  src:'BPS: the middle class fell from 57.3 million (2019) to 47.9 million (2024); manufacturing layoffs 2024–26',
+  a:{1945:3,1997:3,1998:9,2000:6,2003:3,2018:1,2019:1,2020:4,2022:4,2024:6,2025:7,2026:7.5}},
+ {id:'gamble',p:'unc',name:'Online gambling and predatory lending',unit:'index, 0–10',lo:1,hi:10,log:false,q:'B',
+  src:'PPATK: online-gambling turnover above Rp 900 trillion in 2024; OJK data on illegal online lenders (pinjol) and household defaults',
+  a:{1945:1,2016:1,2018:2,2020:4,2022:6,2023:7,2024:8.5,2025:7.5,2026:7}},
+ {id:'polar',p:'unc',name:'Identity and religious polarisation',unit:'index, 0–10',lo:2,hi:10,log:false,q:'C',
+  src:'Coded from the 1950s Darul Islam revolt, 1965–66, Maluku and Poso 1999–2002, the 2016–17 Jakarta campaign and 2019 election',
+  a:{1945:6,1949:7,1950:7,1962:6,1964:7,1965:10,1966:8,1967:5,1996:6,1998:8,1999:9,2002:8,2003:5,2014:4,2016:7,2017:7,2019:6,2020:5,2023:4,2026:4}},
+ {id:'coast',p:'unc',name:'Land subsidence and climate exposure',unit:'index, 0–10',lo:1,hi:10,log:false,q:'C',
+  src:'Jakarta and Pantura subsidence of up to 10–25 cm a year (ITB, BRIN); sea-level rise and coastal flooding; the giant sea-wall plan',
+  a:{1945:1,1980:2,2000:4,2010:5,2020:6,2026:7}},
+ {id:'tail',p:'unc',name:'Megathrust and volcanic tail risk',unit:'index, 0–10',lo:1,hi:10,log:false,q:'C',
+  src:'BMKG megathrust warnings for the Sunda Strait and Mentawai segments (2024); dense population near active volcanoes. Constant, rising with exposure',
+  a:{1945:3,1990:4,2004:6,2018:6,2024:7,2026:7}}
+);
+// Recorded sovereign credit events (Reinhart & Rogoff 2009; S&P sovereign default studies)
+const DEFAULTS={1966:'Debt moratorium and Paris Club rescheduling of the Sukarno-era external debt',1967:'Rescheduling continues under the Inter-Governmental Group on Indonesia',1968:'Rescheduling continues',1969:'Rescheduling continues',1970:'Final Abs plan settles the old debt over 30 years',1998:'Paris Club rescheduling and IMF programme; corporate external default',1999:'Rescheduling of bilateral official debt',2000:'Second Paris Club rescheduling',2002:'Third Paris Club rescheduling and London Club bank-debt deal'};
+
+const PRES=[
+ {n:'Sukarno',s:'Sukarno',h:1945,f:1945,t:1966,note:'Revolution, parliamentary democracy, then Guided Democracy. Economic nationalism, the 1957 nationalisations and prestige projects ended in hyperinflation and the 1965–66 catastrophe.'},
+ {n:'Suharto',s:'Suharto',h:1966,e:1998,f:1967,t:1997,note:'New Order technocrats restored stability and three decades of growth, at the price of repression, East Timor, Aceh, family-linked monopolies and a fragile, over-leveraged banking system. He is held accountable to May 1998, because the 1997–98 collapse was the product of the system he built.'},
+ {n:'B. J. Habibie',s:'Habibie',h:1998,f:1998,t:1999,note:'Inherited a collapsing economy in May 1998 and turned it around in 17 months: the rupiah recovered from about 16,800 to under 7,000 per dollar, inflation fell from 58% toward single digits, and Bank Indonesia was made independent. Freed the press, legalised new parties, held the first free election since 1955 and allowed the East Timor referendum. The BLBI bailout losses, begun before him, accumulated on his watch.'},
+ {n:'Abdurrahman Wahid',s:'Gus Dur',h:1999,f:2000,t:2001,note:'Pluralist reforms and military subordination, undermined by erratic administration, Buloggate and Bruneigate, and impeachment.'},
+ {n:'Megawati Soekarnoputri',s:'Megawati',h:2001,f:2002,t:2004,note:'Macro stabilisation, exit from the IMF programme, creation of the KPK, and martial law in Aceh.'},
+ {n:'Susilo Bambang Yudhoyono',s:'SBY',h:2004,f:2005,t:2014,note:'Aceh peace, fiscal prudence and investment grade, but costly fuel subsidies and peak deforestation.'},
+ {n:'Joko Widodo',s:'Jokowi',h:2014,f:2015,t:2024,note:'Subsidy reform and an infrastructure drive; the KPK law revision, the Job Creation law, debt-heavy SOE projects and a 2023 Constitutional Court ruling that eased his son into the vice-presidency.'},
+ {n:'Prabowo Subianto',s:'Prabowo',h:2024,f:2025,t:2026,note:'Free Meals (MBG), Danantara and village cooperatives (KDMP) on a near-limit deficit; the 2026 market collapse, negative rating outlooks and the vice-president’s resignation.'}
+];
+
+const EVENTS=[
+ [1945,'soc','Proclamation; war of independence begins'],[1948,'soc','Madiun affair'],[1950,'econ','Sjafruddin “scissors” currency cut'],
+ [1957,'econ','Dutch enterprises nationalised; martial law'],[1958,'soc','PRRI/Permesta rebellions'],[1959,'gov','Guided Democracy decree'],
+ [1963,'eco','Mount Agung eruption, about 1,100 dead'],[1963,'econ','Konfrontasi with Malaysia'],[1965,'econ','Rupiah redenominated 1,000:1; exit from IMF'],
+ [1965,'soc','1965–66 mass killings begin (500,000–1,000,000 dead)'],[1966,'econ','Inflation peaks near 635%; debt moratorium'],
+ [1967,'econ','Foreign Investment Law; IGGI aid consortium'],[1974,'soc','Malari riots'],[1975,'econ','Pertamina debt crisis ($10.5bn)'],
+ [1975,'soc','Invasion of East Timor'],[1976,'eco','Last Javan tiger records'],[1982,'eco','1982–83 Kalimantan fires'],[1983,'soc','Petrus extrajudicial killings'],
+ [1984,'soc','Tanjung Priok massacre'],[1986,'econ','Oil price collapse; 31% devaluation'],[1989,'soc','Talangsari massacre; Aceh military operations'],
+ [1991,'soc','Santa Cruz (Dili) massacre'],[1992,'eco','Flores tsunami, about 2,100 dead'],[1995,'eco','Mega Rice Project drains 1 Mha of peat'],
+ [1997,'econ','Asian financial crisis'],[1997,'eco','1997–98 fires burn about 10 Mha'],[1998,'soc','May riots; Suharto resigns'],[1998,'econ','GDP −13.1%; BLBI bailouts'],
+ [1999,'soc','East Timor referendum violence; Maluku conflict'],[2001,'gov','Wahid impeached'],[2002,'soc','Bali bombing'],[2003,'soc','Martial law in Aceh'],
+ [2004,'eco','Indian Ocean tsunami, about 167,000 dead in Indonesia'],[2005,'soc','Helsinki peace accord for Aceh'],[2006,'eco','Lapindo mudflow; Yogyakarta earthquake'],
+ [2008,'econ','Global financial crisis; Bank Century bailout'],[2009,'eco','Padang earthquake'],[2012,'econ','Investment grade (Fitch, Moody’s)'],[2013,'econ','Taper tantrum'],
+ [2015,'eco','2015 haze crisis, 2.6 Mha burned'],[2015,'econ','Fuel subsidy reform'],[2018,'eco','Palu and Lombok earthquakes'],[2019,'gov','KPK law revision; Reformasi Dikorupsi protests'],
+ [2020,'econ','COVID-19; deficit cap suspended'],[2020,'gov','Job Creation law; food estates launched'],[2022,'soc','Kanjuruhan stadium disaster (135 dead)'],[2023,'gov','Constitutional Court age-limit ruling'],
+ [2024,'gov','“Peringatan Darurat” protests'],[2025,'econ','Danantara launched; IHSG trading halt in March'],[2025,'soc','August unrest, 10 dead; finance minister replaced'],
+ [2025,'eco','Sumatra floods, at least 1,137 dead'],[2026,'econ','MSCI freeze crash; IHSG −37%; rupiah record low'],[2026,'gov','Moody’s and Fitch outlooks cut to negative'],
+ [2026,'eco','About 2.9 Mha burned in El Niño fires'],[2026,'gov','Vice-President Gibran resigns']
+];
+
+// Comparative crisis cases (values at the crisis year; sources in the methods section)
+const PEERS=[
+ {c:'Sri Lanka',y:2022,infl:46.4,fx:45,debt:128,deficit:10.2,reserves:0.5,growth:-7.3,cpi:36,unrest:10,def:true,
+  note:'Defaulted in April 2022 after reserves ran out; tax cuts in 2019, an overnight ban on chemical fertiliser and opaque borrowing turned a debt problem into a solvency crisis.'},
+ {c:'Venezuela',y:2017,infl:438,fx:95,debt:160,deficit:18,reserves:2,growth:-15.7,cpi:18,unrest:9,def:true,
+  note:'Defaulted in November 2017. Oil dependence, price controls, expropriations and the hollowing-out of PDVSA turned a commodity shock into hyperinflation.'},
+ {c:'Myanmar',y:2022,infl:27,fx:40,debt:61,deficit:7,reserves:3.5,growth:-12,cpi:23,unrest:10,def:false,
+  note:'After the 2021 coup: output collapsed, the kyat fell, capital controls froze payments and civil war spread. Arrears rather than formal default.'},
+ {c:'Argentina',y:2001,infl:-1,fx:70,debt:53,deficit:6,reserves:5,growth:-4.4,cpi:35,unrest:10,def:true,
+  note:'Record default in December 2001 after the currency board broke; debt that looked moderate became unpayable once the peso floated.'},
+ {c:'Lebanon',y:2020,infl:85,fx:80,debt:150,deficit:5,reserves:6,growth:-21,cpi:25,unrest:9,def:true,
+  note:'Defaulted in March 2020 after a central-bank financial engineering scheme collapsed; elite capture blocked every reform.'},
+ {c:'Ghana',y:2022,infl:31.9,fx:54,debt:93,deficit:11.8,reserves:2.7,growth:3.1,cpi:43,unrest:6,def:true,
+  note:'Suspended external debt service in December 2022 while still growing: interest costs had consumed about half of revenue.'},
+ {c:'Indonesia',y:1998,infl:58,fx:72,debt:70,deficit:2.5,reserves:4,growth:-13.1,cpi:20,unrest:10,def:true,
+  note:'Banking collapse, IMF programme and Paris Club rescheduling; the regime fell within months.'},
+ {c:'Indonesia',y:2026,infl:3.0,fx:10,debt:40.3,deficit:2.85,reserves:5.8,growth:5.1,cpi:34,unrest:8,def:false,
+  note:'Macro ratios remain far from the default zone. The stress sits in confidence: equities, the currency, institutional checks and spending quality.'}
+];
+
+const LEDGER=[
+ {p:'Prestige projects and Konfrontasi',y:'1959–1966',amt:'not quantified',loss:'Deficits monetised; inflation reached about 635%',kind:'Waste',ev:'B',src:'Mackie 1967; Grenville 1981'},
+ {p:'Pertamina under Ibnu Sutowo',y:'1974–1976',amt:'$10.5bn debt assumed',loss:'About 30% of GDP in liabilities',kind:'Mismanagement',ev:'A',src:'McCawley 1978; World Bank'},
+ {p:'Mega Rice Project (PLG), Central Kalimantan',y:'1995–1999',amt:'about Rp 1.6T',loss:'1 Mha of peat drained; epicentre of the 1997 fires; abandoned',kind:'Failed project',ev:'A',src:'Presidential decree 82/1995; Page et al.'},
+ {p:'BLBI liquidity support',y:'1997–1999',amt:'Rp 144.5T disbursed',loss:'Rp 138.4T potential loss (BPK audit)',kind:'Corruption',ev:'A',src:'BPK 2000 audit'},
+ {p:'Bank Century bailout',y:'2008',amt:'Rp 6.76T',loss:'Rp 6.76T questioned by BPK',kind:'Mismanagement',ev:'A',src:'BPK 2009'},
+ {p:'e-KTP national ID',y:'2011–2013',amt:'Rp 5.9T',loss:'Rp 2.3T state loss',kind:'Corruption',ev:'A',src:'KPK; Tipikor court'},
+ {p:'Hambalang sports centre',y:'2010–2012',amt:'Rp 2.5T contract',loss:'Rp 464bn state loss; abandoned',kind:'Corruption',ev:'A',src:'BPK'},
+ {p:'Jiwasraya and Asabri',y:'2008–2019',amt:'insurance funds',loss:'Rp 16.8T and Rp 22.7T losses',kind:'Corruption',ev:'A',src:'BPK; Kejaksaan Agung'},
+ {p:'BTS 4G (BAKTI)',y:'2020–2022',amt:'Rp 28T programme',loss:'Rp 8.03T state loss',kind:'Corruption',ev:'A',src:'BPKP; Kejaksaan Agung'},
+ {p:'Food estates (Kalteng, Humbahas, Merauke)',y:'2020–2026',amt:'multi-trillion; 20.6 Mha allocated in Papua',loss:'Kalteng cassava plots failed; 78,213 ha deforested in food-estate areas in 2025',kind:'Failed project',ev:'B',src:'Auriga Nusantara 2026; Pantau Gambut'},
+ {p:'Jakarta–Bandung high-speed rail',y:'2016–2025',amt:'$7.27bn',loss:'$1.2bn cost overrun; operator losses and debt restructuring',kind:'Low return',ev:'A',src:'KCIC; Kemenkeu'},
+ {p:'IKN Nusantara capital',y:'2022–2026',amt:'Rp 466T plan (about 20% state budget)',loss:'Private investment far below plan; functions not yet relocated',kind:'Low return',ev:'B',src:'Otorita IKN; Bappenas'},
+ {p:'PT Timah tin concessions',y:'2015–2022',amt:'—',loss:'Rp 300T, mostly environmental damage',kind:'Corruption',ev:'A',src:'Kejaksaan Agung; Tipikor court 2024'},
+ {p:'Pertamina crude and fuel imports',y:'2018–2023',amt:'—',loss:'Rp 193.7T estimated for 2023 alone',kind:'Corruption',ev:'B',src:'Kejaksaan Agung, Feb 2025'},
+ {p:'Free Nutritious Meals (MBG)',y:'2025–2026',amt:'Rp 71T (2025), Rp 335T allocated for 2026',loss:'About 10% of the 2026 budget; mass food-poisoning cases; later trimmed amid revenue shortfalls',kind:'Low return',ev:'B',src:'APBN 2026; INDEF; CORE'},
+ {p:'Village cooperatives (KDMP)',y:'2025–2026',amt:'up to Rp 3bn credit each for about 80,000 villages',loss:'Contingent liability on state banks, repaid from village funds',kind:'Contingent risk',ev:'C',src:'Inpres 9/2025; Kemenkeu'},
+ {p:'Danantara sovereign fund',y:'2025–2026',amt:'about $900bn of SOE assets',loss:'Not quantified; concentration and oversight risk cited by MSCI, Moody’s and Fitch',kind:'Contingent risk',ev:'C',src:'UU 1/2025; rating agency statements'},
+ {p:'Ormas and preman extortion of licensed firms',y:'2000s–2026',amt:'"security" and "coordination" fees, forced vendors, holiday payments',loss:'"Hundreds of trillions" of rupiah (HKI, 2025); up to 30% of production costs (TII); investments delayed or moved, e.g. BYD and VinFast sites disrupted in Subang',kind:'Extortion',ev:'C',src:'Jakarta Post 16 Feb 2025; The Star 13 May 2025; Infobank 23 Nov 2026'},
+ {p:'MPR session to replace the Vice President',y:'Dec 2026',amt:'about Rp 54bn budgeted',loss:'Reports of 700+ four- and five-star hotel rooms (MPR denies); about Rp 20bn for overseas checks of candidates was not used; final spend not yet published; Amran chosen by consensus with no vote',kind:'Waste',ev:'B',src:'CNN Indonesia 1 Dec 2026; Aktual; ANTARA 11 Dec 2026'},
+ {p:'MBG governance case at BGN',y:'2025–2026',amt:'tablets, e-motorbikes, shoes, TVs, kitchen partners',loss:'Rp 10T state loss (BPKP); 7 suspects incl. former BGN head; heading to trial',kind:'Corruption',ev:'B',src:'Kejaksaan Agung via detik, 29 Sep 2026'},
+ {p:'BNPB disaster emergency funds',y:'2022–2026',amt:'Rp 148bn procurement to affiliated firms (tents, rubber boats)',loss:'5 suspects incl. brother of ex-BNPB head; Rp 1.4bn and gold seized; KPK probing private-jet use',kind:'Corruption',ev:'B',src:'KPK via Bisnis, 13–14 Oct 2026; Kompas 12 Dec 2026'},
+ {p:'Regional heads caught by KPK',y:'2026',amt:'23 sting operations; 14 regents and mayors',loss:'Job-selling, project fees of 10–15%, holiday-fund extortion, audit bribes; Rp 0.75–19bn per case',kind:'Corruption',ev:'B',src:'KPK chair at Hakordia, Dec 2026'}
+];
+const val=(ind,y)=>{if(ind.start&&y<ind.start)return null;const ks=Object.keys(ind.a).map(Number).sort((a,b)=>a-b);if(y<=ks[0])return ind.a[ks[0]];if(y>=ks.at(-1))return ind.a[ks.at(-1)];for(let i=0;i<ks.length-1;i++){const a=ks[i],b=ks[i+1];if(y>=a&&y<=b){const t=(y-a)/(b-a);return ind.a[a]+(ind.a[b]-ind.a[a])*t}}};
+const norm=(ind,v)=>{if(v==null)return null;let lo=ind.lo,hi=ind.hi,x=v;if(ind.log){x=Math.log10(Math.max(v,1e-6));lo=Math.log10(lo);hi=Math.log10(hi)}return Math.max(0,Math.min(1,(x-lo)/(hi-lo)))};
+// ---------- APP ----------
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const Y0=1945,Y1=2026,YP=2030,YEARS=Array.from({length:Y1-Y0+1},(_,i)=>Y0+i),ALL=Array.from({length:YP-Y0+1},(_,i)=>Y0+i);
+// Projection scenarios: yearly shift in stress for society, economy and governance (half for ecology)
+const SCEN={reform:{n:'Reform',d:-0.04},base:{n:'Baseline',d:0},crisis:{n:'Crisis',d:0.06}};// ecology, resources and systemic series move half as much
+const VOL=new Set(['fire','peat','disaster','ihsg','fx','shock','conflict','state','unrest','growth','infl','war','epi','displace','drought','rice']);
+const invNorm=(i,s)=>{if(s==null)return null;if(i.log){const lo=Math.log10(i.lo),hi=Math.log10(i.hi);return Math.pow(10,lo+s*(hi-lo))}return i.lo+s*(i.hi-i.lo)};
+const PCOL={eco:'var(--eco)',soc:'var(--soc)',econ:'var(--econ)',gov:'var(--gov)',ext:'#c9a0dc',dem:'#e6a3b4',res:'#6fb7b0',sys:'#b8b0a6',unc:'#c4d66b'};
+const SH={fire:'Fires',peat:'Peat fires',forest:'Forest loss',disaster:'Disasters',species:'Species',conflict:'Conflict',state:'State killings',hr:'Rights abuses',unrest:'Unrest',infl:'Inflation',fx:'Currency',debt:'Debt',service:'Debt service',deficit:'Deficit',reserves:'Reserves',growth:'Growth',ihsg:'IHSG',sent:'Investors',cpi:'CPI (TI)',graft:'Grand graft',waste:'Waste',shock:'Global shocks',trust:'Trust',demo:'Checks',eff:'Effectiveness',lead:'Succession',war:'War',trade:'Trade allies',xconc:'Commodity reliance',xdebt:'External debt',poverty:'Poverty',gini:'Inequality',unemp:'Unemployment',epi:'Epidemics',life:'Life expectancy',depend:'Demography',displace:'Displacement',oilimp:'Energy imports',esub:'Energy subsidies',food:'Food insecurity',rice:'Rice imports',drought:'Drought',bloat:'Complexity',infra:'Infrastructure',digital:'Tech gap',rigid:'Rigidity',taxr:'Tax ratio',soe:'SOE liabilities',cbind:'BI independence',polunc:'Policy shocks',milciv:'Military role',preman:'Ormas extortion',datacred:'Data credibility',midcls:'Middle class',gamble:'Gambling & pinjol',polar:'Polarisation',coast:'Subsidence',tail:'Megathrust'};
+const store={get(k,d){try{const v=localStorage.getItem('ddc_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ddc_'+k,JSON.stringify(v))}catch(e){}}};
+const BASE=JSON.parse(JSON.stringify(IND.map(i=>i.a)));
+const S={year:store.get('year',Y1),w:(()=>{const w=store.get('w2',null);return w&&PILLARS.every(p=>p.id in w)?w:Object.fromEntries(PILLARS.map(p=>[p.id,p.w]))})(),off:store.get('off',[]),snap:store.get('snap2',false),newsadj:store.get('newsadj',true),auto:store.get('auto',false),k:store.get('k2',8),scen:store.get('scen','base'),cum:store.get('cum',true),gate:store.get('gate',true),ovr:store.get('ovr',{}),news:[],adj:{}};
+if(S.year<Y0||S.year>YP)S.year=Y1;
+function applyOvr(){IND.forEach((ind,k)=>{ind.a=Object.assign({},BASE[k]);const o=S.ovr[ind.id];if(o&&typeof o==='object')for(const y in o){const n=Number(o[y]);if(isFinite(n)&&+y>=Y0&&+y<=Y1)ind.a[+y]=n}})}
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const minutes=R=>60*Math.pow(1-clamp(R,0,1),2.2);
+const clockTime=m=>{const s=Math.round((60-m)*60),mm=Math.floor(s/60),ss=s%60;return mm>=60?'doomsday':`11:${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')} pm`};
+const fmtM=m=>{if(m<=0)return'Doomsday';const s=Math.round(m*60),mm=Math.floor(s/60),ss=s%60;return mm>0?`${mm} min ${String(ss).padStart(2,'0')} s to doomsday`:`${ss} seconds to doomsday`};
+const band=R=>R<.25?'low':R<.4?'guarded':R<.55?'elevated':R<.7?'severe':'critical';
+const fmt=v=>{if(v==null)return'—';const a=Math.abs(v);return a>=1000?Math.round(v).toLocaleString('en-US'):a>=100?Math.round(v).toString():a>=10?v.toFixed(1).replace(/\.0$/,''):a>=1?v.toFixed(1):v.toFixed(2)};
+const presOf=y=>PRES.find(p=>y>=p.f&&y<=p.t);
+const presAt=y=>y>Y1?(y<=2029?PRES[PRES.length-1]:{n:'Next president (2029 election)',s:'Next president'}):presOf(y);
+// Stress bars: light red when calm, deepening to dark crimson at crisis level.
+const sevCol=v=>{v=clamp(v,0,1);const a=[255,196,186],b=[178,10,30],c=a.map((x,i)=>Math.round(x+(b[i]-x)*v));return`rgb(${c.join(',')})`};
+const sevBar=v=>`linear-gradient(90deg,rgb(255,214,206),${sevCol(v)})`;
+let M={};// model results
+function yearCalc(r,y,on,adj){
+ const P={};
+ for(const p of PILLARS){const xs=on.filter(i=>i.p===p.id&&r.st[y][i.id]!=null);let s=xs.length?xs.reduce((a,i)=>a+r.st[y][i.id],0)/xs.length:0;if(adj)s=clamp(s+(S.adj[p.id]||0),0,1);P[p.id]=s}
+ const W=PILLARS.reduce((a,p)=>a+(+S.w[p.id]||0),0)||1;
+ const R=PILLARS.reduce((a,p)=>a+(+S.w[p.id]||0)*P[p.id],0)/W;
+ const c={};for(const p of PILLARS){const xs=on.filter(i=>i.p===p.id&&r.st[y][i.id]!=null);for(const i of xs)c[i.id]=R>0?((+S.w[p.id]||0)/W)*r.st[y][i.id]/xs.length/R:0}
+ return{P,R,c};
+}
+// Solvency gate: the last minutes before doomsday need hard evidence of bankruptcy, not just bad governance.
+// D = average stress of debt, debt service, deficit, reserves, external debt and currency (0 = safe, 1 = default level).
+// Inside the last GATE minutes each step is multiplied by (D/DMID)^2; doomsday itself needs D at or above DMID,
+// the level seen when Indonesia stopped paying in 1965–66 (D about 0.7–0.8). Below that the clock cannot pass FLOOR minutes.
+const HARD=['debt','service','deficit','reserves','xdebt','fx'],GATE=3,DMID=0.7,FLOOR=0.5;
+function solv(sy){const v=HARD.map(id=>sy[id]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:0}
+function tick(m,R,gov,D){let step=S.k*Math.pow(R,4)*(0.5+gov);if(S.gate&&m-step<GATE){const f=clamp(Math.pow(D/DMID,2),0.1,1),above=Math.max(0,m-GATE);step=Math.min(step,above)+(step-Math.min(step,above))*f}
+ let n=m-step;const fl=S.gate&&D<DMID?FLOOR:0;n=Math.max(n,Math.min(m,fl));return Math.max(0,n)}
+// Projection of one indicator's stress k years after 2026.
+// Volatile series (fires, markets, conflict…) revert halfway to their 10-year average each year;
+// structural series (debt, corruption, institutions…) continue their 2023–2026 trend, fading by 40% a year.
+function projSt(st,i,k,sc){
+ const s0=st[Y1][i.id];if(s0==null)return null;let s;
+ if(VOL.has(i.id)){let n=0,t=0;for(let y=Y1-9;y<=Y1;y++){const v=st[y][i.id];if(v!=null){t+=v;n++}}const avg=t/n;s=avg+(s0-avg)*Math.pow(0.5,k)}
+ else{const slope=(s0-(st[Y1-3][i.id]??s0))/3;s=s0+slope*(1-Math.pow(0.6,k))/0.4}
+ return clamp(s+SCEN[sc].d*k*(['eco','res','sys'].includes(i.p)?0.5:1),0,1);
+}
+function compute(){
+ const on=IND.filter(i=>!S.off.includes(i.id));
+ const r={st:{},raw:{},P:{},R:{},min:{},ann:{},speed:{},contrib:{},alt:{}};
+ for(const y of YEARS){
+  r.st[y]={};r.raw[y]={};
+  for(const i of IND){const v=val(i,y);r.raw[y][i.id]=v;r.st[y][i.id]=norm(i,v)}
+  const o=yearCalc(r,y,on,y===Y1&&S.newsadj);r.P[y]=o.P;r.R[y]=o.R;r.ann[y]=minutes(o.R);r.contrib[y]=o.c;
+ }
+ const base=r.st;
+ for(const sc of Object.keys(SCEN)){
+  const t={st:Object.assign({},base)};r.alt[sc]={[Y1]:r.R[Y1]};
+  for(let y=Y1+1;y<=YP;y++){t.st[y]={};for(const i of IND)t.st[y][i.id]=projSt(base,i,y-Y1,sc);const o=yearCalc(t,y,on,false);r.alt[sc][y]=o.R;
+   if(sc===S.scen){r.st[y]=t.st[y];r.raw[y]=Object.fromEntries(IND.map(i=>[i.id,invNorm(i,t.st[y][i.id])]));r.P[y]=o.P;r.R[y]=o.R;r.ann[y]=minutes(o.R);r.contrib[y]=o.c}}
+ }
+ // Cumulative clock: starts at 11:30 pm in 1945 and only ever moves forward.
+ // Each year's step = 6 × R^4 × (0.5 + governance stress) minutes: good years and good governance move it seconds, crisis years minutes.
+ let m=30;r.altMin={};
+ r.D={};for(const y of ALL){let step=0;r.D[y]=solv(r.st[y]);if(S.cum){if(y>Y0){const n=tick(m,r.R[y],r.P[y].gov,r.D[y]);step=m-n;m=n}r.min[y]=m}else r.min[y]=S.snap&&DEFAULTS[y]?0:r.ann[y];r.speed[y]=step}
+ M=r;
+}
+// ---------- UNCERTAINTY (Monte Carlo) ----------
+// 300 draws: each indicator gets a persistent error and a yearly error, sized by data quality (A ±4, B ±8, C ±15 stress points, 1 s.d.).
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function mc(){
+ const N=300,rnd=rng(20261215),g=()=>Math.sqrt(-2*Math.log(rnd()+1e-12))*Math.cos(2*Math.PI*rnd()),SD={A:.04,B:.08,C:.15};
+ const on=IND.filter(i=>!S.off.includes(i.id)),W=PILLARS.reduce((a,p)=>a+(+S.w[p.id]||0),0)||1,byP=PILLARS.map(p=>({p,w:(+S.w[p.id]||0)/W,ix:on.filter(i=>i.p===p.id)}));
+ const Rs=ALL.map(()=>new Float64Array(N)),Ms=ALL.map(()=>new Float64Array(N));
+ for(let d=0;d<N;d++){const bias={};for(const i of on)bias[i.id]=g()*SD[i.q];let m=30;
+  ALL.forEach((y,k)=>{let R=0,gov=0;for(const b of byP){let s=0,n=0;for(const i of b.ix){const v=M.st[y][i.id];if(v==null)continue;s+=clamp(v+bias[i.id]+g()*SD[i.q]*.5,0,1);n++}const P=n?s/n:0;R+=b.w*P;if(b.p.id==='gov')gov=P}
+   Rs[k][d]=R;if(S.cum){if(y>Y0)m=tick(m,R,gov,M.D[y]);Ms[k][d]=m}else Ms[k][d]=minutes(R)})}
+ const q=(arr,p)=>{const s=Array.from(arr).sort((a,b)=>a-b);return s[Math.floor(p*(s.length-1))]};
+ M.mc={};ALL.forEach((y,k)=>{M.mc[y]={r5:q(Rs[k],.05),r95:q(Rs[k],.95),m5:q(Ms[k],.05),m95:q(Ms[k],.95),mMin:q(Ms[k],0)}});
+}
+// ---------- CLOCK ----------
+const pt=(deg,rad)=>[200+rad*Math.sin(deg*Math.PI/180),200-rad*Math.cos(deg*Math.PI/180)];
+function buildClock(){
+ let t='';for(let i=0;i<60;i++){const [x1,y1]=pt(i*6,i%5?150:142),[x2,y2]=pt(i*6,158);t+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${i%5?'#6b5f56':'#e8dfd4'}" stroke-width="${i%5?1.5:3.5}" stroke-linecap="round"/>`}
+ let n='';for(let h=1;h<=0;h++){const [x,y]=pt(h*30,124);n+=`<text x="${x}" y="${y+6}" text-anchor="middle" style="font:700 19px 'Sofia Sans Condensed',sans-serif;fill:#cfc4b8">${h}<\/text>`}
+ $('clock').innerHTML=`<defs><radialGradient id="fg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#2e2723"/><stop offset="1" stop-color="#171310"/><\/radialGradient><linearGradient id="bz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a4e46"/><stop offset="1" stop-color="#1c1714"/><\/linearGradient><\/defs>
+ <ellipse cx="206" cy="372" rx="150" ry="14" fill="#000" opacity=".35"/>
+ <circle cx="200" cy="200" r="188" fill="url(#bz)"/><circle cx="200" cy="200" r="176" fill="#0e0b09"/><circle cx="200" cy="200" r="170" fill="url(#fg)"/>
+ <path id="wedge" fill="#ff4a1c" opacity=".88"/>
+ <circle cx="200" cy="200" r="104" fill="url(#fg)" opacity=".55"/>
+ ${t}${n}
+ <text x="200" y="262" text-anchor="middle" style="font:600 13px 'Instrument Sans',sans-serif;fill:#8f8379">Jakarta · 1945 → today<\/text>
+ <g class="hand" id="hh" style="transform-origin:200px 200px"><path d="M196 214 L198 112 L200 104 L202 112 L204 214 Z" fill="#e8dfd4"/><\/g>
+ <g class="hand" id="mh" style="transform-origin:200px 200px"><path d="M197.5 222 L198.6 62 L200 50 L201.4 62 L202.5 222 Z" fill="#f6efe6"/><path d="M200 50 L201.4 62 L202.5 222 L200 222 Z" fill="#b9aea3"/><\/g>
+ <circle cx="200" cy="200" r="9" fill="#ff4a1c"/><circle cx="200" cy="200" r="3.5" fill="#140804"/>`;
+}
+function setClock(m){
+ const mm=clamp(m,0,59.95),a=360-mm*6;
+ $('mh').style.transform=`rotate(${a}deg)`;$('hh').style.transform=`rotate(${330+(60-mm)/2}deg)`;
+ if(mm<=0.05){$('wedge').setAttribute('d','M200 200 m-150 0 a150 150 0 1 0 300 0 a150 150 0 1 0 -300 0');$('wedge').setAttribute('opacity','.0')}
+ else{const [x,y]=pt(a,150);$('wedge').setAttribute('d',`M200 200 L${x} ${y} A150 150 0 ${mm*6>180?1:0} 1 200 50 Z`);$('wedge').setAttribute('opacity','.88')}
+}
+// ---------- HERO ----------
+function hero(){
+ const y=S.year,R=M.R[y],m=M.min[y],p=presAt(y),proj=y>Y1;
+ setClock(m);
+ $('yr').textContent=y;$('mins').textContent=fmtM(m);if(M.mc){const u=M.mc[y],f=v=>v<=0?'doomsday':fmtM(v).replace(' to doomsday','');$('unc').textContent=`Uncertainty: from ${f(u.m5)} to ${f(u.m95)}${u.m95>0?' to doomsday':''} in 90% of simulations; worst simulated case ${f(u.mMin)}. Risk score range ${Math.round(u.r5*100)}–${Math.round(u.r95*100)}.`}{const avg=(30-M.min[Y1])/(Y1-Y0),sp=M.speed[y],sec=Math.round(sp*60);$('mv').textContent=S.cum?(y===Y0?'Starting position: the clock begins at 11:30 pm at independence and only moves forward.':`The clock reads ${clockTime(m)}. It moved ${sec>=60?(sp).toFixed(1)+' minutes':sec===1?'1 second':sec+' seconds'} this year, ${(sp/avg).toFixed(1)}× the average yearly pace since 1945, with governance stress at ${Math.round(M.P[y].gov*100)}.`):`Annual reading for ${y} on its own.`}
+ $('flag').innerHTML=proj?`<span class="flag" style="background:var(--gov)">Projection · ${SCEN[S.scen].n} scenario<\/span> <span class="s">Model estimate, not observed data<\/span>`:DEFAULTS[y]?`<span class="flag">Recorded credit event<\/span> <span class="s">${esc(DEFAULTS[y])}<\/span>`:'';
+ $('kR').textContent=Math.round(R*100);
+ const d=y-5>=Y0?Math.round((R-M.R[y-5])*100):null;$('kD').textContent=d==null?'—':(d>0?'+':'')+d;$('kD').className=d>0?'r':d<0?'g':'';
+ {const ph=p&&p.h!=null&&p.h<=y?p.h:null,dp=ph!=null&&ph<y?Math.round((R-M.R[ph])*100):null;$('kDl').innerHTML=d==null?'change over 5 years':`change ${y-5}–${y}, years governed by ${esc([...new Set(YEARS.filter(z=>z>y-5&&z<=y).map(z=>presOf(z)?.s).filter(Boolean))].join(' and '))}${p&&dp!=null?`<br>since ${esc(p.s)} took over in ${ph}: <b class="${dp>0?'r':'g'}">${dp>0?'+':''}${dp}<\/b>`:''}`}
+ $('kP').textContent=p?p.s:'—';$('kPl').textContent=y>2029?'to be elected in 2029':proj?'president (projection)':'president';
+ $('pbars').innerHTML=PILLARS.map(pl=>`<div class="pb"><span>${pl.short}<\/span><div class="bar"><i style="width:${M.P[y][pl.id]*100}%;background:${sevBar(M.P[y][pl.id])}"><\/i><\/div><span class="num">${Math.round(M.P[y][pl.id]*100)}<\/span><\/div>`).join('');
+ const top=topDrivers(y,3);
+ $('drv').textContent='Largest contributors: '+top.map(i=>`${i.name.toLowerCase()} (${fmt(M.raw[y][i.id])} ${i.unit.split(',')[0]})`).join('; ')+'.';
+ let since=null;for(let k=y-1;k>=Y0;k--){if(M.min[k]<=m){since=k;break}}
+ const mt=m<=0?(proj?'Indonesia would reach doomsday':'Indonesia reached doomsday'):`Indonesia ${proj?'would stand':'stands'} ${m<1?'seconds':Math.round(m)+(Math.round(m)===1?' minute':' minutes')} from doomsday`;
+ if(0)$('headline').textContent=`In ${y}${proj?', on the '+SCEN[S.scen].n.toLowerCase()+' path':''}, ${mt}`+(S.cum?'':m>0&&since&&y-since>3?`, the closest since ${since}`:m>0&&!since&&y>Y0?', the closest since independence':'');
+}
+const topDrivers=(y,n)=>IND.filter(i=>M.contrib[y][i.id]!=null&&!S.off.includes(i.id)).sort((a,b)=>M.contrib[y][b.id]-M.contrib[y][a.id]).slice(0,n);
+// ---------- CHARTS ----------
+function timeline(){
+ const svg=$('tl'),W=svg.clientWidth||800,H=320,l=36,r=10,t=26,b=28,iw=W-l-r,ih=H-t-b;
+ const x=y=>l+(y-Y0)/(YP-Y0)*iw,yv=v=>t+ih*(1-v);
+ let s='';
+ const bands=[...PRES.map(p=>({s:p.s,f:p.f,t:p.t===Y1?2029:p.t})),{s:'Next',f:2030,t:2030}];
+ bands.forEach((p,k)=>{const x0=x(Math.max(Y0,p.f-.5)),x1=x(Math.min(YP,p.t+.5));s+=`<rect x="${x0}" y="${t}" width="${x1-x0}" height="${ih}" fill="#fff" opacity="${k%2?.035:0}"/>`;if(x1-x0>p.s.length*6.6+4)s+=`<text x="${(x0+x1)/2}" y="${t-8}" text-anchor="middle">${esc(p.s)}<\/text>`});
+ s+=`<rect x="${x(Y1+.5)}" y="${t}" width="${x(YP)-x(Y1+.5)}" height="${ih}" fill="#93aee0" opacity=".08"/><text x="${(x(Y1+.5)+x(YP))/2}" y="${t+14}" text-anchor="middle" style="fill:#93aee0">Projection<\/text>`;
+ [0,.25,.5,.75,1].forEach(v=>{s+=`<line x1="${l}" x2="${W-r}" y1="${yv(v)}" y2="${yv(v)}" stroke="#3a322c"/><text x="${l-6}" y="${yv(v)+4}" text-anchor="end">${v*100}<\/text>`});
+ [1950,1960,1970,1980,1990,2000,2010,2020,2030].forEach(y=>{if(W>420||y%20===0)s+=`<text x="${x(y)}" y="${H-8}" text-anchor="middle">${y}<\/text>`});
+ Object.keys(DEFAULTS).forEach(y=>{s+=`<rect x="${x(+y)-2}" y="${t+ih-10}" width="4" height="10" fill="#ff4a1c"/>`});
+ const pts=YEARS.map(y=>`${x(y).toFixed(1)},${yv(M.R[y]).toFixed(1)}`);
+ if(M.mc){const up=ALL.map(y=>`${x(y).toFixed(1)},${yv(M.mc[y].r95).toFixed(1)}`),dn=ALL.slice().reverse().map(y=>`${x(y).toFixed(1)},${yv(M.mc[y].r5).toFixed(1)}`);s+=`<polygon points="${up.join(' ')} ${dn.join(' ')}" fill="#f1eae1" opacity=".09"/>`}
+ s+=`<path d="M${x(Y0)},${yv(0)} L${pts.join(' L')} L${x(Y1)},${yv(0)} Z" fill="#ff4a1c" opacity=".14"/><polyline points="${pts.join(' ')}" fill="none" stroke="#ff4a1c" stroke-width="2.5" stroke-linejoin="round"/>`;
+ const sc={reform:'#7bb07a',base:'#f1eae1',crisis:'#ff4a1c'};
+ for(const k of Object.keys(SCEN)){const ys=[Y1,...ALL.filter(y=>y>Y1)];const sel=k===S.scen;s+=`<polyline points="${ys.map(y=>`${x(y).toFixed(1)},${yv(M.alt[k][y]).toFixed(1)}`).join(' ')}" fill="none" stroke="${sc[k]}" stroke-width="${sel?2.5:1.5}" stroke-dasharray="5 4" opacity="${sel?1:.6}"/>`;if(W>500)s+=`<text x="${x(YP)-4}" y="${yv(M.alt[k][YP])-6}" text-anchor="end" style="fill:${sc[k]}">${SCEN[k].n} ${Math.round(M.alt[k][YP]*100)}<\/text>`}
+ const sx=x(S.year);s+=`<line x1="${sx}" x2="${sx}" y1="${t}" y2="${t+ih}" stroke="#f1eae1" stroke-dasharray="3 3"/><circle cx="${sx}" cy="${yv(M.R[S.year])}" r="5" fill="#f1eae1"/>`;
+ const lab=`${S.year}: ${Math.round(M.R[S.year]*100)}`;s+=`<text x="${clamp(sx+8,l,W-r-150)}" y="${yv(M.R[S.year])-10}" style="fill:#f1eae1;font-weight:600">${lab}<\/text>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+ svg.onclick=e=>{const bb=svg.getBoundingClientRect();const y=Math.round(Y0+(e.clientX-bb.left-l)/iw*(YP-Y0));setYear(clamp(y,Y0,YP))};
+ // small multiples
+ $('small').innerHTML=PILLARS.map(p=>`<div><b>${p.short}<\/b> <span class="s">${Math.round(M.P[S.year][p.id]*100)} in ${S.year}<\/span><svg class="chart" data-p="${p.id}" height="110"><\/svg><\/div>`).join('');
+ document.querySelectorAll('#small svg').forEach(sv=>{const w=sv.clientWidth||200,h=110,pid=sv.dataset.p;const xx=y=>(y-Y0)/(YP-Y0)*(w-4)+2,yy=v=>4+(h-20)*(1-v);
+  const pts=YEARS.map(y=>`${xx(y).toFixed(1)},${yy(M.P[y][pid]).toFixed(1)}`).join(' '),pp=ALL.filter(y=>y>=Y1).map(y=>`${xx(y).toFixed(1)},${yy(M.P[y][pid]).toFixed(1)}`).join(' ');
+  sv.setAttribute('viewBox',`0 0 ${w} ${h}`);sv.innerHTML=`<line x1="2" x2="${w-2}" y1="${yy(0)}" y2="${yy(0)}" stroke="#3a322c"/><line x1="2" x2="${w-2}" y1="${yy(.5)}" y2="${yy(.5)}" stroke="#3a322c" stroke-dasharray="2 3"/><polyline points="${pts}" fill="none" stroke="${PCOL[pid]}" stroke-width="2"/><polyline points="${pp}" fill="none" stroke="${PCOL[pid]}" stroke-width="2" stroke-dasharray="4 3" opacity=".8"/><circle cx="${xx(S.year)}" cy="${yy(M.P[S.year][pid])}" r="4" fill="#f1eae1"/><text x="2" y="${h-2}">1945<\/text><text x="${w-2}" y="${h-2}" text-anchor="end">2030<\/text>`});
+ // events
+ const ev=EVENTS.filter(e=>Math.abs(e[0]-S.year)<=1).sort((a,b)=>a[0]-b[0]);
+ $('evh').textContent=`Events around ${S.year}`;
+ $('evs').innerHTML=ev.length?ev.map(e=>`<li><span class="chip" style="background:${PCOL[e[1]]}">${e[0]}<\/span> ${esc(e[2])}<\/li>`).join(''):(S.year>Y1?'<li class="s">A projected year: no recorded events. Upcoming dates to watch: the 2027 and 2028 budgets, the February 2029 general election and the October 2029 inauguration.<\/li>':'<li class="s">No major recorded events within a year of this date.<\/li>');
+}
+// ---------- WEIGHTS ----------
+const PRESETS={Balanced:{eco:9,soc:12,econ:26,gov:14,ext:7,dem:9,res:6,sys:5,unc:12},'Markets view':{eco:4,soc:7,econ:48,gov:10,ext:11,dem:4,res:3,sys:2,unc:11},'Institutions first':{eco:5,soc:12,econ:20,gov:26,ext:5,dem:7,res:4,sys:8,unc:13},'Planetary limits':{eco:24,soc:9,econ:18,gov:9,ext:5,dem:9,res:14,sys:4,unc:8},'People first':{eco:7,soc:14,econ:18,gov:12,ext:5,dem:22,res:7,sys:4,unc:11},'Hidden risks':{eco:7,soc:10,econ:22,gov:12,ext:6,dem:7,res:5,sys:6,unc:25},Equal:Object.fromEntries(['eco','soc','econ','gov','ext','dem','res','sys','unc'].map(k=>[k,11.1]))};
+function weightsUI(){
+ $('presets').innerHTML=Object.keys(PRESETS).map(k=>`<button data-k="${esc(k)}">${esc(k)}<\/button>`).join('');
+ $('presets').onclick=e=>{const k=e.target.dataset.k;if(!k)return;S.w={...PRESETS[k]};store.set('w2',S.w);weightsUI();refresh()};
+ const W=PILLARS.reduce((a,p)=>a+(+S.w[p.id]||0),0)||1;
+ $('wsl').innerHTML=PILLARS.map(p=>`<label for="w_${p.id}" style="margin-bottom:6px">${p.name} <span class="s">${Math.round((+S.w[p.id]||0)/W*100)}% of the composite<\/span><input type="range" id="w_${p.id}" min="0" max="100" value="${+S.w[p.id]||0}"><\/label>`).join('');
+ PILLARS.forEach(p=>{$('w_'+p.id).oninput=e=>{S.w[p.id]=+e.target.value;store.set('w2',S.w);const W2=PILLARS.reduce((a,q)=>a+(+S.w[q.id]||0),0)||1;PILLARS.forEach(q=>{$('w_'+q.id).previousElementSibling.textContent=Math.round((+S.w[q.id]||0)/W2*100)+'% of the composite'});refresh()}});
+ $('indt').innerHTML=PILLARS.map(p=>`<p style="margin:10px 0 0"><b>${p.short}<\/b><\/p>`+IND.filter(i=>i.p===p.id).map(i=>`<label class="tog"><input type="checkbox" data-i="${i.id}" ${S.off.includes(i.id)?'':'checked'}> ${esc(i.name)}<\/label>`).join('')).join('');
+}
+// ---------- DRIVERS ----------
+function drivers(){
+ const y=S.year;$('drh').textContent=`What drives the score in ${y}`;
+ const rows=IND.slice().sort((a,b)=>(M.contrib[y][b.id]||0)-(M.contrib[y][a.id]||0));
+ $('drt').tBodies[0].innerHTML=rows.map(i=>{const v=M.raw[y][i.id],st=M.st[y][i.id],off=S.off.includes(i.id);return`<tr style="${off?'opacity:.45':''}"><td><span class="chip" style="background:${PCOL[i.p]}">${SH[i.id]}<\/span> ${esc(i.name)}<br><small title="${esc(i.src)}">${esc(i.src)}<\/small><\/td><td>${v==null?'no data':fmt(v)+' <small>'+esc(i.unit)+'<\/small>'}<\/td><td style="min-width:120px">${st==null?'—':`<div class="bar"><i style="width:${st*100}%;background:${sevBar(st)}"><\/i><\/div><small>${Math.round(st*100)}<\/small>`}<\/td><td class="num">${off||M.contrib[y][i.id]==null?'off':Math.round(M.contrib[y][i.id]*100)+'%'}<\/td><td>${i.q}<\/td><\/tr>`}).join('');
+}
+// ---------- CORRELATIONS ----------
+function pearson(a,b){const n=a.length;if(n<8)return null;const ma=a.reduce((s,x)=>s+x,0)/n,mb=b.reduce((s,x)=>s+x,0)/n;let c=0,va=0,vb=0;for(let i=0;i<n;i++){c+=(a[i]-ma)*(b[i]-mb);va+=(a[i]-ma)**2;vb+=(b[i]-mb)**2}return va&&vb?c/Math.sqrt(va*vb):null}
+function corr(){
+ const ids=IND.map(i=>i.id),C={},pairs=[];
+ for(const a of ids)for(const b of ids){const xa=[],xb=[];for(const y of YEARS){const u=M.st[y][a],v=M.st[y][b];if(u!=null&&v!=null){xa.push(u);xb.push(v)}}C[a+b]=pearson(xa,xb)}
+ for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){const c=C[ids[i]+ids[j]];if(c!=null&&IND[i].p!==IND[j].p||c!=null&&Math.abs(c)>.6)pairs.push([ids[i],ids[j],c])}
+ const col=c=>c==null?'transparent':c>=0?`rgba(255,74,28,${Math.abs(c)})`:`rgba(147,174,224,${Math.abs(c)})`;
+ $('hm').innerHTML=`<tr><th><\/th>${ids.map(b=>`<th class="c"><span>${SH[b]}<\/span><\/th>`).join('')}<\/tr>`+ids.map(a=>`<tr><th class="r">${SH[a]}<\/th>${ids.map(b=>{const c=C[a+b];return`<td style="background:${col(c)}" title="${SH[a]} × ${SH[b]}: ${c==null?'n/a':c.toFixed(2)}"><\/td>`}).join('')}<\/tr>`).join('');
+ pairs.sort((p,q)=>Math.abs(q[2])-Math.abs(p[2]));
+ $('pairs').innerHTML=pairs.slice(0,10).map(([a,b,c])=>`<li><b class="${c>0?'r':''}" style="${c<0?'color:var(--gov)':''}">${c>0?'+':''}${c.toFixed(2)}<\/b> ${SH[a]} and ${SH[b].toLowerCase()}<br><small>${pairText(a,b,c)}<\/small><\/li>`).join('');
+}
+function pairText(a,b,c){const n1=IND.find(i=>i.id===a).name.toLowerCase(),n2=IND.find(i=>i.id===b).name.toLowerCase();return c>0?`Stress in ${n1} and stress in ${n2} tend to rise and fall together.`:`When stress in ${n1} rises, stress in ${n2} tends to ease.`}
+// ---------- SCORECARD ----------
+const KPI=[['taxr',13,10],['poverty',8,15],['unemp',5,8],['food',7,15],['infl',4,10],['fx',5,20],['debt',40,60],['deficit',2.5,3.5],['reserves',6,3],['growth',5,2],['cpi',45,30],['forest',0.2,0.6],['fire',0.3,1.5],['conflict',100,1000],['trust',65,40],['demo',0.5,0.25]];
+function kpiRate(id,v,g,r){if(v==null)return null;const up=g>r;return up?(v>=g?2:v<=r?0:1):(v<=g?2:v>=r?0:1)}
+function yearPoints(y){let s=0;for(const [id,g,r] of KPI){s+=kpiRate(id,M.raw[y][id],g,r)??1}return s*24/(KPI.length*2)}
+function presGrade(p){
+ // Fair grade: judged from the state of the country in the year they took power (h) to their last year (t).
+ // 75% = change delivered in composite risk (net of global shocks); 25% = average scorecard level during the term.
+ const ys=YEARS.filter(y=>y>=p.f&&y<=p.t),avg=ys.reduce((a,y)=>a+yearPoints(y),0)/ys.length;
+ const h=p.h,e=p.e||p.t,Wt=PILLARS.reduce((a,q)=>a+(+S.w[q.id]||0),0)||1,nE=IND.filter(i=>i.p==='econ'&&!S.off.includes(i.id)).length||1;
+ const dR=M.R[e]-M.R[h],shock=(M.st[e].shock-M.st[h].shock)*((+S.w.econ||0)/Wt)/nE,adj=dR-shock;
+ const change=clamp(50-adj*250,0,100),level=avg/24*100,tot=0.75*change+0.25*level;
+ return{avg,level,change,dR,adj,tot,h,e,grade:tot>=75?'A':tot>=60?'B':tot>=45?'C':tot>=30?'D':'E'}}
+function scorecard(){
+ const y=S.year;$('sch').textContent=`Official performance scorecard, ${y}`;
+ const lab=['Red','Amber','Green'],cls=['r','a','g'];
+ $('sct').tBodies[0].innerHTML=KPI.map(([id,g,r])=>{const i=IND.find(x=>x.id===id),v=M.raw[y][id],k=kpiRate(id,v,g,r);return`<tr><td>${esc(i.name)}<br><small>${esc(i.unit)}<\/small><\/td><td>${fmt(v)}<\/td><td>${g>r?'≥':'≤'} ${g}<\/td><td>${g>r?'≤':'≥'} ${r}<\/td><td class="${k==null?'':cls[k]}"><b>${k==null?'n/a':lab[k]}<\/b><\/td><\/tr>`}).join('');
+ const pts=yearPoints(y),p=y>Y1?null:presOf(y),pg=p?presGrade(p):null;
+ $('scs').innerHTML=`${pts} of 24 points <span class="s" style="font:16px 'Instrument Sans',sans-serif">${p?`· ${esc(p.n)}’s ${p.t===Y1?'term-to-date':'term'} grade: <b style="color:var(--ink)">${pg.grade}<\/b> (score ${Math.round(pg.tot)}/100: change delivered ${Math.round(pg.change)}, level ${Math.round(pg.level)})`:''}<\/span>`;
+}
+// ---------- PRESIDENTS ----------
+// Share of each transition year by months in office (Suharto to Habibie on 21 May 1998, etc.)
+const TRANS={1967:{Sukarno:.2,Suharto:.8},1998:{Suharto:.39,Habibie:.61},1999:{Habibie:.8,'Gus Dur':.2},2001:{'Gus Dur':.56,Megawati:.44},2004:{Megawati:.8,SBY:.2},2014:{SBY:.8,Jokowi:.2},2024:{Jokowi:.8,Prabowo:.2}};
+function presMoved(p){let min=0,yrs=0;for(const y of YEARS){if(y===Y0)continue;const sh=TRANS[y]?(TRANS[y][p.s]||0):(presOf(y)===p?1:0);min+=sh*(M.speed[y]||0);yrs+=sh}return{min,yrs:yrs||1}}
+function presidents(){
+ $('prs').innerHTML=PRES.map(p=>{const ys=YEARS.filter(y=>y>=p.f&&y<=p.t),avgR=ys.reduce((a,y)=>a+M.R[y],0)/ys.length,g=presGrade(p),worst=ys.reduce((a,y)=>M.R[y]>M.R[a]?y:a,ys[0]);const pv=PILLARS.map(pl=>({pl,v:ys.reduce((a,y)=>a+M.P[y][pl.id],0)/ys.length}));
+ return`<div class="card" style="margin-bottom:14px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.3fr);gap:18px" data-pc>
+ <div><h3 style="margin-bottom:2px">${esc(p.n)}<\/h3><span class="s">${p.f===1945?'1945':p.f}–${p.t===Y1?'present':p.t}<\/span><p style="margin-top:10px;font-size:15px">${esc(p.note)}<\/p><\/div>
+ <div><span class="big">${g.grade}<\/span> <span class="s">${p.t===Y1?'term-to-date grade':'scorecard grade'}<\/span><p style="margin:8px 0 0">Average risk <b>${Math.round(avgR*100)}<\/b> · ${(()=>{const mv=presMoved(p);return S.cum?`clock moved ${mv.min.toFixed(1)} min, ${Math.round(mv.min*60/mv.yrs)} s a year`:''})()}<\/p><p style="margin:0">Risk ${Math.round(M.R[g.h]*100)} when taking power (${g.h}) → ${Math.round(M.R[g.e]*100)} in ${g.e} <b class="${g.dR>0?'r':'g'}">(${g.dR>0?'+':''}${Math.round(g.dR*100)})<\/b><br><span class="s">Score ${Math.round(g.tot)}/100: change ${Math.round(g.change)}, level ${Math.round(g.level)}<\/span><\/p><\/div>
+ <div>${pv.map(o=>`<div class="pb"><span>${o.pl.short}<\/span><div class="bar"><i style="width:${o.v*100}%;background:${sevBar(o.v)}"><\/i><\/div><span class="num">${Math.round(o.v*100)}<\/span><\/div>`).join('')}<\/div><\/div>`}).join('');
+ document.querySelectorAll('[data-pc]').forEach(c=>{if(c.clientWidth<640)c.style.gridTemplateColumns='minmax(0,1fr)'});
+}
+// ---------- LEDGER + OPP COST ----------
+const OC=[['Free Nutritious Meals (MBG), 2026 allocation',335,1.0,1.5],['Village cooperatives (KDMP) credit',240,0.6,1.2],['IKN, state-budget share',90,0.6,1.3],['Food estates, 2020–2026 (rough)',15,0.3,1.2],['High-speed rail cost overrun',19,0.4,1.2],['Custom',100,1.0,1.5]];
+function ledger(){
+ $('led').tBodies[0].innerHTML=LEDGER.map(l=>`<tr><td><b>${esc(l.p)}<\/b><br><small>${esc(l.src)}<\/small><\/td><td>${esc(l.y)}<\/td><td>${esc(l.amt)}<\/td><td>${esc(l.loss)}<\/td><td>${esc(l.kind)}<\/td><td>${esc(l.ev)}<\/td><\/tr>`).join('');
+ $('ocp').innerHTML=OC.map((o,k)=>`<option value="${k}">${esc(o[0])}<\/option>`).join('');
+ const pick=k=>{const o=OC[k];$('ocs').value=o[1];$('ocm').value=o[2];$('oca').value=o[3];oc()};
+ $('ocp').onchange=e=>pick(+e.target.value);['ocs','ocm','oca'].forEach(id=>$(id).oninput=oc);pick(0);
+}
+function oc(){const s=+$('ocs').value||0,m=+$('ocm').value||0,a=+$('oca').value||0,l=s*(a-m);$('ocr').textContent=(l>=0?'Rp ':'−Rp ')+Math.abs(l).toLocaleString('en-US',{maximumFractionDigits:1})+' trillion';$('ocn').textContent=l>=0?`Output forgone versus the alternative, about ${(l/25000*100).toFixed(2)}% of 2026 GDP (taken as roughly Rp 25,000 trillion). This is a scenario under your assumptions, not a measured loss.`:'Under these assumptions the programme outperforms the alternative.'}
+// ---------- COMPARE ----------
+const CK=['infl','fx','debt','deficit','reserves','growth','cpi','unrest'];
+function peerScore(p){const st=CK.map(k=>{const i=IND.find(x=>x.id===k);return norm(i,p[k])});return{st,R:st.reduce((a,b)=>a+b,0)/st.length}}
+function compare(){
+ const sc=PEERS.map(p=>({p,...peerScore(p)}));const idn={p:{c:'Indonesia',y:Y1},...peerScore(Object.fromEntries(CK.map(k=>[k,M.raw[Y1][k]])))};
+ const dflt=sc.filter(s=>s.p.def),avg=dflt.reduce((a,s)=>a+s.R,0)/dflt.length;
+ $('cmh').textContent=`On core macro stress, Indonesia in ${Y1} scores ${Math.round(idn.R*100)} against ${Math.round(avg*100)} for the average country in its default year`;
+ const card=s=>`<div class="card"><div class="top"><h3 style="margin:0">${esc(s.p.c)} ${s.p.y}<\/h3><span>${s.p.def?'<span class="flag">Defaulted<\/span>':''} <b>${Math.round(s.R*100)}<\/b><\/span><\/div>${CK.map((k,j)=>`<div class="pb" style="grid-template-columns:6.5em minmax(0,1fr) 3.2em"><span class="s">${SH[k]}<\/span><div class="bar"><i style="width:${s.st[j]*100}%;background:${sevBar(s.st[j])}"><\/i><\/div><span class="num s">${s.p[k]!=null?fmt(s.p[k]):''}<\/span><\/div>`).join('')}${s.p.note?`<p class="s" style="margin:10px 0 0">${esc(s.p.note)}<\/p>`:''}<\/div>`;
+ idn.p={c:'Indonesia',y:Y1,...Object.fromEntries(CK.map(k=>[k,M.raw[Y1][k]])),note:'Today, scored the same way as the peers.'};
+ $('cmp').innerHTML=`<div class="grid2">${[idn,...sc.filter(s=>!(s.p.c==='Indonesia'&&s.p.y===Y1))].map(card).join('')}<\/div><p class="s" style="margin-top:14px">Peer values: IMF World Economic Outlook and Article IV reports, World Bank WDI, Transparency International, ACLED; unrest coded on the same 0–10 scale. Reserve cover is usable reserves where reported.<\/p>`;
+}
+// ---------- RECOMMENDATIONS ----------
+const REC={preman:'Treat extortion of licensed firms as organised crime: a national hotline for investors, prosecution of ormas leaders who order shakedowns, dissolution of groups that repeat it, and regional heads held responsible for security in their industrial zones.',fire:'Enforce zero-burning rules with licence revocation, rewet drained peat, and fund village fire brigades before the dry season rather than after it.',peat:'Block drainage canals on peat domes, halt new peat conversion and publish concession maps so liability for fires can be traced.',forest:'Freeze conversion of natural forest for food estates and nickel until independent feasibility and environmental reviews are complete; restore the 30% regional forest-cover floor removed by the Job Creation law.',disaster:'Tie disaster budgets to watershed protection and risk-based spatial planning; deforested catchments multiplied the 2025 Sumatra flood toll.',species:'Make biodiversity offsets binding for extractive licences and prosecute wildlife trafficking networks, not only couriers.',conflict:'Seek a negotiated settlement in Papua on the Aceh 2005 model, with audited special-autonomy funds and civilian oversight of security operations.',state:'Bind police and military to accountable rules of engagement, prosecute excessive force, and complete judicial settlement of past gross violations.',hr:'Strengthen Komnas HAM, ratify the convention on enforced disappearance, and protect journalists and peaceful protesters.',unrest:'Answer the grievances behind protests, from legislators’ privileges to living costs, with visible concessions and dialogue; keep the military out of civil policing.',infl:'Protect Bank Indonesia’s independence and its inflation target; rule out monetary financing of the budget.',fx:'Rebuild foreign-exchange buffers, deepen the domestic bond market and communicate a coherent policy mix rather than relying on intervention alone.',debt:'Anchor debt below 40% of GDP in a medium-term fiscal framework with a published debt-sustainability analysis.',service:'Raise the tax ratio from about 10% toward 15% of GDP by broadening the base and removing exemptions, so interest stops crowding out development spending.',deficit:'Keep the 3% deficit ceiling in law and fund new programmes only from identified revenue or reallocation, costed by an independent fiscal council.',reserves:'Hold reserves above six months of imports and keep regional and bilateral swap lines active.',growth:'Raise productivity through education quality, logistics and export diversification beyond raw commodities.',ihsg:'Restore market integrity: enforce free-float rules, prosecute manipulation, address concentrated ownership, and insulate IDX and OJK from political pressure.',sent:'Make policy predictable: no surprise regulation, an independent finance ministry and central bank, and Danantara under BPK audit with an independent board.',cpi:'Restore the KPK’s independence, pass the asset-forfeiture bill and digitise procurement from planning to payment.',graft:'Publish procurement and beneficial-ownership registers and set asset-recovery targets for grand-corruption prosecutions.',waste:'Put MBG, KDMP, food estates and other flagship programmes through independent cost-benefit and impact evaluation; scale only what works and publish outcomes quarterly.',shock:'Save commodity windfalls in a stabilisation fund so external shocks do not become fiscal crises.',trust:'Earn trust through visible accountability: act on audit findings, publish programme results and cut legislators’ privileges.',demo:'Protect the independence of the Constitutional Court, KPK, press and civil society, and reverse the spread of military officers into civilian posts.',eff:'Professionalise the civil service through merit appointments and judge programmes by outcomes rather than budget absorption.',war:'Invest in deterrence and diplomacy in the South China Sea, and settle maritime boundaries, so external confrontation never competes with the budget.',trade:'Diversify trading partners and keep multilateral ties (WTO, ASEAN, IMF) strong, so no single partner’s withdrawal can trigger a crisis.',xconc:'Move exports up the value chain beyond coal, palm oil and raw nickel, and save commodity windfalls in a stabilisation fund.',xdebt:'Monitor and cap unhedged corporate foreign borrowing, the channel that broke the economy in 1997–98.',poverty:'Protect the poor with targeted, data-driven transfers (DTKS/DTSEN) rather than broad subsidies, and raise the poverty line toward international standards so progress is measured honestly.',gini:'Make taxation more progressive, tax land and luxury wealth, and widen access to credit and quality schooling outside Java.',unemp:'Support labour-intensive manufacturing, vocational training linked to employers, and a working unemployment insurance scheme (JKP).',epi:'Fund surveillance, vaccines and primary care before the next pandemic, and keep BPJS Kesehatan financially sound.',life:'Cut stunting and maternal mortality through water, sanitation and primary-care investment rather than headline programmes alone.',depend:'Use the closing demographic window: invest in skills and pensions now, before ageing raises the dependency ratio after the 2030s.',displace:'Plan relocation and recovery funds in advance for disasters and conflict, and protect forests that shield settlements from floods.',oilimp:'Reduce oil import dependence through public transport, electrification and credible renewable targets, not only biofuel mandates that drive deforestation.',esub:'Replace blanket fuel and electricity subsidies with targeted support, and index prices to protect the budget from oil shocks.',food:'Raise smallholder productivity and diversify diets beyond rice; food security does not require clearing forest for food estates.',rice:'Keep Bulog reserves adequate and trade open, so harvest failures do not become price spikes.',drought:'Build water storage, irrigation maintenance and early warning for El Niño years, which have preceded most of Indonesia’s fire and food crises.',bloat:'Shrink the cabinet and overlapping agencies, prune regulations, and audit whether each layer of bureaucracy pays for itself.',infra:'Maintain what has been built: budget for upkeep of roads, grids and water systems, not only for new megaprojects.',digital:'Close the digital divide outside Java and protect state data systems, after repeated national data breaches.',taxr:'Raise the tax ratio toward 15% of GDP with Coretax, fewer exemptions and taxing the wealthy, so the state can absorb shocks without borrowing.',soe:'Publish the full balance sheets of Danantara and large SOEs, put them under BPK audit, and stop using them for off-budget megaprojects.',cbind:'Keep Bank Indonesia’s mandate narrow and its governors protected from dismissal; end burden-sharing as soon as possible.',polunc:'Announce major measures with notice and consultation; no overnight export bans, budget cuts or regulatory reversals.',milciv:'Return active officers to defence duties and keep civilian programmes such as food estates and school meals under civilian management.',datacred:'Guarantee BPS independence, publish microdata and methods, and adopt the World Bank poverty line alongside the national one.',midcls:'Protect the middle class with stable jobs, affordable housing and fair taxation; it carries the tax base and consumption.',gamble:'Shut down online-gambling payment channels, prosecute illegal lenders, and give over-indebted households a debt-relief route.',polar:'Enforce equal citizenship and punish hate speech and campaign polarisation impartially.',coast:'Stop groundwater extraction in Jakarta and Pantura, deliver piped water, and plan managed retreat rather than relying on a sea wall alone.',tail:'Enforce building codes, fund tsunami early warning and keep a catastrophe-risk insurance pool so a megathrust disaster is not also a fiscal disaster.',rigid:'Keep elites contestable: protect competitive elections, independent media and civil society, so the system can admit mistakes and change course.',lead:'Settle eligibility and credential disputes before elections, with clear succession rules, so that leadership crises cannot become market crises.'};
+function remedies(){
+ const y=S.year;$('rmh').textContent=`What would slow the clock in ${y}`;
+ $('prio').innerHTML=topDrivers(y,6).map((i,n)=>`<div class="card"><span class="s">#${n+1} · stress ${Math.round(M.st[y][i.id]*100)}<\/span><div class="bar" style="margin:6px 0 8px"><i style="width:${M.st[y][i.id]*100}%;background:${sevBar(M.st[y][i.id])}"><\/i><\/div><b>${esc(SH[i.id])}<\/b><p style="margin:6px 0 0;font-size:14.5px">${esc(REC[i.id])}<\/p><\/div>`).join('');
+ $('agenda').innerHTML=PILLARS.map(p=>`<div class="card"><b style="font-family:var(--display);font-size:17px">${p.name}<\/b><ul>${IND.filter(i=>i.p===p.id).slice(0,4).map(i=>`<li>${esc(REC[i.id])}<\/li>`).join('')}<\/ul><\/div>`).join('');
+}
+// ---------- LEADERS ----------
+const GATES=['No corruption conviction and not a named suspect of the KPK or Attorney General.','Complete, audited asset declaration (LHKPN) and disclosed business interests, including family firms.','No adverse findings by Komnas HAM or a court regarding gross human-rights violations.','Credentials and legal eligibility verified before nomination, not litigated after the vote.','A costed fiscal plan with financing sources, reviewed by an independent fiscal body.','Full campaign-finance disclosure, with donors above a threshold named.','Passes the four warning-sign test of Levitsky and Ziblatt (How Democracies Die, 2018): does not reject democratic rules (for example ending direct elections or extending term limits), does not deny opponents’ legitimacy, does not tolerate or encourage political violence by militias, ormas or troops, and is not ready to curb the press, courts or opposition.'];
+const CRIT=[['Integrity and transparency record',20,'Corruption is the strongest predictor of waste in this model; grand-corruption cases (BLBI, e-KTP, Jiwasraya, Timah, MBG) are the largest losses in the ledger.'],
+ ['Economic and fiscal competence',15,'Reinhart and Rogoff (This Time Is Different, 2009) show defaults follow debt build-ups, banking crises and currency collapses; Besley, Montalvo and Reynal-Querol (Economic Journal, 2011) find growth is higher under more educated leaders.'],
+ ['Respect for independent institutions',15,'Jones and Olken (QJE, 2005) find leaders matter for growth and monetary policy, and most where they face few constraints; Acemoglu and Robinson (Why Nations Fail, 2012) link lasting prosperity to inclusive institutions.'],
+ ['Evidence-based policy and evaluation',5,'Programmes launched without pilots or cost-benefit tests (the 1995 Mega Rice Project, food estates, MBG) account for much of the low-return spending in the ledger.'],
+ ['Human-rights record',10,'State violence (1965–66, Dili 1991, May 1998, Papua) coincides with the highest socio-political stress; the Fund for Peace Fragile States Index scores human rights as a core legitimacy indicator.'],
+ ['Ecological care and restoration',15,'Not only less exploitation but active repair: rewetting drained peat (the 2016 restoration agency target was 2 million ha), replanting mangroves (600,000 ha target from 2020), protecting remaining primary forest and respecting customary land. The 1997 and 2015 fires cost Indonesia roughly US$9 billion and US$16 billion, on top of health damage.'],
+ ['Crisis-management record',10,'Habibie turned the 1998 collapse around within 17 months; the 2020 policy response stopped the COVID crash within weeks. Response speed decides how deep a crisis gets.'],
+ ['Merit-based team, no dynastic conflicts',10,'The Fund for Peace index scores factionalised elites as a driver of state fragility; the 2023 Constitutional Court age ruling that opened the vice-presidency to the president’s son damaged trust in courts.']];
+function leaders(){
+ $('gates').innerHTML=GATES.map(g=>`<li>${esc(g)}<\/li>`).join('');
+ const v=store.get('cand',CRIT.map(()=>6));
+ $('crit').innerHTML=CRIT.map((c,k)=>`<label for="c_${k}">${c[0]} <span class="s">weight ${c[1]} · <b id="cv_${k}">${v[k]}<\/b>/10<\/span><input type="range" id="c_${k}" min="0" max="10" value="${v[k]}"><span class="s" style="display:block;margin:-4px 0 10px">${esc(c[2])}<\/span><\/label>`).join('')+'<p class="s">Example ratings of 6 are sample values; move the sliders to rate a real candidate.<\/p>';
+ const upd=()=>{const vals=CRIT.map((c,k)=>+$('c_'+k).value);store.set('cand',vals);CRIT.forEach((c,k)=>$('cv_'+k).textContent=vals[k]);const s=CRIT.reduce((a,c,k)=>a+c[1]*vals[k]/10,0);const low=CRIT.filter((c,k)=>vals[k]<4).map(c=>c[0].toLowerCase());$('cscore').textContent=Math.round(s)+' / 100';$('cband').textContent=(s>=80?'Strong: fit to lead through a crisis.':s>=65?'Acceptable, with the weak points below watched closely.':s>=50?'Risky: likely to add to the score rather than reduce it.':'Unfit for office on this framework.')+(low.length?' Below 4: '+low.join(', ')+'.':'')};
+ CRIT.forEach((c,k)=>$('c_'+k).oninput=upd);upd();
+}
+
+// ---------- SURVIVAL GUIDE ----------
+function horizon(sc){
+ const on=IND.filter(i=>!S.off.includes(i.id));let m=M.min[Y1],zone=null,mid=null,R2030=null,D2030=null,m2030=null;
+ for(let k=1;k<=30;k++){const y=Y1+k,t={st:{...M.st}};t.st[y]={};for(const i of IND)t.st[y][i.id]=projSt(M.st,i,k,sc);const o=yearCalc(t,y,on,false);
+  if(y===2030)R2030=o.R;if(zone==null&&o.R>=0.6)zone=y;const D=solv(t.st[y]);if(y===2030)D2030=D;m=tick(m,o.R,o.P.gov,D);if(y===2030)m2030=m;if(mid==null&&m<=0)mid=y}
+ return{zone,mid,m,D2030,m2030};
+}
+const SIG=[['Rupiah per US dollar','about 18,400 (record low 18,447)','weaker than 20,000',1],['Foreign-exchange reserves','about 5.8 months of imports','below 4 months',0],['Fiscal deficit','2.85% of GDP (2026 outlook)','above the 3% legal cap',1],['Inflation (since Prabowo took office)','Prices up about 6.1% in total since Oct 2024 (BPS CPI 106.01 to 112.51 in Nov 2026), about 2.9% a year. The yearly rate rose from 1.7% (Oct 2024) to 2.9% (Dec 2025) and 3.0% (Nov 2026), near the top of BI’s 1.5–3.5% target. Core inflation 2.4%; rice and chillies lead; North Sulawesi 7.5%. The rupiah’s fall from about 15,700 to 18,400 per dollar has not fully reached prices yet.','yearly rate above 8%',0],['IHSG fall from peak','about 39% (8,647 to 5,260)','more than 40%',2],['Sovereign rating','outlook negative (Moody’s, Fitch)','cut to junk (below BBB−)',1],['Interest bill','about 23% of revenue','above 30%',1],['Foreign selling of stocks','Rp 98 trillion net in 2026','above Rp 100 trillion',1],['Street unrest','troops deployed; 157 detained in November','deaths and a state of emergency',1],['Central bank financing the budget','not in 2026','direct BI purchases to fund the deficit',0],['Capital controls or bank runs','none','limits on withdrawals or FX conversion',0]];
+const HH=['Build an emergency fund of 6 to 12 months of spending, split across at least two banks and kept within the LPS guarantee.','Hold part of your savings outside the rupiah: dollars, Singapore dollars or physical gold (Antam). In 1998 the rupiah lost about 80%; gold in rupiah terms more than tripled.','Pay down floating-rate and dollar-denominated debt now; interest rates rise in a currency crisis (BI raised rates to 70% in 1998).','Keep 1 to 3 months of rice, cooking oil, medicine and essentials; prices of imported goods move first.','Protect income: build a second skill or side income, and keep BPJS Kesehatan and Ketenagakerjaan contributions current.','Keep key documents (KTP, KK, passports, certificates, bank details) scanned and stored safely offline.','Do not panic-sell property or stocks at the bottom, and do not lend to relatives’ businesses or schemes promising high returns.','Stay informed from primary sources (BI, Kemenkeu, OJK, LPS) rather than viral messages, which spread bank-run rumours.'];
+const CRASH=[['Asian financial crisis','Jul 1997 to Sep 1998','about 740 to 256','−65%','about 6 years (2004)','The deepest fall came after the IMF deal and the May 1998 riots; buying in late 1998 roughly doubled money within a year.'],['Global financial crisis','Jan to Oct 2008','about 2,830 to 1,111','−61%','about 2 years (2010)','Commodity exporters fell hardest, then led the rebound when China stimulated.'],['COVID-19','Jan to Mar 2020','about 6,325 to 3,937','−38%','about 10 months (early 2021)','Policy response (BI rate cuts, fiscal stimulus) marked the bottom within weeks.'],['MSCI freeze and confidence crisis','Jan to Dec 2026','about 8,647 to 5,260','−39%','not yet','A governance-driven fall: unlike 2020, recovery needs credible reform of free float, oversight and policy predictability, not just rate cuts.']];
+const ALLOC=[['Low (below 25)','10–15%','20–30%','5%','50–65%'],['Guarded (25–40)','15–20%','25–30%','5–10%','40–55%'],['Elevated (40–55)','20–30%','25–30%','10–15%','30–40%'],['Severe (55–70)','30–40%','15–25% (short tenor)','15–20%','15–25%, defensive only'],['Critical (70+)','40–50%, split across banks','10% (short tenor)','20–25%','10% or less; buy in small steps after the policy response']];
+const BS={sell:['Composite risk rising fast (more than 10 points in two years) while governance stress is above 50.','Three or more early-warning signals red at once.','Companies with large dollar debt and rupiah income, or with very low free float that MSCI or FTSE may remove.','When you need the money within 2 years: crises can last longer than savings.'],buy:['After a fall of 40% or more, when a credible policy response arrives (an IMF or swap-line package, a new reform team, rate decisions that stabilise the rupiah).','Buy in steps over 6 to 12 months (dollar-cost averaging) rather than trying to catch the exact bottom.','Prefer strong balance sheets: low debt, dollar income, dividends, high free float.','Watch foreign flows: the first weeks of net foreign buying after a long selling streak have marked past turning points.']};
+const SECT=[['Usually resilient','Exporters with dollar revenue (coal, palm oil, nickel processors with low debt), consumer staples, telecoms, healthcare, gold miners, large banks with high capital ratios.'],['Usually vulnerable','Property and construction, companies with unhedged dollar debt, importers (pharma raw materials, electronics, autos), state-owned contractors tied to stalled projects, thinly traded conglomerate stocks.']];
+function survive(){
+ const z=band(M.R[S.year]),zi={low:0,guarded:1,elevated:2,severe:3,critical:4}[z];
+ $('when').innerHTML=Object.keys(SCEN).map(k=>{const hz=horizon(k);return`<div class="card"><b>${SCEN[k].n}<\/b><div class="big" style="font-size:34px;margin:6px 0;color:${k==='crisis'?'var(--acc)':k==='reform'?'var(--ok)':'var(--ink)'}">${clockTime(hz.m2030)}<\/div><span class="s">in 2030, ${fmtM(hz.m2030).toLowerCase()}; solvency stress ${Math.round(hz.D2030*100)} of 100 (default level ${DMID*100}). ${hz.mid?'If the trend runs on, doomsday in '+hz.mid+'.':'Not at doomsday by '+(Y1+30)+' ('+clockTime(hz.m)+').'} ${hz.zone?'Risk enters the 1998-level crisis zone in '+hz.zone+'.':'Yearly risk stays below the 1998-level crisis zone.'}<\/span><\/div>`}).join('');
+ const r=y=>M.raw[y]||{},f=(v,u)=>v==null?'—':fmt(v)+u,ind=y=>[f(r(y).debt,'%'),f(r(y).service,'%'),f(r(y).deficit,'%'),f(r(y).reserves,' months'),f(r(y).fx,'%'),f(r(y).infl,'%')];
+ const rows=[['Indonesia now ('+Y1+')',...ind(Y1),Math.round(M.D[Y1]*100)],['Indonesia 1966 (stopped paying, debts rescheduled)',...ind(1966),Math.round(M.D[1966]*100)],['Indonesia 1998 (IMF rescue, no bond default)',...ind(1998),Math.round(M.D[1998]*100)],
+  ['Sri Lanka 2022 (defaulted April 2022)','128%','—','10.4%','US$1.9bn gross, mostly a China swap','rupee fell from about 202 to about 300 per dollar','57% (Dec)','—'],
+  ['Ghana 2022 (suspended payments Dec 2022)','—','70–100% of revenue','—','under 3 months','—','about 50% (Nov)','—']];
+ $('solv').tBodies[0].innerHTML=rows.map(x=>`<tr>${x.map((c,i)=>i?`<td>${esc(String(c))}<\/td>`:`<td><b>${esc(c)}<\/b><\/td>`).join('')}<\/tr>`).join('');
+ const ST=[['clr','✓','Clear','safe for now'],['wat','!','Watch','moving toward the red line'],['red','●','Red','at the red line']];
+ const pill=k=>`<span class="st st-${ST[k][0]}"><i>${ST[k][1]}<\/i>${ST[k][2]}<\/span>`;
+ const sorted=[...SIG].sort((x,y)=>y[3]-x[3]);
+ $('sig').tBodies[0].innerHTML=sorted.map(s=>`<tr class="row-${ST[s[3]][0]}"><td>${pill(s[3])}<br><span class="s">${ST[s[3]][3]}<\/span><\/td><td><b>${esc(s[0])}<\/b><\/td><td>${esc(s[1])}<\/td><td>${esc(s[2])}<\/td><\/tr>`).join('');
+ const reds=SIG.filter(s=>s[3]===2).length,amb=SIG.filter(s=>s[3]===1).length,clr=SIG.filter(s=>s[3]===0).length;
+ $('sigs').innerHTML=`<span class="tl"><span class="st st-red big2"><i>●<\/i>${reds} Red<\/span><span class="st st-wat big2"><i>!<\/i>${amb} Watch<\/span><span class="st st-clr big2"><i>✓<\/i>${clr} Clear<\/span><\/span><span class="gauge" aria-label="${reds} of 3 reds needed for a crisis pattern">${[0,1,2].map(k=>`<b class="${k<reds?'on':''}"><\/b>`).join('')}<\/span><span class="s">${reds>=3?'Crisis pattern: three or more reds at once, as in 1997–98.':`${reds} of the 3 reds that mark a crisis pattern (as in 1997–98).`}<\/span>`;
+ $('hhl').innerHTML=HH.map(x=>`<li style="margin-bottom:8px">${esc(x)}<\/li>`).join('');
+ $('crash').tBodies[0].innerHTML=CRASH.map(c=>`<tr><td><b>${esc(c[0])}<\/b><\/td><td>${esc(c[1])}<br><small>${esc(c[2])}<\/small><\/td><td class="r">${esc(c[3])}<\/td><td>${esc(c[4])}<\/td><td>${esc(c[5])}<\/td><\/tr>`).join('');
+ $('alloc').tBodies[0].innerHTML=ALLOC.map((r,k)=>`<tr style="${k===zi?'background:var(--bg3);font-weight:600':''}">${r.map((c,j)=>`<td class="${j?'num':''}">${esc(c)}${j===0&&k===zi?' ← '+S.year:''}<\/td>`).join('')}<\/tr>`).join('');
+ $('bs').innerHTML=`<p><b class="r">Signals to reduce risk<\/b><\/p><ul>${BS.sell.map(x=>`<li>${esc(x)}<\/li>`).join('')}<\/ul><p><b class="g">Signals to start buying<\/b><\/p><ul>${BS.buy.map(x=>`<li>${esc(x)}<\/li>`).join('')}<\/ul>`;
+ $('sect').innerHTML=SECT.map(s=>`<div class="card"><b>${esc(s[0])}<\/b><p style="margin:6px 0 0">${esc(s[1])}<\/p><\/div>`).join('');
+ $('svh').textContent=`How to get through it: ${S.year} is at the ${z} level`;
+}
+function runway(){const v=id=>Math.max(0,+$(id).value||0);const x=v('rx'),i=v('ri'),f=v('rf'),inc=v('rin'),d=v('rd')/100,p=v('rp')/100;store.set('run',{rx:x,ri:i,rf:f,rin:inc,rd:d*100,rp:p*100});
+ const cost=x*(1+p)-inc,assets=i+f/(1-Math.min(d,.95));
+ if(cost<=0){$('rr').textContent='Covered';$('rrn').textContent='Your crisis income covers your higher costs.';return}
+ const mo=assets/cost;$('rr').textContent=(mo>=120?'10+ years':mo.toFixed(1)+' months');$('rrn').textContent=`Costs rise to Rp ${Math.round(x*(1+p)).toLocaleString('en-US')} a month; your dollar or gold savings become worth Rp ${Math.round(f/(1-Math.min(d,.95))).toLocaleString('en-US')}. ${mo<6?'Below six months: build the emergency fund first.':mo<12?'Six to twelve months: reasonable, keep adding.':'Over a year: well prepared.'}`}
+// ---------- REPORT ----------
+function reportText(){
+ const y=S.year,R=M.R[y],m=M.min[y],p=presAt(y),P=M.P[y];
+ const R5=y-5>=Y0?M.R[y-5]:null,all=YEARS.map(k=>M.R[k]).sort((a,b)=>a-b),pct=Math.round(all.filter(v=>v<=R).length/all.length*100);
+ const top=topDrivers(y,5),L=[];
+ L.push(`INDONESIA STATE BANKRUPTCY RISK ASSESSMENT, ${y}${y>Y1?' (PROJECTION, '+SCEN[S.scen].n.toUpperCase()+' SCENARIO)':''}`,'');
+ if(y>Y1)L.push(`This is a model projection, not observed data. Under the ${SCEN[S.scen].n.toLowerCase()} scenario, composite risk in ${YP} would be ${Math.round(M.alt[S.scen][YP]*100)}, against ${Math.round(M.alt.reform[YP]*100)} with reform and ${Math.round(M.alt.crisis[YP]*100)} in a crisis.`,'');
+ L.push(`Clock position: ${fmtM(m)}${M.mc?` (90% simulation range ${fmtM(M.mc[y].m5).replace(' to doomsday','')} to ${fmtM(M.mc[y].m95)}; worst simulated case ${fmtM(M.mc[y].mMin)})`:''}. Composite risk ${Math.round(R*100)} of 100, a ${band(R)} reading.${DEFAULTS[y]?' This year carries a recorded sovereign credit event: '+DEFAULTS[y]+'.':''}`,'');
+ L.push('1. Overview');
+ L.push(`In ${y}, under ${p?p.n:'—'}, the composite stands at the ${pct}th percentile of all years since 1945.`+(R5!=null?` It is ${Math.abs(Math.round((R-R5)*100))} points ${R>R5?'higher':'lower'} than in ${y-5}, ${Math.abs(R-R5)<.03?'which suggests a broadly stable position':R>R5?'a deterioration that warrants attention to its composition rather than its headline size alone':'an improvement that should be tested for durability before it is banked'}.`:''),'');
+ L.push('2. Pillar readings');
+ PILLARS.forEach(pl=>{const xs=IND.filter(i=>i.p===pl.id&&M.st[y][i.id]!=null&&!S.off.includes(i.id)).sort((a,b)=>M.st[y][b.id]-M.st[y][a.id]).slice(0,2);L.push(`- ${pl.name}: ${Math.round(P[pl.id]*100)}/100. Leading pressures: ${xs.map(i=>`${i.name.toLowerCase()} at ${fmt(M.raw[y][i.id])} ${i.unit}`).join('; ')}.`)});
+ L.push('','3. Principal contributors');
+ top.forEach((i,k)=>L.push(`${k+1}. ${i.name}: ${fmt(M.raw[y][i.id])} ${i.unit}; stress ${Math.round(M.st[y][i.id]*100)}/100; ${Math.round(M.contrib[y][i.id]*100)}% of the composite (data quality ${i.q}).`));
+ L.push('','4. Distance from historical breaking points');
+ [['infl',1966],['fx',1998],['debt',2000],['reserves',1965],['growth',1998]].forEach(([id,cy])=>{const i=IND.find(x=>x.id===id);L.push(`- ${i.name}: ${fmt(M.raw[y][id])} now, against ${fmt(M.raw[cy][id])} in ${cy}.`)});
+ const ev=EVENTS.filter(e=>e[0]===y);if(ev.length){L.push('','5. Events of the year');ev.forEach(e=>L.push('- '+e[2]))}
+ if(y===Y1&&S.newsadj){const a=PILLARS.filter(pl=>Math.abs(S.adj[pl.id])>.001);L.push('','6. News adjustments',a.length?a.map(pl=>`- ${pl.short}: ${S.adj[pl.id]>0?'+':''}${Math.round(S.adj[pl.id]*100)} points from ${S.news.filter(n=>n.pillar===pl.id&&recent(n)).length} recent stories.`).join('\n'):'- No recent stories are currently adjusting the score.')}
+ const v=CK.map(k=>norm(IND.find(x=>x.id===k),M.raw[y][k]));let best=null,bd=9;PEERS.filter(q=>q.c!=='Indonesia'||q.y!==y).forEach(q=>{const s=peerScore(q).st;const d=Math.sqrt(s.reduce((a,x,j)=>a+(x-v[j])**2,0));if(d<bd){bd=d;best=q}});
+ L.push('','7. Comparative perspective',`On core macro stress Indonesia scores ${Math.round(v.reduce((a,b)=>a+b,0)/v.length*100)}/100. Its nearest analogue among the crisis cases is ${best.c} in ${best.y} (distance ${bd.toFixed(2)} on a 0–2.8 scale). ${bd>1?'The distance is large: the resemblance is partial, and the contrast is as instructive as the parallel.':'The resemblance is close enough to treat that episode as a live warning.'}`);
+ L.push('','8. Policy priorities');topDrivers(y,3).forEach((i,k)=>L.push(`${k+1}. ${REC[i.id]}`));
+ const qC=top.filter(i=>i.q==='C').length;
+ L.push('','9. Caveats',`${qC} of the five largest contributors rely on analyst estimates or back-cast values (quality C). The index is an early-warning composite, not a calibrated probability of default; it should be read alongside market pricing, the IMF’s debt-sustainability analysis and the government’s own fiscal statements.`,'',`Pillar weights: ${PILLARS.map(pl=>pl.short+' '+(+S.w[pl.id]||0)).join(', ')}. Generated ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}.`);
+ return L.join('\n');
+}
+let aiText=null,aiYear=null;
+function report(){if(aiText&&aiYear===S.year)return;aiText=null;$('rep').textContent=reportText();$('rst').textContent=''}
+// ---------- NEWS ----------
+const recent=n=>{const d=Date.parse(n.date);return isFinite(d)&&Date.now()-d<90*864e5};
+function newsAdj(){const a=Object.fromEntries(PILLARS.map(p=>[p.id,0]));S.news.filter(recent).forEach(n=>{if(a[n.pillar]!=null)a[n.pillar]+=(n.dir>0?1:-1)*clamp(+n.sev||1,1,3)*0.015});for(const k in a)a[k]=clamp(a[k],-.1,.1);S.adj=a}
+function newsUI(){
+ $('nadj').innerHTML=PILLARS.map(p=>`<div class="card"><span class="s">${p.short}<\/span><div class="big" style="font-size:32px;color:${S.adj[p.id]>0?'var(--acc)':S.adj[p.id]<0?'var(--ok)':'var(--ink)'}">${S.adj[p.id]>0?'+':''}${Math.round(S.adj[p.id]*100)}<\/div><span class="s">points on ${Y1}<\/span><\/div>`).join('');
+ const it=S.news.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,40);
+ $('nl').innerHTML=it.length?it.map(n=>{const url=/^https:\/\//.test(n.url||'')?n.url:null;const pl=PILLARS.find(p=>p.id===n.pillar);return`<li><span class="chip" style="background:${PCOL[n.pillar]||'var(--mute)'}">${esc(pl?pl.short:n.pillar)}<\/span> <span class="${n.dir>0?'r':'g'}"><b>${n.dir>0?'Raises risk':'Lowers risk'}<\/b><\/span> <span class="s">severity ${esc(n.sev)} · ${esc(n.date)} · ${esc(n.outlet)}<\/span><br>${url?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(n.headline)}<\/a>`:esc(n.headline)}<br><span class="s">${esc(n.summary)}<\/span><\/li>`}).join(''):'<li class="s">No stories stored yet. Run a scan to start the record.<\/li>';
+}
+let db=null,sampleFn=null,lastScan=0,scanning=false;
+// Outside claude.ai (e.g. GitHub Pages): read news.json, written daily by the GitHub Action in scripts/fetch_news.py
+async function loadStatic(){
+ $('scan').closest('.ctl').hidden=true;$('rai').hidden=true;
+ try{const r=await fetch('news.json',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();S.news=(Array.isArray(j.items)?j.items:[]).filter(n=>n&&n.headline&&['eco','soc','econ','gov'].includes(n.pillar));newsAdj();refresh(true);newsUI();
+  $('nst').textContent=`${S.news.length} stories`+(j.updated?` · updated ${new Date(j.updated).toLocaleString()} by the daily news job`:'')}
+ catch(e){$('nst').textContent='No news file found yet (news.json). The model runs on the built-in data.'}
+}
+async function initNews(){
+ try{db=await claude.use('db')}catch(e){db=null}
+ if(!db){$('nst').textContent='The shared news store is not available in this view (sign in to claude.ai to use it). The model runs on the built-in data.';$('scan').disabled=true;return}
+ let tm=setTimeout(()=>$('nst').textContent='The news store is slow to answer; stored stories will appear when it does.',10000);
+ try{
+  db.collection('news').onSnapshot(snap=>{clearTimeout(tm);S.news=snap.docs.map(d=>({id:d.id,...d.data()}));newsAdj();refresh(true);newsUI();$('nst').textContent=`${S.news.length} stories stored`+(lastScan?` · last scan ${new Date(lastScan).toLocaleString()}`:'')},err=>{clearTimeout(tm);$('nst').textContent='Could not read the news store.'});
+  db.doc('meta/scan').onSnapshot(s=>{lastScan=s.exists?(+s.data().at||0):0;$('nst').textContent=`${S.news.length} stories stored`+(lastScan?` · last scan ${new Date(lastScan).toLocaleString()}`:'');if(S.auto&&!scanning&&!s.metadata?.fromCache&&Date.now()-lastScan>864e5)scan()});
+ }catch(e){$('nst').textContent='Could not read the news store.'}
+}
+async function getSample(){if(sampleFn)return sampleFn;try{sampleFn=await claude.use('sample')}catch(e){sampleFn=null}return sampleFn}
+async function scan(){
+ if(scanning)return;scanning=true;$('scan').disabled=true;$('nst').textContent='Searching the news. This can take a minute…';
+ try{
+  const sm=await getSample();if(!sm)throw{message:'Claude is not available in this view.'};
+  const lim=await sm.limits?.();const ws=!!lim?.webSearch;
+  const today=new Date().toLocaleDateString('en-CA');
+  const prompt=`Today is ${today}. Search reputable Indonesian and international news (e.g. Kompas, Tempo, The Jakarta Post, Katadata, Bisnis Indonesia, CNBC Indonesia, Reuters, Bloomberg, Mongabay) for stories from the last 30 days that bear on Indonesia's risk of a fiscal or sovereign crisis: corruption cases and state losses, financial irregularities, the IHSG and rupiah, the budget deficit and debt, credit ratings, protests and unrest, conflict in Papua, human-rights abuses, forest fires, deforestation and disasters, and governance or institutional changes. Return 8 to 15 distinct stories as JSON: {"items":[{"date":"YYYY-MM-DD","headline":"...","outlet":"...","url":"https://...","pillar":"eco|soc|econ|gov","dir":1 or -1 (1 = raises bankruptcy risk, -1 = lowers it),"sev":1|2|3,"summary":"one sober sentence with the key number"}]}. Use only stories you actually found, with their real URLs. Output JSON only.`;
+  const out=await sm.json(prompt,ws?{webSearch:true,modelTier:'default'}:{modelTier:'default'});
+  const arr=Array.isArray(out)?out:out?.items;if(!Array.isArray(arr))throw{message:'The answer was not in the expected form.'};
+  let n=0;
+  for(const r of arr.slice(0,20)){
+   if(!r||!r.headline||!['eco','soc','econ','gov'].includes(r.pillar))continue;
+   const item={date:String(r.date||today).slice(0,10),headline:String(r.headline).slice(0,240),outlet:String(r.outlet||'').slice(0,80),url:/^https:\/\//.test(r.url||'')?String(r.url).slice(0,500):'',pillar:r.pillar,dir:+r.dir>0?1:-1,sev:clamp(Math.round(+r.sev||1),1,3),summary:String(r.summary||'').slice(0,400),added:Date.now(),via:ws?'web search':'model memory'};
+   const key=(item.url||item.headline).toLowerCase();let h=0;for(const c of key)h=(h*31+c.charCodeAt(0))|0;
+   await db.doc('news/n'+(h>>>0).toString(36)).set(item);n++;
+  }
+  await db.doc('meta/scan').set({at:Date.now(),n});
+  $('nst').textContent=`Scan complete: ${n} stories stored${ws?'':' (web search was not available, so Claude answered from memory; treat these with caution)'}.`;
+ }catch(e){$('nst').textContent='Scan failed: '+(e?.code==='rate_limited'?'rate limit reached, try again later.':e?.code==='not_granted'?'permission to ask Claude was not granted.':(e?.message||'unknown error'))}
+ scanning=false;$('scan').disabled=false;
+}
+// ---------- REPORT ACTIONS ----------
+async function dl(name,data){if(!window.claude?.use){const u=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));const l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);return}try{const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:name,data})}catch(e){try{await navigator.clipboard.writeText(data);$('rst').textContent='Downloads are not available here, so the text was copied instead.'}catch(_){$('rst').textContent='Downloads are not available in this view.'}}}
+async function aiReport(){
+ const sm=await getSample();if(!sm){$('rst').textContent='Claude is not available in this view.';return}
+ const y=S.year,data={year:y,minutes:+M.min[y].toFixed(2),risk:Math.round(M.R[y]*100),pillars:Object.fromEntries(PILLARS.map(p=>[p.name,Math.round(M.P[y][p.id]*100)])),indicators:Object.fromEntries(IND.map(i=>[i.name,{value:M.raw[y][i.id]==null?null:+M.raw[y][i.id].toFixed(2),unit:i.unit,stress:M.st[y][i.id]==null?null:Math.round(M.st[y][i.id]*100),quality:i.q}])),trend:Object.fromEntries(YEARS.filter(k=>k>=y-10&&k<=y).map(k=>[k,Math.round(M.R[k]*100)])),recentNews:y===Y1?S.news.filter(recent).slice(0,15).map(n=>n.headline+' ('+n.outlet+', '+n.date+')'):[]};
+ const prompt=`You are a senior sovereign-risk analyst. Using ONLY the model output below and the draft report, write an extended analytical report (about 1,200 words) on Indonesia's state-bankruptcy risk in ${y}. Use nuanced, sophisticated, measured language; distinguish liquidity from solvency from political risk; explain interactions between pillars; note where data are estimates (quality C); end with prioritised, concrete policy recommendations and the three indicators to watch next. Plain text with numbered section headings. Do not invent statistics beyond those given.\n\nDRAFT REPORT:\n${reportText()}\n\nMODEL DATA (JSON):\n${JSON.stringify(data)}`;
+ $('rai').disabled=true;$('rst').textContent='Writing…';aiYear=y;
+ try{const r=await sm(prompt,{modelTier:'default',onText:({text})=>{aiText=text;$('rep').textContent=text}});aiText=r.text;$('rep').textContent=r.text;$('rst').textContent='Extended report for '+y+(r.truncated?' (cut short)':'')}catch(e){aiText=null;$('rst').textContent=e?.code==='rate_limited'?'Rate limit reached; try again later.':'Could not write the report.'}
+ $('rai').disabled=false;
+}
+function csv(){const h=['year','risk','minutes',...PILLARS.map(p=>p.id),...IND.map(i=>i.id)];return h.join(',')+'\n'+ALL.map(y=>[y,M.R[y].toFixed(4),M.min[y].toFixed(2),...PILLARS.map(p=>M.P[y][p.id].toFixed(4)),...IND.map(i=>M.raw[y][i.id]==null?'':+M.raw[y][i.id].toFixed(3))].join(',')).join('\n')}
+// ---------- SOURCES ----------
+const SRC=[['Badan Pusat Statistik (BPS)','https://www.bps.go.id'],['Bank Indonesia statistics (SEKI)','https://www.bi.go.id/en/statistik/ekonomi-keuangan/seki/Default.aspx'],['Kemenkeu DJPPR, government debt','https://www.djppr.kemenkeu.go.id'],['IMF Historical Public Debt Database','https://www.imf.org/external/datamapper/datasets/DEBT'],['Transparency International CPI 2025','https://www.transparency.org/en/cpi/2025'],['World Bank Worldwide Governance Indicators','https://www.worldbank.org/en/publication/worldwide-governance-indicators'],['V-Dem democracy indices','https://www.v-dem.net'],['Political Terror Scale','https://www.politicalterrorscale.org'],['UCDP conflict data','https://ucdp.uu.se'],['ACLED','https://acleddata.com'],['KLHK SiPongi fire monitoring','https://sipongi.menlhk.go.id'],['Global Forest Watch, Indonesia','https://www.globalforestwatch.org/dashboards/country/IDN/'],['IUCN Red List','https://www.iucnredlist.org'],['BNPB disaster database (DIBI)','https://dibi.bnpb.go.id'],['EM-DAT','https://www.emdat.be'],['Komnas HAM','https://www.komnasham.go.id'],['Indonesia Stock Exchange','https://www.idx.co.id'],['Katadata: IHSG down 37.6% Jan–Nov 2026','https://databoks.katadata.co.id/en/market/statistics/6b0e1ee95d7f9/ihsg-falls-37-from-januarynovember-2026-the-weakest-in-asia-pacific'],['Bank Indonesia: Moody’s outlook to negative, Feb 2026',"https://www.bi.go.id/en/iru/economic-market-data/Pages/Moody's-Affirmed-the-Republic-of-Indonesia's-Sovereign-Credit-Rating-at-Baa2,-Outlook-Revised-to-Negative.aspx"],['Investortrust: debt 40.3% of GDP in Q3 2026','https://investortrust.id/market/121831/indonesia-government-debt-reaches-rp-10-32693-trillion-in-q3-as-ratio-to-gdp-eases-to-403'],['The Jakarta Post: CPI 2025 slips to 34','https://www.thejakartapost.com/indonesia/2026/02/12/indonesia-slips-in-corruption-index-in-prabowos-first-year.html'],['The Jakarta Post: 2026 fires near 2.9 Mha','https://thejakartapost.com/indonesia/2026/11/11/indonesia-forest-fires-burned-through-nearly-29-million-hectares'],['Mongabay: deforestation up 66% in 2025','https://news.mongabay.com/2026/04/indonesias-deforestation-surges-66-in-2025-reversing-years-of-decline/'],['Arab News: Sumatra flood toll 1,137','https://www.arabnews.com/node/2627525/world'],['Human Rights Watch: November 2026 protests','https://www.hrw.org/news/2026/11/12/indonesia-alleged-excessive-force-against-protesters'],['Reinhart and Rogoff, This Time Is Different (2009), default chronology','https://press.princeton.edu/books/paperback/9780691152646/this-time-is-different']];
+// ---------- WIRING ----------
+let raf=0;
+function syncRanges(){document.querySelectorAll('input[type=range]').forEach(r=>{const a=+r.min||0,b=+r.max||100;r.style.setProperty('--p',((+r.value-a)/(b-a)*100)+'%')})}
+document.addEventListener('input',e=>{if(e.target.type==='range')syncRanges()});
+
+// ---------- NEXT PRESIDENT ----------
+// Targets: the 2016–2018 average, the last years the clock almost stood still (about 1 second a year), or 2026 if that is already better.
+const NEXT=[['waste','Cut low-return spending: audit MBG, KDMP, food estates and IKN; fund only what passes a published cost-benefit test.'],
+ ['graft','Prosecute grand corruption to the end (MBG, BNPB, Pertamina, Timah) and recover assets.'],
+ ['cpi','Restore KPK independence and protect whistle-blowers and auditors.'],
+ ['deficit','Keep the deficit under the 3% cap without off-budget tricks through Danantara or state banks.'],
+ ['service','Bring the interest bill down with a credible medium-term fiscal plan.'],
+ ['taxr','Raise the tax ratio: widen the base, end special exemptions, tax windfall commodity profits.'],
+ ['cbind','Guarantee Bank Indonesia’s independence; no central-bank financing of the budget.'],
+ ['polunc','Make policy predictable: no surprise decrees, consult before big changes, publish impact assessments.'],
+ ['demo','Restore checks and balances: independent courts, a free press and a real opposition in the DPR.'],
+ ['milciv','Return the military to defence; roll back the expansion of soldiers into civilian posts.'],
+ ['preman','End ormas and preman shakedowns: prosecute the leaders, protect licensed firms, and make regional heads answer for their industrial zones.'],
+ ['eff','A smaller, merit-based cabinet with clear targets for each ministry.'],
+ ['trust','Open budgets and open data; answer protests with dialogue, not troops.'],
+ ['hr','No lethal force against protesters, and accountability for past violations including Papua.'],
+ ['forest','Freeze conversion of peat and primary forest; enforce fire liability on concessions; recognise customary forests.'],
+ ['peat','Restore, not only protect: rewet and replant drained peat, finish the 2 million ha target set in 2016, replant mangroves and pay villages for restoration.'],
+ ['unemp','Jobs first: labour-intensive manufacturing, small business credit and skills.']];
+function nextPres(){
+ const step=(R,g)=>S.k*Math.pow(R,4)*(0.5+g)*60;
+ const yrs=[2016,2017,2018],avg=f=>yrs.reduce((a,y)=>a+f(y),0)/yrs.length;
+ const Rt=avg(y=>M.R[y]),Gt=avg(y=>M.P[y].gov),Rn=M.R[Y1],Gn=M.P[Y1].gov;
+ $('npk').innerHTML=[[Math.round(Rn*100),'risk score in '+Y1],[Math.round(step(Rn,Gn))+' s','the clock moves per year now'],[Math.round(Rt*100),'risk score target (as in 2016–18)'],[Math.max(1,Math.round(step(Rt,Gt)))+' s','per year at the target: the clock almost stops']].map(x=>`<div><b>${x[0]}<\/b><span class="s">${x[1]}<\/span><\/div>`).join('');
+ $('npt').tBodies[0].innerHTML=NEXT.map(([id,act])=>{const i=IND.find(x=>x.id===id);if(!i)return'';const now=M.raw[Y1][id],tg=avg(y=>M.raw[y][id]),better=norm(i,now)<=norm(i,tg),t=better?now:tg,sn=M.st[Y1][id],u=i.unit.split(' (')[0];
+  return`<tr><td><b>${esc(i.name)}<\/b><\/td><td><span class="num">${fmt(now)}<\/span> <span class="s">${esc(u)}<\/span><div class="bar" style="margin-top:4px;max-width:140px"><i style="width:${sn*100}%;background:${sevBar(sn)}"><\/i><\/div><\/td><td><b class="num" style="color:#6fe39a">${better?'hold at '+fmt(t):fmt(t)}<\/b> <span class="s">${esc(u)}<\/span><\/td><td>${esc(act)}<\/td><\/tr>`}).join('');
+}
+function refresh(skipNews){compute();mc();hero();timeline();drivers();corr();presidents();compare();scorecard();remedies();survive();report();nextPres();syncRanges();if(!skipNews)newsUI()}
+function setYear(y){S.year=y;store.set('year',y);$('year').value=y;hero();timeline();drivers();compare();scorecard();remedies();survive();report();syncRanges()}
+let playT=null;
+function play(){if(playT){clearInterval(playT);playT=null;$('play').textContent='Play 1945–2030';return}let y=S.year>=YP?Y0:S.year;$('play').textContent='Pause';setYear(y);playT=setInterval(()=>{y++;if(y>YP){clearInterval(playT);playT=null;$('play').textContent='Play 1945–2030';return}setYear(y)},matchMedia('(prefers-reduced-motion: reduce)').matches?900:420)}
+function start(){
+ applyOvr();buildClock();
+ 
+ $('year').value=S.year;$('year').oninput=e=>setYear(+e.target.value);$('now').onclick=()=>setYear(Y1);$('year').max=YP;
+ $('scen').value=S.scen;$('scen').onchange=e=>{S.scen=e.target.value;store.set('scen',S.scen);refresh()};$('play').onclick=play;
+ $('cum').checked=S.cum;$('cum').onchange=e=>{S.cum=e.target.checked;store.set('cum',S.cum);refresh()};
+ $('gate').checked=S.gate;$('gate').onchange=e=>{S.gate=e.target.checked;store.set('gate',S.gate);refresh()};
+ $('kspd').value=S.k;$('kv').textContent=S.k;$('kspd').oninput=e=>{S.k=+e.target.value;store.set('k2',S.k);$('kv').textContent=S.k;refresh()};
+ $('snap').checked=S.snap;$('snap').onchange=e=>{S.snap=e.target.checked;store.set('snap2',S.snap);refresh()};
+ $('newsadj').checked=S.newsadj;$('newsadj').onchange=e=>{S.newsadj=e.target.checked;store.set('newsadj',S.newsadj);refresh()};
+ $('auto').checked=S.auto;$('auto').onchange=e=>{S.auto=e.target.checked;store.set('auto',S.auto)};
+ $('indt').onchange=e=>{const id=e.target.dataset.i;if(!id)return;S.off=e.target.checked?S.off.filter(x=>x!==id):[...S.off,id];store.set('off',S.off);refresh()};
+ $('scan').onclick=scan;
+ $('rcopy').onclick=async()=>{try{await navigator.clipboard.writeText($('rep').textContent);$('rst').textContent='Copied.'}catch(e){$('rst').textContent='Copy was blocked; select the text instead.'}};
+ $('rdl').onclick=()=>dl(`indonesia-bankruptcy-risk-${S.year}.md`,$('rep').textContent);
+ $('rai').onclick=aiReport;
+ $('csv').onclick=()=>dl('indonesia-doomsday-clock-data.csv',csv());
+ $('ovr').value=JSON.stringify(S.ovr,null,1);
+ $('ovra').onclick=()=>{try{const o=JSON.parse($('ovr').value||'{}');if(typeof o!=='object'||Array.isArray(o))throw 0;S.ovr=o;store.set('ovr',o);applyOvr();refresh();$('ovs').textContent='Applied.'}catch(e){$('ovs').textContent='That is not a valid JSON object.'}};
+ $('ovrr').onclick=()=>{S.ovr={};store.set('ovr',{});$('ovr').value='{}';applyOvr();refresh();$('ovs').textContent='Built-in data restored.'};
+ $('srcs').innerHTML=SRC.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}<\/a><\/li>`).join('');
+ {const r=store.get('run',{rx:8000000,ri:30000000,rf:10000000,rin:4000000,rd:30,rp:15});$('rx').value=r.rx;$('ri').value=r.ri;$('rf').value=r.rf;$('rin').value=r.rin;$('rd').value=r.rd;$('rp').value=r.rp;['rx','ri','rf','rin','rd','rp'].forEach(id=>$(id).oninput=runway);runway()}
+ weightsUI();ledger();leaders();refresh();
+ const ro=new ResizeObserver(()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{timeline();presidents()})});ro.observe($('tl'));
+ const tryInit=n=>{if(window.claude?.use)initNews();else if(n>0)setTimeout(()=>tryInit(n-1),300);else loadStatic()};tryInit(10);
+}
+start();
+
+}
+</script>
+</body>
+</html>
