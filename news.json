@@ -2,6 +2,18 @@
  "updated": "2026-12-15T07:00+00:00",
  "items": [
   {
+   "id": "seed23",
+   "date": "2026-12-14",
+   "headline": "Tax chief on alleged Haji Isam transfer pricing: presumption of innocence, coal export oversight to be tightened",
+   "outlet": "CNBC Indonesia",
+   "url": "https://www.cnbcindonesia.com/news/20261214090654-4-793822/ditanya-soal-dugaan-transfer-pricing-haji-isam-ini-jawaban-bos-djp",
+   "pillar": "gov",
+   "dir": 1,
+   "sev": 1,
+   "summary": "DJP head Bimo Wijayanto said taxpayer data is confidential and oversight must follow coal from mine to export, with Customs and ESDM.",
+   "via": "seeded at build"
+  },
+  {
    "id": "seed18",
    "date": "2026-12-14",
    "headline": "Opinion: 'Costly democracy, the people only get the bill'",
@@ -47,6 +59,18 @@
    "dir": 1,
    "sev": 1,
    "summary": "The index lost about 4% in the week to 11 December, closing near 5,260.",
+   "via": "seeded at build"
+  },
+  {
+   "id": "seed22",
+   "date": "2026-12-11",
+   "headline": "Jhonlin coal trail and alleged Rp5.64 trillion underinvoicing (Haji Isam group)",
+   "outlet": "Owrite (on The Gecko Project, FT and OCCRP investigation)",
+   "url": "https://www.owrite.id/ekbis/2026/12/11/jejak-batu-bara-jhonlin-dan-dugaan-underinvoicing-rp564-triliun/",
+   "pillar": "unc",
+   "dir": 1,
+   "sev": 2,
+   "summary": "Leaked documents suggest about US$390m of profit on US$1.7bn of coal sales in 2019–22 was booked through offshore traders (Colestar, Castro, Alphington). An allegation, not a ruling.",
    "via": "seeded at build"
   },
   {
@@ -191,6 +215,18 @@
    "dir": 1,
    "sev": 1,
    "summary": "About 4,000 workers in Pasuruan and Mojokerto could be affected. Causes were not confirmed; Apindo cited the weak rupiah and regional consolidation and asked the government to protect export-oriented firms.",
+   "via": "seeded at build"
+  },
+  {
+   "id": "seed24",
+   "date": "2026-05-22",
+   "headline": "Kejagung and BPKP begin probing export under-invoicing by 10 large firms",
+   "outlet": "IDN Times",
+   "url": "https://www.idntimes.com/business/economy/kejaksaan-bpkp-mulai-selidiki-perusahaan-yang-under-invoicing-ekspor-00-rgfwk-wp1lmj",
+   "pillar": "econ",
+   "dir": 1,
+   "sev": 2,
+   "summary": "Finance Minister Purbaya said palm-oil shipments were declared 57–200% below US import values; coal is next. Prabowo told the DPR potential losses since 1991 reach US$908bn.",
    "via": "seeded at build"
   },
   {
