@@ -147,6 +147,31 @@ svg text{font-family:Inter,sans-serif}
 
 .rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}@media(max-width:1000px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.rgrid{grid-template-columns:minmax(0,1fr)}}
 .rgrid .card ul{padding-left:18px;margin:8px 0 0}.rgrid .card li{margin-bottom:6px;font-size:14.5px}
+
+.hm{min-width:max-content}.hm td,.hm th{min-width:24px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:700px){
+ .kpis,#npk{grid-template-columns:minmax(0,1fr)!important;gap:8px}
+ .kpis>div{display:flex;align-items:baseline;gap:12px;padding:10px 14px}
+ .kpis b{flex:none;min-width:3.2em}
+ #kP{font-size:20px}
+ #when{grid-template-columns:minmax(0,1fr)!important}
+ #when .big{font-size:36px!important;white-space:nowrap}
+ .band{padding-left:14px;padding-right:14px}
+ #sig td:first-child::before,#solv td:first-child::before{display:none}
+ #sig td:first-child,#solv td:first-child{padding-inline-start:10px!important}
+ .card{padding:16px}
+ nav.scroll{max-width:calc(100% - 16px)}
+}
+
+.pd summary{list-style:none;cursor:pointer;grid-template-columns:7.5em minmax(0,1fr) 2.2em 5.6em}
+.pd summary::-webkit-details-marker{display:none}
+.pd[open] summary{color:#fff}
+.pdx{font-size:13.5px;color:var(--mute);margin:2px 0 10px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.pdx b{color:var(--ink);font-weight:600}
+.lv{font:700 11px var(--display);letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:3px 0;border-radius:999px;border:1px solid}
+.lv-low{color:#8fe3a8;border-color:rgba(111,227,154,.45)}.lv-guarded{color:#cfe3a0;border-color:rgba(207,227,160,.4)}.lv-elevated{color:#ffd166;border-color:rgba(255,209,102,.5)}.lv-severe{color:#ff9a6b;border-color:rgba(255,154,107,.55)}.lv-critical{color:#fff;background:#d9271a;border-color:#ff5a4a}
+@media(max-width:700px){.pd summary{grid-template-columns:6.6em minmax(0,1fr) 2em 5.2em;gap:8px;font-size:14px}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -196,7 +221,7 @@ svg text{font-family:Inter,sans-serif}
  <div class="grid4" id="when" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
  <h3 style="margin-top:24px">What bankruptcy looks like in the data</h3>
  <p class="s">The clock can only enter its last 3 minutes as fast as hard solvency data allow, and it reaches doomsday only when solvency stress hits 70 of 100, the level of Indonesia’s 1966 payment stop. Bad governance alone moves it toward doomsday but cannot finish the job. Today Indonesia’s debt, reserves and currency are far from the levels of countries that actually defaulted, which is why no scenario reaches doomsday by 2030. Solvency stress is the average 0–100 stress of government debt, debt service, deficit, reserves, external debt and currency fall. Indonesian rows are the model’s own figures; Sri Lanka from the IMF (March 2023), Ghana from Al Jazeera (20 Dec 2022).</p>
- <div class="tw"><table id="solv"><thead><tr><th>Case</th><th>Government debt (% GDP)</th><th>Debt service (% revenue)</th><th>Deficit (% GDP)</th><th>Reserves</th><th>Currency weakening (%)</th><th>Inflation</th><th>Solvency stress</th></tr></thead><tbody></tbody></table></div>
+ <div class="scroll"><table class="stack" id="solv"><thead><tr><th>Case</th><th>Government debt (% GDP)</th><th>Debt service (% revenue)</th><th>Deficit (% GDP)</th><th>Reserves</th><th>Currency weakening (%)</th><th>Inflation</th><th>Solvency stress</th></tr></thead><tbody></tbody></table></div>
 
  <div class="grid2" style="margin-top:28px">
   <div><h3>For households</h3><ol id="hhl"></ol></div>
@@ -784,7 +809,8 @@ function hero(){
  const d=y-5>=Y0?Math.round((R-M.R[y-5])*100):null;$('kD').textContent=d==null?'—':(d>0?'+':'')+d;$('kD').className=d>0?'r':d<0?'g':'';
  {const ph=p&&p.h!=null&&p.h<=y?p.h:null,dp=ph!=null&&ph<y?Math.round((R-M.R[ph])*100):null;$('kDl').innerHTML=d==null?'change over 5 years':`change ${y-5}–${y}, years governed by ${esc([...new Set(YEARS.filter(z=>z>y-5&&z<=y).map(z=>presOf(z)?.s).filter(Boolean))].join(' and '))}${p&&dp!=null?`<br>since ${esc(p.s)} took over in ${ph}: <b class="${dp>0?'r':'g'}">${dp>0?'+':''}${dp}<\/b>`:''}`}
  $('kP').textContent=p?p.s:'—';$('kPl').textContent=y>2029?'to be elected in 2029':proj?'president (projection)':'president';
- $('pbars').innerHTML=PILLARS.map(pl=>`<div class="pb"><span>${pl.short}<\/span><div class="bar"><i style="width:${M.P[y][pl.id]*100}%;background:${sevBar(M.P[y][pl.id])}"><\/i><\/div><span class="num">${Math.round(M.P[y][pl.id]*100)}<\/span><\/div>`).join('');
+ $('pbars').innerHTML=PILLARS.map(pl=>{const v=M.P[y][pl.id],b=band(v),top=IND.filter(i=>i.p===pl.id&&M.st[y][i.id]!=null).sort((a,c)=>M.st[y][c.id]-M.st[y][a.id]).slice(0,3);
+  return`<details class="pd"><summary class="pb"><span>${pl.short}<\/span><div class="bar"><i style="width:${v*100}%;background:${sevBar(v)}"><\/i><\/div><span class="num">${Math.round(v*100)}<\/span><span class="lv lv-${b}">${b}<\/span><\/summary><div class="pdx">${Math.round(v*100)} means this pillar is ${Math.round(v*100)}% of the way from calm (0) to the worst crisis level on record (100). Main drivers: ${top.map(i=>`<b>${esc(i.name.toLowerCase())}<\/b> ${fmt(M.raw[y][i.id])} ${esc(i.unit.split(' (')[0])} (stress ${Math.round(M.st[y][i.id]*100)})`).join('; ')}.<\/div><\/details>`}).join('')+`<p class="s" style="margin:8px 0 0">0 = calm, 100 = as bad as the worst year on record. Levels: low under 25, guarded 25–39, elevated 40–54, severe 55–69, critical 70+. Tap a pillar to see what drives it.<\/p>`;
  const top=topDrivers(y,3);
  $('drv').textContent='Largest contributors: '+top.map(i=>`${i.name.toLowerCase()} (${fmt(M.raw[y][i.id])} ${i.unit.split(',')[0]})`).join('; ')+'.';
  let since=null;for(let k=y-1;k>=Y0;k--){if(M.min[k]<=m){since=k;break}}
