@@ -221,6 +221,26 @@ nav.scroll a.allbtn{color:#ff8a7a}
 .sec-c .sh .chev .cl::after{content:"Show"}
 .sec-c .sh .chev{border-color:rgba(255,138,122,.55);background:linear-gradient(180deg,rgba(255,138,122,.3),rgba(255,74,58,.15))}
 .sh:hover .chev{border-color:#ff8a7a}
+/* stable hero while the clock plays */
+#mins{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+#yr{font-variant-numeric:tabular-nums}
+#mv,#unc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.55;height:3.1em}
+#flag{height:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpis>div{height:168px;overflow:hidden}
+#kDl{display:block;font-size:12.5px;line-height:1.45;overflow:hidden}
+#flag .s{font-size:12.5px}
+@media(min-width:821px) and (max-width:1100px){.mins{font-size:clamp(22px,2.6vw,34px)}}
+#drv{flex-wrap:nowrap;overflow:hidden;height:30px}#drv .dchip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+@media(max-width:1100px){.kpis>div{height:182px}#mv,#unc{-webkit-line-clamp:3;height:4.65em}#flag{height:44px;white-space:normal}}
+@media(max-width:700px){.kpis>div{height:auto;min-height:0}.kpis>div:nth-child(2){height:100px}#drv{flex-wrap:wrap;height:66px;align-content:flex-start}}
+@media(max-width:600px){
+#sig tbody{display:grid;gap:10px}
+#sig tr{border:1px solid var(--card-b);border-left:4px solid transparent;border-radius:14px;padding:10px 12px 10px 4px;background:rgba(255,255,255,.03);overflow:hidden}
+#sig tr.row-red{border-left-color:#ff4a3a;background:rgba(255,74,58,.12)}
+#sig tr.row-wat{border-left-color:#ffd166;background:rgba(255,209,102,.05)}
+#sig tr.row-clr{border-left-color:#6fe39a}
+#sig tr td,#sig tr td:first-child{background:none!important;border-left:0!important}
+}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -250,7 +270,7 @@ nav.scroll a.allbtn{color:#ff8a7a}
    <p class="s" id="drv" style="margin-top:12px"></p>
   </div>
  </div>
- <div class="card pcard">
+ <div class="card pcard" hidden>
   <h3 style="margin:0 0 4px">Stress by pillar</h3>
   <p class="s" style="margin:0 0 10px">0 = calm, 100 = as bad as the worst year on record. Levels: low under 25, guarded 25–39, elevated 40–54, severe 55–69, critical 70+. Tap a pillar to see what drives it.</p>
   <div id="pbars"></div>
@@ -867,15 +887,15 @@ function hero(){
  const y=S.year,R=M.R[y],m=M.min[y],p=presAt(y),proj=y>Y1;
  setClock(m);
  $('yr').textContent=y;$('mins').textContent=fmtM(m);if(M.mc){const u=M.mc[y],f=v=>v<=0?'doomsday':fmtM(v).replace(' to doomsday','');$('unc').textContent=`Uncertainty: from ${f(u.m5)} to ${f(u.m95)}${u.m95>0?' to doomsday':''} in 90% of simulations; worst simulated case ${f(u.mMin)}. Risk score range ${Math.round(u.r5*100)}–${Math.round(u.r95*100)}.`}{const avg=(30-M.min[Y1])/(Y1-Y0),sp=M.speed[y],sec=Math.round(sp*60);$('mv').textContent=S.cum?(y===Y0?'Starting position: the clock begins at 11:30 pm at independence and only moves forward.':`The clock reads ${clockTime(m)}. It moved ${sec>=60?(sp).toFixed(1)+' minutes':sec===1?'1 second':sec+' seconds'} this year, ${(sp/avg).toFixed(1)}× the average yearly pace since 1945, with governance stress at ${Math.round(M.P[y].gov*100)}.`):`Annual reading for ${y} on its own.`}
- $('flag').innerHTML=proj?`<span class="flag" style="background:var(--gov)">Projection · ${SCEN[S.scen].n} scenario<\/span> <span class="s">Model estimate, not observed data<\/span>`:DEFAULTS[y]?`<span class="flag">Recorded credit event<\/span> <span class="s">${esc(DEFAULTS[y])}<\/span>`:'';
+ $('flag').innerHTML=proj?`<span class="flag" style="background:var(--gov)">Projection · ${SCEN[S.scen].n} scenario<\/span> <span class="s">Model estimate, not observed data<\/span>`:DEFAULTS[y]?`<span class="flag" title="${esc(DEFAULTS[y])}">Recorded credit event<\/span> <span class="s" title="${esc(DEFAULTS[y])}">${esc(DEFAULTS[y])}<\/span>`:'';
  $('kR').textContent=Math.round(R*100);
  const d=y-5>=Y0?Math.round((R-M.R[y-5])*100):null;$('kD').textContent=d==null?'—':(d>0?'+':'')+d;$('kD').className=d>0?'r':d<0?'g':'';
- {const ph=p&&p.h!=null&&p.h<=y?p.h:null,dp=ph!=null&&ph<y?Math.round((R-M.R[ph])*100):null;$('kDl').innerHTML=d==null?'change over 5 years':`change ${y-5}–${y}, years governed by ${esc([...new Set(YEARS.filter(z=>z>y-5&&z<=y).map(z=>presOf(z)?.s).filter(Boolean))].join(' and '))}${p&&dp!=null?`<br>since ${esc(p.s)} took over in ${ph}: <b class="${dp>0?'r':'g'}">${dp>0?'+':''}${dp}<\/b>`:''}`}
+ {const ph=p&&p.h!=null&&p.h<=y?p.h:null,dp=ph!=null&&ph<y?Math.round((R-M.R[ph])*100):null;$('kDl').innerHTML=d==null?'change over 5 years':`5-year change, ${y-5}–${y}<br>${esc([...new Set(YEARS.filter(z=>z>y-5&&z<=y).map(z=>presOf(z)?.s).filter(Boolean))].join(', '))}${p&&dp!=null?`<br>since ${esc(p.s)} (${ph}): <strong class="${dp>0?'r':'g'}">${dp>0?'+':''}${dp}<\/strong>`:''}`}
  $('kP').textContent=p?p.s:'—';$('kPl').textContent=y>2029?'to be elected in 2029':proj?'president (projection)':'president';
  $('pbars').innerHTML=PILLARS.map(pl=>{const v=M.P[y][pl.id],b=band(v),top=IND.filter(i=>i.p===pl.id&&M.st[y][i.id]!=null).sort((a,c)=>M.st[y][c.id]-M.st[y][a.id]).slice(0,3);
-  return`<details class="pd"><summary class="pb"><span>${pl.short}<\/span><div class="bar"><i style="width:${v*100}%;background:${sevBar(v)}"><\/i><\/div><span class="num">${Math.round(v*100)}<\/span><span class="lv lv-${b}">${b}<\/span><\/summary><div class="pdx">${Math.round(v*100)} means this pillar is ${Math.round(v*100)}% of the way from calm (0) to the worst crisis level on record (100). Main drivers: ${top.map(i=>`<b>${esc(i.name.toLowerCase())}<\/b> ${fmt(M.raw[y][i.id])} ${esc(i.unit.split(' (')[0])} (stress ${Math.round(M.st[y][i.id]*100)})`).join('; ')}.<\/div><\/details>`}).join('')+(()=>{const v=M.R[y],b=band(v);return`<details class="pd pd-all"><summary class="pb"><span>Overall<\/span><div class="bar"><i style="width:${v*100}%;background:${sevBar(v)}"><\/i><\/div><span class="num">${Math.round(v*100)}<\/span><span class="lv lv-${b}">${b}<\/span><\/summary><div class="pdx">The composite risk score: the nine pillars above, combined with the current model weights. This is the number that drives the clock.<\/div><\/details>`})();
+  return`<details class="pd"><summary class="pb"><span>${pl.short}<\/span><div class="bar"><i style="width:${v*100}%;background:${sevBar(v)}"><\/i><\/div><span class="num">${Math.round(v*100)}<\/span><span class="lv lv-${b}">${b}<\/span><\/summary><div class="pdx">${Math.round(v*100)} means this pillar is ${Math.round(v*100)}% of the way from calm (0) to the worst crisis level on record (100). Main drivers: ${top.map(i=>`<b>${esc(i.name.toLowerCase())}<\/b> ${fmt(M.raw[y][i.id])} ${esc(i.unit.split(' (')[0])} (stress ${Math.round(M.st[y][i.id]*100)})`).join('; ')}.<\/div><\/details>`}).join('');
  const top=topDrivers(y,3);
- $('drv').innerHTML='<span class="s">Drivers<\/span> '+top.map(i=>{let n=i.name.replace(/\s*\(.*?\)/g,'');const p=n.split(' and ');if(p.length>1&&p[0].split(' ').length>=2)n=p[0];else n=n.replace(/ and succession/,'');return`<span class="dchip" title="${esc(i.name)}">${esc(n)}<\/span>`}).join('');
+ $('drv').innerHTML='<span class="s">Drivers<\/span> '+top.map(i=>{let n=i.name.replace(/\s*\(.*?\)/g,'');const p=n.split(' and ');if(p.length>1&&p[0].split(' ').length>=2)n=p[0];else n=n.replace(/ and succession/,'');return`<span class="dchip" title="${esc(i.name)}">${esc(n)}<\/span>`}).join('');{const dv=$('drv');if(innerWidth>700){let c=[...dv.querySelectorAll('.dchip')];while(c.length>1&&dv.scrollWidth>dv.clientWidth+1){c.pop().remove()}}}
  let since=null;for(let k=y-1;k>=Y0;k--){if(M.min[k]<=m){since=k;break}}
  const mt=m<=0?(proj?'Indonesia would reach doomsday':'Indonesia reached doomsday'):`Indonesia ${proj?'would stand':'stands'} ${m<1?'seconds':Math.round(m)+(Math.round(m)===1?' minute':' minutes')} from doomsday`;
  if(0)$('headline').textContent=`In ${y}${proj?', on the '+SCEN[S.scen].n.toLowerCase()+' path':''}, ${mt}`+(S.cum?'':m>0&&since&&y-since>3?`, the closest since ${since}`:m>0&&!since&&y>Y0?', the closest since independence':'');
@@ -900,7 +920,12 @@ function timeline(){
  const sx=x(S.year);s+=`<line x1="${sx}" x2="${sx}" y1="${t}" y2="${t+ih}" stroke="#f1eae1" stroke-dasharray="3 3"/><circle cx="${sx}" cy="${yv(M.R[S.year])}" r="5" fill="#f1eae1"/>`;
  const lab=`${S.year}: ${Math.round(M.R[S.year]*100)}`;s+=`<text x="${clamp(sx+8,l,W-r-150)}" y="${yv(M.R[S.year])-10}" style="fill:#f1eae1;font-weight:600">${lab}<\/text>`;
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
- svg.onclick=e=>{const bb=svg.getBoundingClientRect();const y=Math.round(Y0+(e.clientX-bb.left-l)/iw*(YP-Y0));setYear(clamp(y,Y0,YP))};
+ if(!svg._drag){svg._drag=1;svg.style.touchAction='pan-y';svg.style.cursor='ew-resize';let down=false,pend=null,rq=0;
+  const yAt=e=>{const bb=svg.getBoundingClientRect(),W2=bb.width,L=36,I=W2-36-10;return clamp(Math.round(Y0+(e.clientX-bb.left-L)/I*(YP-Y0)),Y0,YP)};
+  const go=y=>{pend=y;if(!rq)rq=requestAnimationFrame(()=>{rq=0;if(pend!==S.year)setYear(pend)})};
+  svg.addEventListener('pointerdown',e=>{down=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}go(yAt(e))});
+  svg.addEventListener('pointermove',e=>{if(down)go(yAt(e))});
+  const up=()=>{down=false};svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);}
  // small multiples
  $('small').innerHTML=PILLARS.map(p=>`<div><b>${p.short}<\/b> <span class="s">${Math.round(M.P[S.year][p.id]*100)} in ${S.year}<\/span><svg class="chart" data-p="${p.id}" height="110"><\/svg><\/div>`).join('');
  document.querySelectorAll('#small svg').forEach(sv=>{const w=sv.clientWidth||200,h=110,pid=sv.dataset.p;const xx=y=>(y-Y0)/(YP-Y0)*(w-4)+2,yy=v=>4+(h-20)*(1-v);
