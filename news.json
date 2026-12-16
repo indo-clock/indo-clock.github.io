@@ -230,6 +230,58 @@
    "via": "seeded at build"
   },
   {
+   "added": 1797316800000,
+   "date": "2026-04-01",
+   "dir": 1,
+   "headline": "Indonesia's deforestation surges 66% in 2025, reversing years of decline",
+   "outlet": "Mongabay",
+   "pillar": "eco",
+   "sev": 2,
+   "summary": "Auriga Nusantara counted 433,751 ha of forest loss in 2025, with 78,213 ha inside food-estate areas.",
+   "url": "https://news.mongabay.com/2026/04/indonesias-deforestation-surges-66-in-2025-reversing-years-of-decline/",
+   "via": "seeded at build",
+   "id": "seed12"
+  },
+  {
+   "added": 1797316800000,
+   "date": "2026-03-04",
+   "dir": 1,
+   "headline": "Fitch cuts Indonesia's rating outlook to negative",
+   "outlet": "The Jakarta Post",
+   "pillar": "econ",
+   "sev": 2,
+   "summary": "Fitch affirmed BBB with a negative outlook, a month after Moody's did the same.",
+   "url": "https://www.thejakartapost.com/business/2026/03/05/more-doubt-over-ri-credit-rating-as-fitch-cuts-view-to-negative",
+   "via": "seeded at build",
+   "id": "seed10"
+  },
+  {
+   "added": 1797316800000,
+   "date": "2026-02-12",
+   "dir": 1,
+   "headline": "Indonesia slips in corruption index in Prabowo's first year",
+   "outlet": "The Jakarta Post",
+   "pillar": "econ",
+   "sev": 2,
+   "summary": "The 2025 Corruption Perceptions Index score fell three points to 34 and the ranking dropped ten places.",
+   "url": "https://www.thejakartapost.com/indonesia/2026/02/12/indonesia-slips-in-corruption-index-in-prabowos-first-year.html",
+   "via": "seeded at build",
+   "id": "seed11"
+  },
+  {
+   "added": 1797316800000,
+   "date": "2026-02-06",
+   "dir": 1,
+   "headline": "Indonesian markets face more pressure after Moody's cuts outlook",
+   "outlet": "The Jakarta Post",
+   "pillar": "gov",
+   "sev": 2,
+   "summary": "Moody's affirmed Baa2 but revised the outlook to negative, citing policy predictability and fiscal risks.",
+   "url": "https://www.thejakartapost.com/business/2026/02/06/indonesian-markets-face-more-pressure-after-moodys-cuts-outlook",
+   "via": "seeded at build",
+   "id": "seed09"
+  },
+  {
    "id": "seed21",
    "date": "2025-02-16",
    "headline": "Investors bleed trillions to rampant ormas extortion in industrial zones",
