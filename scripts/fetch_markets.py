@@ -63,4 +63,7 @@ def main():
     print(json.dumps(out))
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as e:
+        print("market update skipped:", e)

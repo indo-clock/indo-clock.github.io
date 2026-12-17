@@ -104,6 +104,8 @@ def main():
     # Event signals: look at the last few weeks of news.
     def scan(queries, days, rules, name):
         pool = [i for q in queries for i in items(gnews(q, days=days))]
+        if not pool and name in sig:  # feeds unreachable: keep the last reading
+            return
         lvl, top = 0, None
         for it in pool:
             for k, rx in rules:
@@ -125,4 +127,7 @@ def main():
     print(f"{found} numeric signals refreshed;", json.dumps(sig, ensure_ascii=False)[:1500])
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as e:  # never fail the daily job; the page keeps the previous values
+        print("signals update skipped:", e)
