@@ -53,6 +53,8 @@ NUMERIC = {
      need=r"tahunan|yoy|year.on.year|\(y-on-y\)", avoid=r"bulanan|month.to.month|mtm|tahun kalender|ytd"),
  "Fiscal deficit": dict(q=["defisit APBN persen PDB"], rx=r"defisit[^.]{0,110}?(\d[.,]\d{1,2})\s*(?:%|persen)\s*(?:dari\s+|terhadap\s+)?(?:pdb|produk domestik)", lo=0, hi=12),
  "Interest bill": dict(q=["bunga utang persen pendapatan negara"], rx=r"bunga utang[^.]{0,110}?(\d{1,2}(?:[.,]\d{1,2})?)\s*(?:%|persen)\s*(?:dari\s+|terhadap\s+)?(?:total\s+)?pendapatan", lo=5, hi=70),
+ "Government bond yield (10-year)": dict(q=["yield SBN 10 tahun", "imbal hasil SUN tenor 10 tahun"],
+     rx=r"(?:yield|imbal hasil)[^.%]{0,90}?(?:10 tahun|10-year|10y|tenor 10)[^.%]{0,60}?(\d{1,2}[.,]\d{1,3})\s*(?:%|persen)", lo=4, hi=25),
  "Foreign selling of stocks": dict(q=["asing jual bersih sepanjang tahun triliun", "net sell asing sejak awal tahun"],
      rx=r"(?:jual bersih|net sell)[^.]{0,70}?rp\s?(\d{1,3}(?:[.,]\d{1,2})?)\s*(?:t\b|triliun)", lo=0, hi=500,
      need=r"sepanjang|sejak awal tahun|year to date|ytd|tahun berjalan"),
@@ -67,15 +69,18 @@ def latest_number(spec, pool):
         m = re.search(spec["rx"], t)
         if not m: continue
         v = num(m.group(1))
+        if re.search(r"(?:hampir|nyaris|nearly|almost|mendekati)\s*(?:rp\s?)?" + re.escape(m.group(1)), t): v = round(v * 0.98, 1)
         if not spec["lo"] <= v <= spec["hi"]: continue
         if best is None or it["date"] > best[1]["date"]: best = (v, it)
     return best
 
+INDO = r"indonesia|\bri\b|republik indonesia|pemerintah ri"
+OTHER = r"france|prancis|amgen|china|india|filipina|philippines|thailand|malaysia|vietnam|brazil|turki|turkey"
 AG = {"moodys": r"moody", "fitch": r"fitch", "sp": r"s&p|standard (?:&|and) poor"}
 def rating_level(t):
     if re.search(r"(?:turun|pangkas|downgrade|memangkas)[^.]{0,70}(?:bb\+|ba1|junk|sampah|non.?investment)", t): return 3
     if re.search(r"(?:turun|pangkas|downgrade|memangkas)[^.]{0,70}(?:bbb-|bbb−|baa3)", t): return 2
-    if re.search(r"outlook negatif|negative outlook|prospek negatif|outlook (?:menjadi |ke |to )negati(?:f|ve)", t): return 1
+    if re.search(r"outlook[^.]{0,40}negati(?:f|ve)|negative outlook|prospek negatif", t): return 1
     if re.search(r"outlook (?:stabil|positif)|stable outlook|positive outlook|(?:pertahankan|afirmasi|affirm)[^.]{0,40}bbb\b", t): return 0
     return None
 
@@ -91,8 +96,13 @@ def main():
             sig[name] = {"now": v, "date": it["date"].isoformat(), "headline": it["title"][:200], "url": it["url"][:500], "outlet": it["outlet"][:60]}
             found += 1
     # Sovereign rating: latest stance of each agency; the worst one counts.
-    ag = live.get("agencies", {"moodys": {"lvl": 1, "date": "2026-02-05"}, "fitch": {"lvl": 1, "date": "2026-03-03"}, "sp": {"lvl": 0, "date": "2026-07-13"}})
+    SEED = {"moodys": {"lvl": 1, "date": "2026-02-05"}, "fitch": {"lvl": 1, "date": "2026-03-03"}, "sp": {"lvl": 0, "date": "2026-07-13"}}
+    ag = live.get("agencies", dict(SEED))
+    for a in SEED:  # drop any stored entry that is not about Indonesia
+        if a not in ag or (ag[a].get("headline") and not re.search(INDO, ag[a]["headline"].lower())):
+            ag[a] = dict(SEED[a])
     for it in items(gnews("Indonesia peringkat utang Moody's OR Fitch OR \"S&P\"", days=30)) + items(gnews("Indonesia sovereign rating Moody's OR Fitch OR S&P", "en", 30)):
+        if not re.search(INDO, it["title"].lower()) or re.search(OTHER, it["title"].lower()): continue
         lvl = rating_level(it["text"])
         if lvl is None: continue
         for a, rx in AG.items():
@@ -113,9 +123,9 @@ def main():
                     lvl, top = k, it
         sig[name] = {"level": lvl, "date": (top["date"].isoformat() if top else TODAY.isoformat()),
                      "headline": top["title"][:200] if top else "", "url": top["url"][:500] if top else "", "outlet": top["outlet"][:60] if top else ""}
-    scan(["demo ricuh", "unjuk rasa tewas", "kerusuhan darurat"], 14,
-         [(1, r"demo|unjuk rasa|aksi massa"), (2, r"(?:demo|unjuk rasa|kerusuhan|ricuh)[^.]{0,120}(?:tni|militer|dikerahkan|ditangkap|diamankan|tewas|meninggal)"),
-          (3, r"(?:tewas|meninggal)[^.]{0,160}darurat|darurat[^.]{0,160}(?:tewas|meninggal)")], "Street unrest")
+    scan(["demo ricuh", "unjuk rasa serentak", "demo di berbagai daerah"], 14,
+         [(1, r"demo|unjuk rasa|aksi massa"), (2, r"(?:demo|unjuk rasa|aksi)[^.]{0,120}(?:ricuh|bentrok|ditangkap|diamankan)|(?:ricuh|bentrok)[^.]{0,120}(?:demo|unjuk rasa)"),
+          (3, r"(?:demo|unjuk rasa|aksi)[^.]{0,120}(?:serentak|di berbagai (?:daerah|kota)|puluhan kota|seluruh indonesia|nasional)")], "Street unrest")
     scan(["burden sharing BI SBN", "BI beli SBN pasar perdana defisit"], 60,
          [(1, r"burden sharing|pasar perdana|monetisasi utang"), (2, r"(?:sepakat|kesepakatan|skb|resmi)[^.]{0,100}(?:burden sharing|pasar perdana)")], "Central bank financing the budget")
     scan(["rush money bank", "pembatasan penarikan dana bank", "kontrol devisa Indonesia"], 30,
