@@ -1,5 +1,96 @@
 {
- "fx": {"value": 18400, "date": "2026-12-16", "high": 18447, "source": "seed (page data, mid-December 2026)"},
- "ihsg": {"value": 5260, "peak": 8647, "fall": 39.2, "date": "2026-12-16", "source": "seed (page data, mid-December 2026)"},
- "updated": "2026-12-17T00:00:00+00:00"
+ "fx": {
+  "value": 18412.0,
+  "date": "2026-12-16",
+  "high": 18447.0,
+  "source": "ECB reference rate (Frankfurter)"
+ },
+ "ihsg": {
+  "value": 5077.37,
+  "peak": 9134.7,
+  "fall": 44.4,
+  "date": "2026-12-17",
+  "source": "Yahoo Finance"
+ },
+ "updated": "2026-12-17T08:04:05+00:00",
+ "agencies": {
+  "moodys": {
+   "lvl": 1,
+   "date": "2026-02-05"
+  },
+  "fitch": {
+   "lvl": 1,
+   "date": "2026-03-03"
+  },
+  "sp": {
+   "lvl": 0,
+   "date": "2026-07-13"
+  }
+ },
+ "signals": {
+  "Foreign-exchange reserves": {
+   "now": 5.2,
+   "date": "2026-12-07",
+   "headline": "BI: Cadangan Devisa Indonesia Naik Jadi US$147,9 Miliar, Setara 5,2 Bulan Impor",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPQ0JLYnJ1eDBUb0NMbGN2T2FWdXVFcUZYaE45Mkx2LWFhODVjVTBzYXEybmpyVS1hWG9qUnoxMkZjb251ZDNJUjQwZzlIZ2dKVHdiamx0TUw3TWY1TnZQV2s5akk1MVF2Ml9vc1paSF9sb3lIakVjWVN5WS11cS00VGo5WGY2QS1HNkthaFBNTnVhMl9CV2NDNENhaUdoLWp6dEpN?oc=5",
+   "outlet": "Berita Moneter"
+  },
+  "Inflation (since Prabowo took office)": {
+   "now": 3.01,
+   "date": "2026-12-16",
+   "headline": "Inflasi Indonesia 2026 Turun ke 3,01% pada November (YoY)",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9oV0pOTEJFQXZ1OHVseklvbGMzaFBFZUlSbXR1TWpCNTJZVXhjMFl5OUZ1ak1sNTN0WWJxcWUyUHA5MkU0Q0pXalg5RHBLejZDYmcyUjNkbUFYUTNZeDl6MHA4QQ?oc=5",
+   "outlet": "Gotrade"
+  },
+  "Fiscal deficit": {
+   "now": 1.8,
+   "date": "2026-12-15",
+   "headline": "Kemenkeu Catat Defisit APBN 1,8% PDB hingga November 2026",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNWnpsWWxlaWJ2OS1EYmZKVHZKVXJ2M2MzWHEzeEQ2SDV4MG5JelRSOXRsS3N6LXQ1bnVveFY0b21NWlc2cS0xeG5XYVlKZE0tVWpqSFVCaEt1ZnA4b2VMNHphWURaQW10cVU4aFNFMlVoOW1fd0ZSTi1GYXJoQnVFN3hRXzQwYWRNX1F6VjROTVlmcnh2aV9WT1UtTmFzV3c?oc=5",
+   "outlet": "MetroTVNews.com"
+  },
+  "Government bond yield (10-year)": {
+   "now": 8.13,
+   "date": "2026-12-17",
+   "headline": "Imbal Hasil SBN 10 Tahun Tembus 8,13%, Mendekati Level Tertinggi Pandemi 2020",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOSnZySlpVT3YyTDhNSy1XdVZOUkY3RW00QWVfNm9DUExGeDBPaWtVQzlLbG10VmlGaXdWeFBvVmcxN2Rsd3JWUnJ1cXZtRl93Ukg3bTRRbEp3eG1oQ2hnSjdKaFI0aXNhLWplT1M3a21xQUYtUnJEX3R4azNQTm10bEc2VzIxRm8xak5hQl9NbXpjdFlwLW04bWUzVzV6enFVbXIxUmFyWG1TV3ZVczRpNA?oc=5",
+   "outlet": "Datasatu"
+  },
+  "Foreign selling of stocks": {
+   "now": 98.0,
+   "date": "2026-11-19",
+   "headline": "Jual Bersih Asing Hampir Rp100 Triliun Sepanjang 2026, Saham Bank Paling Banyak Dilepas",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOdmRtNTNVS2xSOC1RdHNjQWNTcFJZcGdja2RRbXRiQWIxRWhwblRVMWdnWUlGV1JtM1Vodk5tNHdlV01yMVJ3SXBiSmF0NzA2VGVqWl9pX2dPM1h1RUNhcC04b3ZHOW9RaXM4ejExR3NCTlp3d3JLS0h2Z09kdTMzR1E4eGptQmVWTzZ3dkpabnRfYmVvRGlaYjBFLUt0VlpmN0lRbVhQX3l5ZXZTMVZITVhhSQ?oc=5",
+   "outlet": "Berita Moneter"
+  },
+  "Sovereign rating": {
+   "level": 1,
+   "date": "2026-03-03",
+   "headline": "",
+   "url": "",
+   "outlet": ""
+  },
+  "Street unrest": {
+   "level": 3,
+   "date": "2026-12-15",
+   "headline": "19 Polisi Cedera, Polda Metro Jaya Tetap Utamakan Dialog ke Massa Demo di PBB Jakarta - Berita Nasional",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNRjE0bVI2a1FuUnAxeXR4c2x6cWtGYjJUbFFsZlhxaGNLU2k3eExXZ1pYNExZcy1fekh6bHpia3pqOWhMWW5hNUFoLVJreFdrUmRrLW16SVd0bnVjYVgtS3MtNnNLM3FYYUo0VjdTUFF0Z1BZamNMRGVDeW0zU1Z6ZjhDU1pidGl3dkZ5NGUzTW9qMlpoNVNPTGpDbERaRGdvQUxoY0I4cTA4N25IeWFyckxnbjRtUnNTc2JxWEVLSTVVLWs?oc=5",
+   "outlet": "Berita Nasional - Media Pencerah Bangsa"
+  },
+  "Central bank financing the budget": {
+   "level": 0,
+   "date": "2026-12-17",
+   "headline": "",
+   "url": "",
+   "outlet": ""
+  },
+  "Capital controls or bank runs": {
+   "level": 0,
+   "date": "2026-12-17",
+   "headline": "",
+   "url": "",
+   "outlet": ""
+  }
+ },
+ "signals_updated": "2026-12-17T08:04:12+00:00"
 }
