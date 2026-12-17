@@ -5,8 +5,9 @@ A one-page web tool that scores Indonesia's risk of state bankruptcy for every y
 ## Files
 - `index.html` — the whole tool (model, data, charts). No build step.
 - `news.json` — recent news stories that nudge the latest year's score.
+- `live.json` — today's rupiah rate and IHSG level for the warning-signal cards, written by `scripts/fetch_markets.py` (free sources: ECB rate via Frankfurter, Yahoo Finance; no API key).
 - `scripts/fetch_news.py` — free daily news collector: reads public RSS feeds (Google News searches, Antara), classifies stories by keyword rules, keeps 90 days. Python standard library only, no API key.
-- `.github/workflows/news.yml` — runs the collector every day at 06:00 WIB and commits `news.json`.
+- `.github/workflows/news.yml` — runs the collector every day at 06:00 WIB and commits `news.json` and `live.json`.
 
 ## Put it online with GitHub Pages
 1. Create a repository and upload all files, keeping the folders (`.github/workflows/`, `scripts/`).
