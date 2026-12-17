@@ -43,7 +43,7 @@ th{font-weight:600;color:var(--mute);font-size:13px}
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:8px}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
 #clock{width:100%;max-width:560px;display:block;margin:0 auto}
-#clock .hand{transition:transform .6s cubic-bezier(.3,.7,.3,1)}
+
 @media(prefers-reduced-motion:reduce){#clock .hand{transition:none}}
 .yr{font:800 clamp(64px,10vw,120px)/0.9 "Sofia Sans Condensed",sans-serif;letter-spacing:-.02em}
 .mins{font:800 clamp(28px,4vw,44px)/1 "Sofia Sans Condensed",sans-serif;color:var(--acc)}
@@ -99,6 +99,18 @@ h3{font-weight:500}
 @keyframes scan{from{transform:translateY(-100%)}to{transform:translateY(300%)}}
 @media(prefers-reduced-motion:reduce){#hero::after{display:none}}
 #hero .wrap{position:relative;z-index:1}
+#evbg{position:absolute;inset:0;z-index:0;pointer-events:none}
+#evbg .evl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .9s ease;filter:saturate(.85)}
+#evbg .evl.on{opacity:.55}
+#evbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,13,.55),rgba(11,11,13,.35) 40%,rgba(11,11,13,.8)),radial-gradient(ellipse 60% 80% at 30% 50%,rgba(11,11,13,.55),transparent 70%);opacity:0;transition:opacity .9s ease}
+#evbg.act::after{opacity:1}
+#evcap{position:fixed;left:12px;right:12px;margin:0 auto;width:fit-content;bottom:16px;transform:translateY(8px);z-index:60;max-width:680px;padding:9px 16px;border-radius:16px;background:rgba(20,20,24,.62);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.14);color:#f2f2f4;font-size:13px;line-height:1.4;opacity:0;transition:opacity .6s ease,transform .6s ease;pointer-events:none;text-align:center}
+#evcap.on{opacity:1;transform:none}
+#evcap b{font-family:'Space Grotesk',Inter,sans-serif;color:#ff8a70;margin-right:6px}
+#evcap small{display:block;opacity:.6;font-size:11px;margin-top:2px}
+@media(max-width:600px){#evcap{font-size:12px;bottom:8px;padding:7px 12px}#evbg .evl.on{opacity:.45}}
+@media(prefers-reduced-motion:reduce){#evbg .evl,#evcap{transition:none}}
+
 #headline{font-family:Anton,'Arial Narrow',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(34px,6.4vw,88px);line-height:1.02;text-align:center;margin:18px auto 20px;max-width:none;background:linear-gradient(180deg,#fff 30%,#f2c9c0);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 30px rgba(255,74,48,.18)}
 .card,.rep,.kpis>div{border-radius:22px;background:linear-gradient(145deg,var(--card-b),var(--card) 45%,var(--card));border:1px solid var(--card-b);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 var(--card-b),var(--shadow)}
 .alt .card{background:linear-gradient(145deg,var(--card-b),var(--card) 45%,var(--card))}
@@ -244,10 +256,13 @@ nav.scroll a.allbtn{color:#ff8a7a}
 #nl{max-height:min(560px,70vh);overflow-y:auto;overscroll-behavior:contain;padding-right:8px;margin-top:10px;border:1px solid var(--card-b);border-radius:18px;padding:6px 14px;background:rgba(255,255,255,.02);-webkit-mask-image:linear-gradient(180deg,#000 92%,transparent);mask-image:linear-gradient(180deg,#000 92%,transparent)}
 #nl::-webkit-scrollbar{width:6px}#nl::-webkit-scrollbar-thumb{background:var(--card-b);border-radius:9px}
 [hidden]{display:none!important}
+#ptab td,#ptab th{vertical-align:middle}#ptab .pl{display:flex;align-items:center;gap:10px;font-weight:600}#ptab .pl img{width:40px;height:40px;border-radius:9px;background:#fff;object-fit:contain;flex:none}
+#ptab .g{color:#59d38c}#ptab .r{color:#ff7a66}#ptab .na{opacity:.55}
+@media(max-width:600px){#ptab .pl img{width:34px;height:34px}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<section class="band" id="hero"><div class="wrap">
+<section class="band" id="hero"><div id="evbg" aria-hidden="true"><div class="evl"></div><div class="evl"></div></div><div class="wrap">
  <h1 id="headline">Indonesia Doomsday Clock</h1>
  <div class="hero">
   <div class="clockcol">
@@ -280,8 +295,20 @@ nav.scroll a.allbtn{color:#ff8a7a}
  </div>
 </div></section>
 <nav class="scroll" aria-label="Sections">
- <a href="#signals">Warning signals</a><a href="#survive">Survival guide</a><a href="#timeline">Timeline</a><a href="#presidents">Presidents</a><a href="#spending">Spending</a><a href="#compare">Comparisons</a><a href="#news">News monitor</a><a href="#remedies">Remedies</a><a href="#nextpres">Next president</a><a href="#leaders">Choosing leaders</a><a href="#scorecard">Official scorecard</a><a href="#weights">Model weights</a><a href="#drivers">Drivers</a><a href="#corr">Correlations</a><a href="#method">Method and data</a><a href="#" class="allbtn" id="allbtn">Open all</a>
+ <a href="#timeline">Timeline</a><a href="#signals">Warning signals</a><a href="#survive">Survival guide</a><a href="#presidents">Presidents</a><a href="#spending">Spending</a><a href="#compare">Comparisons</a><a href="#news">News monitor</a><a href="#remedies">Remedies</a><a href="#nextpres">Next president</a><a href="#leaders">Choosing leaders</a><a href="#scorecard">Official scorecard</a><a href="#weights">Model weights</a><a href="#drivers">Drivers</a><a href="#corr">Correlations</a><a href="#method">Method and data</a><a href="#" class="allbtn" id="allbtn">Open all</a>
 </nav>
+
+<section class="band alt" id="timeline"><div class="wrap">
+ <h2 id="tlh">Eight decades of distance from doomsday, and where it leads by 2030</h2>
+ <p>Composite risk for every year since independence; the clock itself accumulates these readings year by year. Shaded bands are presidencies; red ticks mark recorded sovereign credit events. Dashed lines from 2027 are projections under three scenarios; the bold one drives the clock. Tap or click the chart to jump to a year.</p>
+ <svg class="chart" id="tl" height="320" aria-label="Risk timeline"></svg>
+ <div class="grid4" id="small" style="margin-top:22px"></div>
+ <h3 style="margin-top:28px" id="evh">Events</h3>
+ <ul class="lst" id="evs"></ul>
+</div></section>
+
+
+
 
 <section class="band" id="signals"><div class="wrap">
  <h2>Early-warning signals, mid-December 2026</h2>
@@ -329,25 +356,13 @@ nav.scroll a.allbtn{color:#ff8a7a}
  <p class="s" style="margin-top:18px">Use only OJK-registered brokers and products. Scams such as fake trading robots, binary options and “guaranteed return” schemes multiply during crises; check names on the OJK and Satgas PASTI lists. Bank deposits are guaranteed by LPS up to Rp 2 billion per depositor per bank, only at or below the LPS guarantee rate.</p>
 </div></section>
 
-<section class="band" id="timeline"><div class="wrap">
- <h2 id="tlh">Eight decades of distance from doomsday, and where it leads by 2030</h2>
- <p>Composite risk for every year since independence; the clock itself accumulates these readings year by year. Shaded bands are presidencies; red ticks mark recorded sovereign credit events. Dashed lines from 2027 are projections under three scenarios; the bold one drives the clock. Tap or click the chart to jump to a year.</p>
- <svg class="chart" id="tl" height="320" aria-label="Risk timeline"></svg>
- <div class="grid4" id="small" style="margin-top:22px"></div>
- <h3 style="margin-top:28px" id="evh">Events</h3>
- <ul class="lst" id="evs"></ul>
-</div></section>
-
-
-
-
-<section class="band alt" id="presidents"><div class="wrap">
+<section class="band" id="presidents"><div class="wrap">
  <h2>Presidents on the clock</h2>
  <p>How far each president moved the clock, with handover years split by months in office (Habibie took over on 21 May 1998, so most of 1998’s crash before then is Suharto’s). Average risk and the change from the year before each presidency to its last full year. The grade judges each president from the state of the country when they took power, mostly on what they changed (75%) and partly on conditions during the term (25%), net of global shocks they did not cause.</p>
  <div id="prs"></div>
 </div></section>
 
-<section class="band" id="spending"><div class="wrap">
+<section class="band alt" id="spending"><div class="wrap">
  <h2>The ledger of unproductive spending</h2>
  <p>Programmes and cases that consumed public money with little or negative return. Amounts are as reported by the auditor (BPK), prosecutors or the budget; evidence grade follows the same A–C scale.</p>
  <div class="scroll"><table class="stack" id="led"><thead><tr><th>Programme or case</th><th>Years</th><th>Money involved</th><th>Loss or concern</th><th>Type</th><th>Evidence</th></tr></thead><tbody></tbody></table></div>
@@ -362,13 +377,13 @@ nav.scroll a.allbtn{color:#ff8a7a}
  <p class="big" id="ocr" style="margin:18px 0 6px"></p><p class="s" id="ocn"></p>
 </div></section>
 
-<section class="band alt" id="compare"><div class="wrap">
+<section class="band" id="compare"><div class="wrap">
  <h2 id="cmh">Indonesia beside countries that broke</h2>
  <p>Each country is scored in its crisis year on the eight indicators that exist for all of them, with Indonesia’s own thresholds. The bars show stress from 0 to 100.</p>
  <div id="cmp"></div>
 </div></section>
 
-<section class="band" id="news"><div class="wrap">
+<section class="band alt" id="news"><div class="wrap">
  <h2>News monitor</h2>
  <p>Stories on corruption cases, financial irregularities, market stress, unrest and ecological damage are collected and classified by pillar, direction and severity. On claude.ai, Claude searches the news on demand; on a standalone site, a free daily job reads public news feeds and sorts them with keyword rules. Stories from the last 90 days nudge the latest year’s pillar scores, each pillar by at most 10 points.</p>
  <div class="ctl"><button class="pri" id="scan">Scan the news now</button><label class="tog"><input type="checkbox" id="auto"> Scan automatically when the tool opens and the last scan is over a day old</label></div>
@@ -385,7 +400,7 @@ nav.scroll a.allbtn{color:#ff8a7a}
  <div class="rep" id="rep"></div>
 </div></section>
 
-<section class="band alt" id="remedies"><div class="wrap">
+<section class="band" id="remedies"><div class="wrap">
  <h2 id="rmh">What would move the hands back</h2>
  <p>The first set is ranked by what is pushing the score up in the year on the clock. The second is the standing agenda for each pillar. The hands never move back, but these steps slow the clock and bring the risk score down.</p>
  <h3>Priorities for this year</h3><div id="prio" class="rgrid"></div>
@@ -393,7 +408,7 @@ nav.scroll a.allbtn{color:#ff8a7a}
 </div></section>
 
 
-<section class="band" id="nextpres"><div class="wrap">
+<section class="band alt" id="nextpres"><div class="wrap">
  <h2>What the next president must do to stop the clock</h2>
  <p>The clock moves every year by an amount set by that year’s risk and governance stress. It almost stood still in 2016–2018, at about one second a year, when risk was in the low 20s and governance stress near 22. The targets below are those 2016–2018 levels, or today’s value where it is already better. Meeting most of them stops the clock. By design the hands never move back, because damage already done does not disappear; reversal shows instead as a falling risk score.</p>
  <div class="kpis" id="npk" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
@@ -401,12 +416,18 @@ nav.scroll a.allbtn{color:#ff8a7a}
  <p class="s" style="margin-top:12px">Targets come from the model’s own data for 2016–2018. Use the gates and scorecard below to judge whether a candidate is likely to deliver them.</p>
 </div></section>
 
-<section class="band alt" id="leaders"><div class="wrap">
+<section class="band" id="leaders"><div class="wrap">
  <h2>A framework for choosing presidents</h2>
  <p>Gates first: a candidate who fails any gate is out, whatever their score. Candidates who pass are scored on eight weighted criteria tied to the indicators that predict state failure. Rate a candidate below; the example ratings are sample values.</p>
  <div class="grid2">
   <div><h3>Gates</h3><ul class="lst" id="gates"></ul></div>
   <div><h3>Score a candidate</h3><div id="crit"></div><p class="big" id="cscore" style="margin-top:12px"></p><p class="s" id="cband"></p></div>
+ </div>
+ <div class="card" style="margin-top:24px" id="partycard">
+  <h3>Party report card: the eight parties in the DPR (2024–2029)</h3>
+  <p class="s">Presidential candidates need party backing, so the parties behind a candidate matter. Each figure is from the named public source. Green is the better half of the eight parties and red the worse half. Counts reflect cases that came to light; bigger parties have more members.</p>
+  <div style="overflow-x:auto"><table class="stack" id="ptab"></table></div>
+  <p class="s" id="pnote"></p>
  </div>
  <div class="card" style="margin-top:24px">
   <h3>What the evidence says about leaders</h3>
@@ -422,7 +443,7 @@ nav.scroll a.allbtn{color:#ff8a7a}
 
 </div></section>
 
-<section class="band" id="scorecard"><div class="wrap">
+<section class="band alt" id="scorecard"><div class="wrap">
  <h2 id="sch">Official performance scorecard</h2>
  <p>Sixteen indicators with fixed green, amber and red thresholds, so that a president, finance minister or regional head is judged on the same public numbers. Green earns 2 points, amber 1, red 0, rescaled to 24 points a year. A leader’s term grade is fair to what they inherited: 75% is the change they delivered in composite risk, measured from the year they took power to their last year and net of global shocks (each point of risk reduced is worth 2.5 points, and no change scores 50); 25% is the average scorecard level during the term. Grades: A from 75, B from 60, C from 45, D from 30, otherwise E. Below: the national scorecard for the year on the clock.</p>
  <div class="scroll"><table class="stack" id="sct"><thead><tr><th>Indicator</th><th>Value</th><th>Green</th><th>Red</th><th>Rating</th></tr></thead><tbody></tbody></table></div>
@@ -430,7 +451,7 @@ nav.scroll a.allbtn{color:#ff8a7a}
  <p>For regional heads the same rubric applies to provincial or district data: deforestation and fire area in the jurisdiction, BPK audit opinion, corruption cases, local inflation, own-source revenue, and conflict deaths. A red rating on three or more lines for two consecutive years should trigger a public review by the DPRD and the Home Affairs ministry.</p>
 </div></section>
 
-<section class="band alt" id="weights"><div class="wrap">
+<section class="band" id="weights"><div class="wrap">
  <h2>Model weights</h2>
  <p>Each pillar’s weight sets its share of the composite. Choose a preset or set your own; the clock, charts and reports recompute at once. Your settings are remembered on this device.</p>
  <div class="ctl" id="presets"></div>
@@ -447,13 +468,13 @@ nav.scroll a.allbtn{color:#ff8a7a}
  </div>
 </div></section>
 
-<section class="band" id="drivers"><div class="wrap">
+<section class="band alt" id="drivers"><div class="wrap">
  <h2 id="drh">What drives the score</h2>
  <p>Every indicator is scaled from 0 (no stress) to 100 (crisis level). Contribution is the share of the composite each indicator accounts for under the current weights. Quality: A official series, B reconstructed from studies, C analyst estimate or back-cast.</p>
  <div class="scroll"><table class="stack" id="drt"><thead><tr><th>Indicator</th><th>Value</th><th>Stress</th><th class="num">Contribution</th><th>Quality</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
-<section class="band alt" id="corr"><div class="wrap">
+<section class="band" id="corr"><div class="wrap">
  <h2>How the variables move together</h2>
  <p>Pearson correlations of the yearly stress scores, 1945–2026 (IHSG from 1990, internet from 1995). Vermilion is positive, blue negative. Correlation shows co-movement, not cause.</p>
  <div class="grid2">
@@ -462,7 +483,7 @@ nav.scroll a.allbtn{color:#ff8a7a}
  </div>
 </div></section>
 
-<section class="band" id="method"><div class="wrap">
+<section class="band alt" id="method"><div class="wrap">
  <h2>Method and data</h2>
  <div class="grid2">
   <div>
@@ -482,6 +503,9 @@ nav.scroll a.allbtn{color:#ff8a7a}
   <div>
    <h3>Sources</h3>
    <ul class="lst" id="srcs"></ul>
+   <h3>Event photos behind the clock</h3>
+   <p class="note">Shown while the clock plays, in the years each event moved it. From Wikimedia Commons.</p>
+   <ul class="lst" id="evcred"></ul>
   </div>
  </div>
  <details style="margin-top:20px"><summary>Refine the data: edit or paste your own anchor values</summary>
@@ -876,15 +900,23 @@ function buildClock(){
  <path id="wedge" fill="#ff4a1c" opacity=".88"/>
  <circle cx="200" cy="200" r="104" fill="url(#fg)" opacity=".55"/>
  ${t}${n}
- <g class="hand" id="hh" style="transform-origin:200px 200px"><path d="M196 214 L198 112 L200 104 L202 112 L204 214 Z" fill="#e8dfd4"/><\/g>
- <g class="hand" id="mh" style="transform-origin:200px 200px"><path d="M197.5 222 L198.6 62 L200 50 L201.4 62 L202.5 222 Z" fill="#f6efe6"/><path d="M200 50 L201.4 62 L202.5 222 L200 222 Z" fill="#b9aea3"/><\/g>
+ <g class="hand" id="hh"><path d="M196 214 L198 112 L200 104 L202 112 L204 214 Z" fill="#e8dfd4"/><\/g>
+ <g class="hand" id="mh"><path d="M197.5 222 L198.6 62 L200 50 L201.4 62 L202.5 222 Z" fill="#f6efe6"/><path d="M200 50 L201.4 62 L202.5 222 L200 222 Z" fill="#b9aea3"/><\/g>
  <circle cx="200" cy="200" r="9" fill="#ff4a1c"/><circle cx="200" cy="200" r="3.5" fill="#140804"/>`;
 }
-function setClock(m){
- const mm=clamp(m,0,59.95),a=360-mm*6;
- $('mh').style.transform=`rotate(${a}deg)`;$('hh').style.transform=`rotate(${330+(60-mm)/2}deg)`;
- if(mm<=0.05){$('wedge').setAttribute('d','M200 200 m-150 0 a150 150 0 1 0 300 0 a150 150 0 1 0 -300 0');$('wedge').setAttribute('opacity','.0')}
+let clkCur=null,clkRaf=0,clkD=420;
+function drawClock(mm){
+ const a=360-mm*6;
+ $('mh').setAttribute('transform',`rotate(${a} 200 200)`);$('hh').setAttribute('transform',`rotate(${330+(60-mm)/2} 200 200)`);
+ if(mm<=0.05){$('wedge').setAttribute('d','M200 200 Z');$('wedge').setAttribute('opacity','0')}
  else{const [x,y]=pt(a,150);$('wedge').setAttribute('d',`M200 200 L${x} ${y} A150 150 0 ${mm*6>180?1:0} 1 200 50 Z`);$('wedge').setAttribute('opacity','.88')}
+}
+function setClock(m){
+ const to=clamp(m,0,59.95);cancelAnimationFrame(clkRaf);
+ if(clkCur==null||matchMedia('(prefers-reduced-motion: reduce)').matches||Math.abs(to-clkCur)<1e-4){clkCur=to;drawClock(to);return}
+ const from=clkCur,t0=performance.now(),D=playT?clkD:650;
+ const step=t=>{const e=Math.max(0,Math.min(1,(t-t0)/D)),k=playT?e:1-Math.pow(1-e,3);clkCur=from+(to-from)*k;drawClock(clkCur);if(e<1)clkRaf=requestAnimationFrame(step)};
+ clkRaf=requestAnimationFrame(step);
 }
 // ---------- HERO ----------
 function hero(){
@@ -1042,6 +1074,32 @@ function leaders(){
  $('crit').innerHTML=CRIT.map((c,k)=>`<label for="c_${k}">${c[0]} <span class="s">weight ${c[1]} · <b id="cv_${k}">${v[k]}<\/b>/10<\/span><input type="range" id="c_${k}" min="0" max="10" value="${v[k]}"><span class="s" style="display:block;margin:-4px 0 10px">${esc(c[2])}<\/span><\/label>`).join('')+'<p class="s">Example ratings of 6 are sample values; move the sliders to rate a real candidate.<\/p>';
  const upd=()=>{const vals=CRIT.map((c,k)=>+$('c_'+k).value);store.set('cand',vals);CRIT.forEach((c,k)=>$('cv_'+k).textContent=vals[k]);const s=CRIT.reduce((a,c,k)=>a+c[1]*vals[k]/10,0);const low=CRIT.filter((c,k)=>vals[k]<4).map(c=>c[0].toLowerCase());$('cscore').textContent=Math.round(s)+' / 100';$('cband').textContent=(s>=80?'Strong: fit to lead through a crisis.':s>=65?'Acceptable, with the weak points below watched closely.':s>=50?'Risky: likely to add to the score rather than reduce it.':'Unfit for office on this framework.')+(low.length?' Below 4: '+low.join(', ')+'.':'')};
  CRIT.forEach((c,k)=>$('c_'+k).oninput=upd);upd();
+}
+
+
+// ---------- PARTY REPORT CARD ----------
+const PARTIES=[
+ // id, name, seats 2024, KPK suspects among DPR members 2014-19, ex-graft convicts on 2024 candidate lists, dynasty-linked MPs, business-linked MPs, women MPs
+ ['pdip','PDI-P',110,3,5,16,63,27],
+ ['golkar','Golkar',102,8,9,27,60,20],
+ ['gerindra','Gerindra',86,0,0,17,65,19],
+ ['nasdem','NasDem',69,1,7,11,41,21],
+ ['pkb','PKB',68,1,6,1,42,14],
+ ['pks','PKS',53,1,1,1,30,9],
+ ['pan','PAN',48,3,null,4,28,8],
+ ['demokrat','Demokrat',44,3,5,4,24,9]];
+const PCOLS=[
+ {h:'DPR seats, 2024',f:p=>p[2],fmt:v=>v,dir:0},
+ {h:'DPR members named KPK suspects, 2014–19 term',f:p=>p[3],fmt:v=>v,dir:-1},
+ {h:'Former graft convicts on 2024 candidate lists',f:p=>p[4],fmt:v=>v==null?'not listed':v,dir:-1},
+ {h:'MPs with family ties to officials',f:p=>p[5]/p[2]*100,fmt:(v,p)=>`${Math.round(v)}% (${p[5]})`,dir:-1},
+ {h:'MPs linked to businesses',f:p=>p[6]/p[2]*100,fmt:(v,p)=>`${Math.round(v)}%`,dir:-1},
+ {h:'Women MPs',f:p=>p[7]/p[2]*100,fmt:(v,p)=>`${Math.round(v)}%`,dir:1}];
+function partyCard(){
+ const t=$('ptab');if(!t)return;
+ const cls=(c,v)=>{if(!c.dir||v==null)return v==null?'na':'';const vals=PARTIES.map(c.f).filter(x=>x!=null).sort((a,b)=>a-b);const med=(vals[3]+vals[4])/2;if(v===med)return '';return (c.dir<0?v<med:v>med)?'g':'r'};
+ t.innerHTML='<thead><tr><th>Party<\/th>'+PCOLS.map(c=>`<th>${c.h}<\/th>`).join('')+'<\/tr><\/thead><tbody>'+PARTIES.map(p=>`<tr><td><span class="pl"><img src="img/party/${p[0]}.jpg" alt="${p[1]} logo" loading="lazy">${p[1]}<\/span><\/td>`+PCOLS.map(c=>{const v=c.f(p);return `<td class="${cls(c,v)}">${c.fmt(v,p)}<\/td>`}).join('')+'<\/tr>').join('')+'<\/tbody>';
+ $('pnote').innerHTML='Sources: seats, KPU decision of 25 August 2024; KPK suspects, Tirto research on 23 DPR members of 2014–2019 (Golkar 8; PDI-P, Demokrat and PAN 3 each; Hanura 2; PKS, PKB, PPP and NasDem 1 each); former graft convicts, ICW, November 2023 (DPR and DPRD lists; PAN is not in ICW’s published table); family ties, Formappi via Katadata, October 2024 (81 MPs); business links, ICW via Kontan, October 2024 (354 of 580 MPs); women MPs, KemenPPPA from KPU data. Education by party is not published: across all 580 MPs, KPU counts 191 with secondary school only, 1 diploma, 146 bachelor’s, 168 master’s and 74 doctorates. Logos are the parties’ own marks, shown to identify them.';
 }
 
 // ---------- SURVIVAL GUIDE ----------
@@ -1209,9 +1267,45 @@ function nextPres(){
   return`<tr><td><b>${esc(i.name)}<\/b><\/td><td><span class="num">${fmt(now)}<\/span> <span class="s">${esc(u)}<\/span><div class="bar" style="margin-top:4px;max-width:140px"><i style="width:${sn*100}%;background:${sevBar(sn)}"><\/i><\/div><\/td><td><b class="num" style="color:#6fe39a">${better?'hold at '+fmt(t):fmt(t)}<\/b> <span class="s">${esc(u)}<\/span><\/td><td>${esc(act)}<\/td><\/tr>`}).join('');
 }
 function refresh(skipNews){compute();mc();hero();timeline();drivers();corr();presidents();compare();scorecard();remedies();survive();report();nextPres();syncRanges();if(!skipNews)newsUI()}
-function setYear(y){S.year=y;store.set('year',y);$('year').value=y;hero();timeline();drivers();compare();scorecard();remedies();survive();report();syncRanges()}
+function setYear(y,light){S.year=y;$('year').value=y;hero();timeline();syncRanges();if(light)return;store.set('year',y);drivers();compare();scorecard();remedies();survive();report()}
+const PHOTOS=[
+ {y0:1945,y1:1949,img:'ev1945',t:'Independence and war',d:'Independence is proclaimed, then four years of war with the Netherlands; the new republic inherits Dutch colonial debt.',c:'Frans Mendur · public domain',f:'Indonesia_declaration_of_independence_17_August_1945.jpg'},
+ {y0:1950,y1:1956,img:'ev1955',t:'Parliamentary democracy',d:'Seven cabinets in seven years and the 1955 election; the Korean War export boom fades and deficits grow.',c:'National Archives of Indonesia · public domain',f:'Sukarno_casting_his_ballot_in_the_1955_elections.jpg'},
+ {y0:1957,y1:1958,img:'ev1958',t:'PRRI and Permesta rebellions',d:'Dutch firms are seized in 1957; in 1958 Jakarta sends troops and warships to Sumatra and Sulawesi to crush the PRRI and Permesta revolts. Map of the 1958 naval operations.',c:'Indonesian Navy · public domain',f:'Map_of_Indonesian_Navy_activities_against_PRRI_and_Permesta,_Jalesveva_Jayamahe,_fold-out_after_page_49.jpg'},
+ {y0:1959,y1:1964,img:'ev1960',t:'Guided Democracy and Konfrontasi',d:'Mass rallies, the West New Guinea campaign and Konfrontasi with Malaysia are paid for by printing money.',c:'Anefo / Nationaal Archief · CC0',f:'Indonesie,_bijeenkomst_in_Bung_Karno_Stadion_Djakarta,_president_Soekarno_spreek,_Bestanddeelnr_924-8281.jpg'},
+ {y0:1965,y1:1965,img:'ev1965',t:'30 September Movement',d:'The failed coup of 1965 is followed by army takeover and mass killings; the economy is close to collapse.',c:'Public domain',f:'Troops_of_the_Indonesian_Government_in_Jakarta_just_after_30_September_Movement_-_October_1965.png'},
+ {y0:1966,y1:1966,img:'ev1966',t:'Hyperinflation and default',d:'Inflation passes 600%, Indonesia stops paying its foreign debts, and students march against soaring prices.',c:'Public domain',f:'Students_conducting_anti-Sukarno_campaign_violently_-_ca1965.png'},
+ {y0:1967,y1:1973,img:'ev1970',t:'New Order rescue',d:'Creditors reschedule Sukarno-era debts and the Dutch-chaired IGGI aid group funds the budget. Suharto in the Netherlands, 1970.',c:'Eric Koch / Anefo · CC0',f:'President_Soeharto_arriveert_op_Ypenburg_president_Soeharto_en_koningin_Juliana,_Bestanddeelnr_923-8112.jpg'},
+ {y0:1974,y1:1978,img:'ev1974',t:'Malari riots and the Pertamina crisis',d:'Riots in Jakarta in January 1974; in 1975 the state oil firm Pertamina cannot pay about US$10 billion of debt.',c:'Information Ministry RI · public domain',f:'MalariRiotsJakarta1.jpg'},
+ {y0:1979,y1:1996,img:'ev1982',t:'Oil money, then foreign borrowing',d:'Oil pays for the state until the 1986 price crash forces devaluations; in the 1990s private firms borrow heavily in dollars.',c:'Jaap Berk · public domain',f:'IndonesiaPertaminaRefineryCilacapCrackerInstallation.jpg'},
+ {y0:1997,y1:1997,img:'ev1997',t:'El Niño fires and haze',d:'Close to 10 million hectares burn, much of it peatland in Kalimantan and Sumatra. Smoke covers the region (NASA satellite view).',c:'NASA · public domain',f:'TOMS_indonesia_smog_lrg.jpg'},
+ {y0:1998,y1:1999,img:'ev1998',t:'Asian financial crisis',d:'The rupiah loses about 80%, the economy shrinks 13%, and the May riots end Suharto’s rule.',c:'Office of the Vice President RI · public domain',f:'Jakarta_riot_14_May_1998.jpg'},
+ {y0:2000,y1:2003,img:'ev2002',t:'Crisis debts and the Bali bombings',d:'Bank bailout bonds swell public debt; the 2002 Kuta bombings hit tourism. Messages left at the bomb site.',c:'Greatpatton · CC BY-SA 1.0',f:'Bali_kuta_blast_monument_ag2.jpg'},
+ {y0:2004,y1:2005,img:'ev2004',t:'Indian Ocean tsunami',d:'More than 160,000 people die in Aceh; Banda Aceh is levelled.',c:'U.S. Navy, John D. Yoder · public domain',f:'US_Navy_050119-N-2560Y-298_Aerial_view_of_Banda_Aceh,_Sumatra,_three_weeks_after_a_Tsunami_devastated_the_coastal_region.jpg'},
+ {y0:2006,y1:2009,img:'ev2006',t:'Lapindo mudflow and the 2008 crisis',d:'A gas-drilling mudflow buries villages in Sidoarjo from 2006; in 2008 the global crisis hits the rupiah.',c:'Arifhidayat · CC BY-SA 3.0',f:'Home_sunk_by_mud_flow.JPG'},
+ {y0:2010,y1:2014,img:'ev2010',t:'Merapi eruption and fuel subsidies',d:'Merapi buries villages in 2010; in 2013 the “taper tantrum” drops the rupiah about 20% while fuel subsidies strain the budget.',c:'USAID Indonesia · public domain',f:'Mount_Merapi_Eruption_(5134675344).jpg'},
+ {y0:2015,y1:2015,img:'ev2015',t:'Peatland fires in Kalimantan and Sumatra',d:'About 2.6 million hectares burn; the World Bank put losses near US$16 billion.',c:'DenY Krisbiyantoro · CC BY-SA 4.0',f:'Marking_the_Fire.jpg'},
+ {y0:2016,y1:2018,img:'ev2018',t:'Earthquakes and a weaker rupiah',d:'Lombok and Palu earthquakes in 2018; the rupiah passes 15,000 per dollar as debt-funded infrastructure grows.',c:'BNPB / Basarnas · public domain',f:'Lombok_earthquake_mosque_ruin_evacuation.jpg'},
+ {y0:2019,y1:2019,img:'ev2015',t:'Fires return',d:'About 1.6 million hectares of forest and peat burn, again mostly in Kalimantan and Sumatra.',c:'DenY Krisbiyantoro · CC BY-SA 4.0',f:'Marking_the_Fire.jpg'},
+ {y0:2020,y1:2021,img:'ev2020',t:'COVID-19',d:'The economy shrinks 2.1% in 2020 and the deficit cap of 3% of GDP is suspended.',c:'SquidHomme · CC BY-SA 4.0',f:'Panic_buying_in_Jakarta_due_to_COVID-19.jpg'},
+ {y0:2022,y1:2024,img:'ev2024',t:'Fuel price hike and the new capital',d:'Fuel prices rise 30% in 2022 after subsidies balloon; billions go into Nusantara, the new capital in East Kalimantan.',c:'Presidential Secretariat RI · public domain',f:'President_Joko_Widodo_inspecting_the_construction_of_the_Presidential_Palace_in_Nusantara_(5_June_2024).jpg'},
+ {y0:2025,y1:2025,img:'ev2025',t:'August 2025 protests',d:'Anger at legislators’ allowances spreads into nationwide protests.',c:'Maria Cynthia · CC BY 4.0',f:'August_2025_protests_in_Jakarta_01.jpg'},
+ {y0:2026,y1:2026,img:'ev2026',t:'Sumatra floods and market fall',d:'Floods linked to deforested watersheds, and the IHSG about 39% below its peak.',c:'Dispenau (Indonesian Air Force) · public domain',f:'Areas_affected_by_floods_in_West_Sumatra_291125_(1).jpg'},
+ {y0:2027,y1:2030,img:'ev2030',t:'Projection',d:'If debt service and the deficit keep rising, the clock keeps moving. These years are model projections, not events.',c:'Government of Jakarta · public domain',f:'SCBD_at_night.jpg'}];
+const evAt=y=>PHOTOS.find(e=>y>=e.y0&&y<=e.y1)||null;
+let evCur=null,evLayer=0;
+function evShow(e){if(e===evCur)return;evCur=e;const L=document.querySelectorAll('#evbg .evl'),bg=$('evbg');if(!L.length)return;
+ if(!e){L.forEach(l=>l.classList.remove('on'));bg.classList.remove('act');return}
+ evLayer^=1;const n=L[evLayer],o=L[evLayer^1];n.style.backgroundImage=`url("img/${e.img}.jpg")`;n.classList.add('on');o.classList.remove('on');bg.classList.add('act');
+ $('evbg').setAttribute('aria-label',e.t)}
+function evPreload(){PHOTOS.forEach(e=>{const i=new Image();i.src=`img/${e.img}.jpg`})}
 let playT=null;
-function play(){if(playT){clearInterval(playT);playT=null;$('play').textContent='▶ Play';return}let y=S.year>=YP?Y0:S.year;$('play').textContent='❚❚ Pause';setYear(y);playT=setInterval(()=>{y++;if(y>YP){clearInterval(playT);playT=null;$('play').textContent='▶ Play';return}setYear(y)},matchMedia('(prefers-reduced-motion: reduce)').matches?900:420)}
+function stopPlay(done){clearTimeout(playT);playT=null;$('play').textContent='▶ Play';evShow(null);setYear(done?YP:S.year)}
+function play(){if(playT){stopPlay(false);return}
+ evPreload();let y=Y0;$('play').textContent='❚❚ Pause';const slow=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ playT=-1;clkD=650;setYear(y,true);evShow(evAt(y));
+ const tick=()=>{y++;if(y>YP){stopPlay(true);return}const e=evAt(y),first=e&&e!==evCur,d=first?1300:(slow?900:380);clkD=Math.min(d,600);setYear(y,true);evShow(e);playT=setTimeout(tick,d)};
+ playT=setTimeout(tick,1500)}
 function start(){
  applyOvr();buildClock();
  
@@ -1232,14 +1326,15 @@ function start(){
  $('ovr').value=JSON.stringify(S.ovr,null,1);
  $('ovra').onclick=()=>{try{const o=JSON.parse($('ovr').value||'{}');if(typeof o!=='object'||Array.isArray(o))throw 0;S.ovr=o;store.set('ovr',o);applyOvr();refresh();$('ovs').textContent='Applied.'}catch(e){$('ovs').textContent='That is not a valid JSON object.'}};
  $('ovrr').onclick=()=>{S.ovr={};store.set('ovr',{});$('ovr').value='{}';applyOvr();refresh();$('ovs').textContent='Built-in data restored.'};
+ $('evcred').innerHTML=[...new Map(PHOTOS.map(e=>[e.f,e])).values()].map(e=>`<li><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(e.f)}" target="_blank" rel="noopener">${esc(e.t)}<\/a> · ${esc(e.c)}<\/li>`).join('');
  $('srcs').innerHTML=SRC.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}<\/a><\/li>`).join('');
  {const r=store.get('run',{rx:8000000,ri:30000000,rf:10000000,rin:4000000,rd:30,rp:15});['rx','ri','rf','rin'].forEach(id=>{$(id).value=(+r[id]||0).toLocaleString('en-US');$(id).oninput=money});$('rd').value=r.rd;$('rp').value=r.rp;['rd','rp'].forEach(id=>$(id).oninput=runway);runway()}
- weightsUI();ledger();leaders();refresh();
+ weightsUI();ledger();leaders();partyCard();refresh();
  const ro=new ResizeObserver(()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{timeline();presidents()})});ro.observe($('tl'));
  const tryInit=n=>{if(window.claude?.use)initNews();else if(n>0)setTimeout(()=>tryInit(n-1),300);else loadStatic()};tryInit(10);
 }
 function tidy(){
- const CH={signals:'Now',timeline:'History and evidence',remedies:'What to do',weights:'Inside the model'};
+ const CH={signals:'Now',presidents:'History and evidence',remedies:'What to do',weights:'Inside the model'};
  const TAG={signals:'Now',survive:'Now',timeline:'History',presidents:'History',spending:'Evidence',compare:'Evidence',news:'Evidence',weights:'Model',drivers:'Model',corr:'Model',remedies:'Action',nextpres:'Action',leaders:'Action',scorecard:'Action',method:'Model'};
  const OPEN=['signals','survive','timeline'];
  const secs=[...document.querySelectorAll('section.band')].filter(s=>s.id!=='hero'&&!s.hidden);
