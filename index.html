@@ -338,6 +338,20 @@ nav.scroll a.allbtn{color:#ff8a7a}
 @media(prefers-reduced-motion:reduce){.sglive i{animation:none}}
 .sgasof{display:block;margin-top:10px;font-size:11px;color:var(--mute);opacity:.75}
 .sglive a{color:#9fd49e}
+
+.prs{width:100%}
+.prt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.prv{display:flex;align-items:baseline;gap:8px}.prv b{font:400 40px/1 Oxanium,var(--display);color:#f1eae1}
+.prb{font:700 11px var(--display);letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;align-self:center}
+.prb-clr{background:rgba(111,227,154,.18);color:#9fd49e}.prb-wat{background:rgba(255,209,102,.18);color:#ffd166}.prb-sev{background:rgba(255,140,90,.2);color:#ff9c7a}.prb-red{background:rgba(255,74,58,.25);color:#ff8a7a}
+.prbar{position:relative;margin:18px 4px 30px}
+.prz{display:flex;height:10px;border-radius:999px;overflow:hidden}.prz i{display:block;height:100%}
+.prz i:nth-child(1){background:rgba(111,227,154,.45)}.prz i:nth-child(2){background:rgba(255,209,102,.55)}.prz i:nth-child(3){background:rgba(255,140,90,.65)}.prz i:nth-child(4){background:rgba(255,74,58,.8)}
+.prbar>b{position:absolute;top:-5px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#f1eae1;box-shadow:0 0 0 3px rgba(0,0,0,.4),0 2px 10px rgba(0,0,0,.5)}
+.prl{position:relative;height:0}.prl span{position:absolute;top:8px;font-size:11.5px;color:var(--mute);white-space:nowrap}
+.prn{margin:0;font-size:13px;line-height:1.5}
+@media(max-width:600px){.prl span{font-size:10px}.prl span:nth-child(2){transform:translateX(-30%)}.prv b{font-size:32px}}
+.prc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.prc span{font-size:12.5px;padding:4px 10px;border-radius:999px;background:rgba(255,74,58,.12);border:1px solid rgba(255,74,58,.3);color:#f1eae1}.prc span b{font-family:var(--mono);color:#ff8a7a;margin-left:4px}.prc span.me{background:rgba(255,209,102,.12);border-color:rgba(255,209,102,.4)}.prc span.me b{color:#ffd166}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -391,7 +405,7 @@ nav.scroll a.allbtn{color:#ff8a7a}
 
 <section class="band" id="signals"><div class="wrap">
  <h2>Early-warning signals</h2>
- <p class="s">Indonesia’s past crises showed several of these at once, so the tool flags a crisis pattern when three or more are red together. All cards update every morning: the rupiah and IHSG from market data, the others from the latest official figures reported in the news.</p>
+ <p class="s">Indonesia’s past crises showed several of these at once, so they are combined into one crisis-pressure score. All cards update every morning: the rupiah and IHSG from market data, the others from the latest official figures reported in the news.</p>
  <div id="sigs" class="sigsum"></div>
  <div id="sig" class="sgg"></div>
  
@@ -1275,7 +1289,7 @@ function horizon(sc){
   if(y===2030)R2030=o.R;if(zone==null&&o.R>=0.6)zone=y;const D=solv(t.st[y]);if(y===2030)D2030=D;m=tick(m,o.R,o.P.gov,D);if(y===2030)m2030=m;if(mid==null&&m<=0)mid=y}
  return{zone,mid,m,D2030,m2030};
 }
-const SIG=[['Rupiah per US dollar','about 18,400 (record low 18,447)','weaker than 20,000',1],['Foreign-exchange reserves','about 5.8 months of imports','below 4 months',0],['Fiscal deficit','2.85% of GDP (2026 outlook)','above the 3% legal cap',1],['Inflation (since Prabowo took office)','Prices up about 6.1% in total since Oct 2024 (BPS CPI 106.01 to 112.51 in Nov 2026), about 2.9% a year. The yearly rate rose from 1.7% (Oct 2024) to 2.9% (Dec 2025) and 3.0% (Nov 2026), near the top of BI’s 1.5–3.5% target. Core inflation 2.4%; rice and chillies lead; North Sulawesi 7.5%. The rupiah’s fall from about 15,700 to 18,400 per dollar has not fully reached prices yet.','yearly rate above 8%',0],['IHSG fall from peak','about 39% (8,647 to 5,260)','more than 40%',2],['Sovereign rating','outlook negative (Moody’s, Fitch)','cut to junk (below BBB−)',1],['Interest bill','about 23% of revenue','above 30%',1],['Foreign selling of stocks','Rp 98 trillion net in 2026','above Rp 100 trillion',1],['Street unrest','protests with clashes; 157 detained in November','protests spreading across many cities for weeks',1],['Central bank financing the budget','not in 2026','direct BI purchases to fund the deficit',0],['Capital controls or bank runs','none','limits on withdrawals or FX conversion',0],['Government bond yield (10-year)','about 7.8% in November 2026, up from 6.3% a year earlier','above 9%',1]];
+const SIG=[['Rupiah per US dollar','about 18,400 (record low 18,447)','weaker than 20,000',1],['Foreign-exchange reserves','about 5.8 months of imports','below 4 months',0],['Fiscal deficit','2.85% of GDP (2026 outlook)','above the 3% legal cap',1],['Inflation (since Prabowo took office)','Prices up about 6.1% in total since Oct 2024 (BPS CPI 106.01 to 112.51 in Nov 2026), about 2.9% a year. The yearly rate rose from 1.7% (Oct 2024) to 2.9% (Dec 2025) and 3.0% (Nov 2026), near the top of BI’s 1.5–3.5% target. Core inflation 2.4%; rice and chillies lead; North Sulawesi 7.5%. The rupiah’s fall from about 15,700 to 18,400 per dollar has not fully reached prices yet.','yearly rate above 8%',0],['IHSG fall from peak','about 39% (8,647 to 5,260)','more than 40%',2],['Sovereign rating','outlook negative (Moody’s, Fitch)','cut to junk (below BBB−)',1],['Interest bill','about 23% of revenue','above 30%',1],['Foreign selling of stocks','Rp 98 trillion net in 2026','above Rp 100 trillion',1],['Default insurance price (5-year CDS)','about 99 bps on 21 October 2026, up from 82 bps in September','above 300 bps',0],['Central bank financing the budget','not in 2026','direct BI purchases to fund the deficit',0],['Capital controls or bank runs','none','limits on withdrawals or FX conversion',0],['Government bond yield (10-year)','about 7.8% in November 2026, up from 6.3% a year earlier','above 9%',1]];
 const HH=['Build an emergency fund of 6 to 12 months of spending, split across at least two banks and kept within the LPS guarantee.','Hold part of your savings outside the rupiah: dollars, Singapore dollars or physical gold (Antam). In 1998 the rupiah lost about 80%; gold in rupiah terms more than tripled.','Pay down floating-rate and dollar-denominated debt now; interest rates rise in a currency crisis (BI raised rates to 70% in 1998).','Keep 1 to 3 months of rice, cooking oil, medicine and essentials; prices of imported goods move first.','Protect income: build a second skill or side income, and keep BPJS Kesehatan and Ketenagakerjaan contributions current.','Keep key documents (KTP, KK, passports, certificates, bank details) scanned and stored safely offline.','Do not panic-sell property or stocks at the bottom, and do not lend to relatives’ businesses or schemes promising high returns.','Stay informed from primary sources (BI, Kemenkeu, OJK, LPS) rather than viral messages, which spread bank-run rumours.'];
 const CRASH=[['Asian financial crisis','Jul 1997 to Sep 1998','about 740 to 256','−65%','about 6 years (2004)','The deepest fall came after the IMF deal and the May 1998 riots; buying in late 1998 roughly doubled money within a year.'],['Global financial crisis','Jan to Oct 2008','about 2,830 to 1,111','−61%','about 2 years (2010)','Commodity exporters fell hardest, then led the rebound when China stimulated.'],['COVID-19','Jan to Mar 2020','about 6,325 to 3,937','−38%','about 10 months (early 2021)','Policy response (BI rate cuts, fiscal stimulus) marked the bottom within weeks.'],['MSCI freeze and confidence crisis','Jan to Dec 2026','about 8,647 to 5,260','−39%','not yet','A governance-driven fall: unlike 2020, recovery needs credible reform of free float, oversight and policy predictability, not just rate cuts.']];
 const ALLOC=[['Low (below 25)','10–15%','20–30%','5%','50–65%'],['Guarded (25–40)','15–20%','25–30%','5–10%','40–55%'],['Elevated (40–55)','20–30%','25–30%','10–15%','30–40%'],['Severe (55–70)','30–40%','15–25% (short tenor)','15–20%','15–25%, defensive only'],['Critical (70+)','40–50%, split across banks','10% (short tenor)','20–25%','10% or less; buy in small steps after the policy response']];
@@ -1291,7 +1305,7 @@ const SIGM={
  'Sovereign rating':{steps:['BBB stable','BBB negative','BBB−','Junk'],now:1,big:'BBB',u:'outlook negative',then:'1998: CCC+, then default in 1999'},
  'Interest bill':{lo:10,red:30,now:23,big:'23%',u:'of revenue'},
  'Foreign selling of stocks':{lo:0,red:100,now:98,big:'Rp 98 tn',u:'net in 2026'},
- 'Street unrest':{steps:['Calm','Protests','Clashes','Nationwide'],now:2,big:'Clashes',u:'157 detained in November'},
+ 'Default insurance price (5-year CDS)':{lo:60,red:300,now:99,big:'99 bps',u:'cost to insure against default',then:'2020: about 290 bps; 2008: above 1,000 bps'},
  'Central bank financing the budget':{steps:['None','Talk of it','Indirect','Direct purchases'],now:0,big:'None',u:'in 2026'},
  'Government bond yield (10-year)':{lo:6,red:9,now:7.8,big:'7.8%',u:'a year, 10-year SBN',then:'2015 and 2018 sell-offs: about 9 to 9.5%'},
  'Capital controls or bank runs':{steps:['None','Queues','Limits','Controls'],now:0,big:'None',u:'no limits on cash or FX',then:'1997: runs on 16 closed banks'}};
@@ -1303,6 +1317,21 @@ function sigCard(s,ST){const m=SIGM[s[0]]||{},k=ST[s[3]][0];
  <div class="sgm" role="img" aria-label="${Math.round(p*100)}% of the way to the red line"><div class="sgtr"><i style="width:${Math.min(p,1)*100}%;background-size:${p>0?100/Math.min(p,1):100}% 100%"><\/i><\/div><b style="left:${Math.min(p,1)*100}%"><\/b>${m.steps?m.steps.map((t,i)=>`<em style="left:${i/(m.steps.length-1)*100}%"><\/em>`).join(''):''}<\/div>
  <div class="sgends"><span>${esc(ends[0])}<\/span><span>Red line: ${esc(s[2])}<\/span><\/div>
  ${m.then?`<p class="sgthen">${esc(m.then)}<\/p>`:''}${long?`<details class="sgd"><summary>Details<\/summary><p>${esc(s[1])}<\/p><\/details>`:s[1].length>15?`<p class="sgnote">${esc(s[1])}<\/p>`:''}<\/article>`}
+// Crisis pressure: each signal counts by how far it is toward its red line, weighted by how well it has
+// predicted sovereign and currency crises in cross-country studies (Kaminsky, Lizondo and Reinhart 1998;
+// Manasse and Roubini 2009): reserves, ratings, default-insurance prices, central-bank financing and bank runs weigh most.
+const SW={'Foreign-exchange reserves':3,'Sovereign rating':3,'Default insurance price (5-year CDS)':3,'Central bank financing the budget':3,'Capital controls or bank runs':3,
+ 'Rupiah per US dollar':2,'Fiscal deficit':2,'Interest bill':2,'Government bond yield (10-year)':2,'Inflation (since Prabowo took office)':1,'IHSG fall from peak':1,'Foreign selling of stocks':1};
+const sigP=name=>{const m=SIGM[name]||{};if(m.steps)return m.now/(m.steps.length-1);if(m.red==null)return 0;return Math.max(0,Math.min(1,(m.now-m.lo)/(m.red-m.lo)))};
+// Same five signals for countries in the year they defaulted (values from the comparison section): currency fall vs 30%,
+// inflation vs 8%, deficit vs 3% of GDP, reserves vs 4 months, rating at default.
+const CORE={'Rupiah per US dollar':2,'Inflation (since Prabowo took office)':1,'Fiscal deficit':2,'Foreign-exchange reserves':3,'Sovereign rating':3};
+function coreOf(p){const c=x=>Math.max(0,Math.min(1,x)),v={'Rupiah per US dollar':c(p.fx/30),'Inflation (since Prabowo took office)':c((p.infl-1.5)/6.5),'Fiscal deficit':c((p.deficit-1)/2),'Foreign-exchange reserves':c((8-p.reserves)/4),'Sovereign rating':1};
+ const W=Object.values(CORE).reduce((a,b)=>a+b,0);return Math.round(100*Object.entries(CORE).reduce((s,[k,w])=>s+w*v[k],0)/W)}
+function pressure(){const W=Object.values(SW).reduce((a,b)=>a+b,0),sc=Math.round(100*Object.entries(SW).reduce((s,[k,w])=>s+w*sigP(k),0)/W);
+ const CW=Object.values(CORE).reduce((a,b)=>a+b,0),core=Math.round(100*Object.entries(CORE).reduce((s,[k,w])=>s+w*sigP(k),0)/CW);
+ const peers=PEERS.filter(p=>p.def||p.c==='Myanmar').filter(p=>!(p.c==='Indonesia'&&p.y===Y1)).map(p=>({n:`${p.c} ${p.y}`,v:coreOf(p)})).sort((a,b)=>b.v-a.v);
+ return{sc,core,peers,band:sc>=80?['Crisis zone','red']:sc>=60?['High','sev']:sc>=40?['Elevated','wat']:['Low','clr']}}
 function survive(){
  const z=band(M.R[S.year]),zi={low:0,guarded:1,elevated:2,severe:3,critical:4}[z];
  $('when').innerHTML=Object.keys(SCEN).map(k=>{const hz=horizon(k);return`<div class="card"><b>${SCEN[k].n}<\/b><div class="big" style="font-size:34px;margin:6px 0;color:${k==='crisis'?'var(--acc)':k==='reform'?'var(--ok)':'var(--ink)'}">${clockTime(hz.m2030)}<\/div><span class="s">in 2030, ${fmtM(hz.m2030).toLowerCase()}; solvency stress ${Math.round(hz.D2030*100)} of 100 (default level ${DMID*100}). ${hz.mid?'If the trend runs on, doomsday in '+hz.mid+'.':'Not at doomsday by '+(Y1+30)+' ('+clockTime(hz.m)+').'} ${hz.zone?'Risk enters the 1998-level crisis zone in '+hz.zone+'.':'Yearly risk stays below the 1998-level crisis zone.'}<\/span><\/div>`}).join('');
@@ -1316,7 +1345,14 @@ function survive(){
  const sorted=[...SIG].sort((x,y)=>y[3]-x[3]);
  $('sig').innerHTML=sorted.map(s=>sigCard(s,ST)).join('');
  const reds=SIG.filter(s=>s[3]===2).length,amb=SIG.filter(s=>s[3]===1).length,clr=SIG.filter(s=>s[3]===0).length;
- $('sigs').innerHTML=`<span class="tl"><span class="st st-red big2"><i>●<\/i>${reds} Red<\/span><span class="st st-wat big2"><i>!<\/i>${amb} Watch<\/span><span class="st st-clr big2"><i>✓<\/i>${clr} Safe<\/span><\/span><span class="gauge" aria-label="${reds} of 3 reds needed for a crisis pattern">${[0,1,2].map(k=>`<b class="${k<reds?'on':''}"><\/b>`).join('')}<\/span><span class="s">${reds>=3?'Crisis pattern: three or more reds at once.':`${reds} of the 3 reds that mark a crisis pattern.`}<\/span>`;
+ {const P=pressure(),lo=Math.min(...P.peers.map(p=>p.v));
+ $('sigs').innerHTML=`<div class="prs"><div class="prt"><span class="tl"><span class="st st-red big2"><i>●<\/i>${reds} Red<\/span><span class="st st-wat big2"><i>!<\/i>${amb} Watch<\/span><span class="st st-clr big2"><i>✓<\/i>${clr} Safe<\/span><\/span>
+ <div class="prv"><span class="s">Crisis pressure<\/span><b>${P.sc}<\/b><span class="s">/ 100<\/span><span class="prb prb-${P.band[1]}">${P.band[0]}<\/span><\/div><\/div>
+ <div class="prbar"><div class="prz"><i style="width:40%"><\/i><i style="width:20%"><\/i><i style="width:20%"><\/i><i style="width:20%"><\/i><\/div><b style="left:${P.sc}%"><\/b><div class="prl"><span style="left:0">Low<\/span><span style="left:40%">Elevated 40<\/span><span style="left:60%">High 60<\/span><span style="left:80%">Crisis zone 80<\/span><\/div><\/div>
+ <p class="s prn">Each signal counts by how far it is toward its red line, weighted by how well it predicted crises in cross-country studies.<\/p>
+ <p class="s prn" style="margin-top:10px"><b>Other countries in their crisis year<\/b>, scored on the five signals every country reports (currency, inflation, deficit, reserves, rating):<\/p>
+ <div class="prc">${P.peers.map(p=>`<span>${esc(p.n)} <b>${p.v}<\/b><\/span>`).join('')}<span class="me">Indonesia today <b>${P.core}<\/b><\/span><\/div>
+ <p class="s prn" style="margin-top:8px">Every case scored ${lo} or more, so the crisis zone starts at 80.<\/p><\/div>`}
  $('hhl').innerHTML=HH.map(x=>`<li style="margin-bottom:8px">${esc(x)}<\/li>`).join('');
  $('crash').tBodies[0].innerHTML=CRASH.map(c=>`<tr><td><b>${esc(c[0])}<\/b><\/td><td>${esc(c[1])}<br><small>${esc(c[2])}<\/small><\/td><td class="r">${esc(c[3])}<\/td><td>${esc(c[4])}<\/td><td>${esc(c[5])}<\/td><\/tr>`).join('');
  $('alloc').tBodies[0].innerHTML=ALLOC.map((r,k)=>`<tr style="${k===zi?'background:var(--bg3);font-weight:600':''}">${r.map((c,j)=>`<td class="${j?'num':''}">${esc(c)}${j===0&&k===zi?' ← '+S.year:''}<\/td>`).join('')}<\/tr>`).join('');
@@ -1379,7 +1415,7 @@ async function loadLive(){
    if(s){s[1]=`${Math.round(v).toLocaleString('en-US')} on ${fmtD(j.fx.date)} (weakest on record ${Math.round(j.fx.high).toLocaleString('en-US')}); source ${j.fx.source}`;s[3]=st((v-m.lo)/(m.red-m.lo))}}
   if(j.ihsg&&j.ihsg.value){const f=j.ihsg.fall,m=SIGM['IHSG fall from peak'],s=SIG.find(x=>x[0]==='IHSG fall from peak');m.now=f;m.big=`−${f.toFixed(0)}%`;m.live=`Live · ${fmtD(j.ihsg.date)}`;
    if(s){s[1]=`IHSG ${Math.round(j.ihsg.value).toLocaleString('en-US')} on ${fmtD(j.ihsg.date)}, ${f.toFixed(1)}% below the peak of ${Math.round(j.ihsg.peak).toLocaleString('en-US')}; source ${j.ihsg.source}`;s[3]=st(f/m.red)}}
-  if(j.signals){const FM={'Foreign-exchange reserves':v=>[`${v.toFixed(1)}`],'Inflation (since Prabowo took office)':v=>[`${v.toFixed(1)}%`],'Fiscal deficit':v=>[`${v.toFixed(2)}%`],'Interest bill':v=>[`${Math.round(v)}%`],'Foreign selling of stocks':v=>[`Rp ${Math.round(v)} tn`],'Government bond yield (10-year)':v=>[`${v.toFixed(2)}%`]};
+  if(j.signals){const FM={'Foreign-exchange reserves':v=>[`${v.toFixed(1)}`],'Inflation (since Prabowo took office)':v=>[`${v.toFixed(1)}%`],'Fiscal deficit':v=>[`${v.toFixed(2)}%`],'Interest bill':v=>[`${Math.round(v)}%`],'Foreign selling of stocks':v=>[`Rp ${Math.round(v)} tn`],'Government bond yield (10-year)':v=>[`${v.toFixed(2)}%`],'Default insurance price (5-year CDS)':v=>[`${Math.round(v)} bps`]};
    for(const[name,o]of Object.entries(j.signals)){const m=SIGM[name],s=SIG.find(x=>x[0]===name);if(!m||!s||!o)continue;
     const U={'Inflation (since Prabowo took office)':'a year, latest month','Foreign selling of stocks':'net this year','Fiscal deficit':'of GDP, latest report'};if(U[name])m.u=U[name];
     if(m.steps&&o.level!=null){m.now=o.level;m.big=m.steps[o.level];m.u='';s[3]=o.level===0?0:o.level>=m.steps.length-1?2:1}

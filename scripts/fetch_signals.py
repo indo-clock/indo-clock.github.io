@@ -55,6 +55,8 @@ NUMERIC = {
  "Interest bill": dict(q=["bunga utang persen pendapatan negara"], rx=r"bunga utang[^.]{0,110}?(\d{1,2}(?:[.,]\d{1,2})?)\s*(?:%|persen)\s*(?:dari\s+|terhadap\s+)?(?:total\s+)?pendapatan", lo=5, hi=70),
  "Government bond yield (10-year)": dict(q=["yield SBN 10 tahun", "imbal hasil SUN tenor 10 tahun"],
      rx=r"(?:yield|imbal hasil)[^.%]{0,90}?(?:10 tahun|10-year|10y|tenor 10)[^.%]{0,60}?(\d{1,2}[.,]\d{1,3})\s*(?:%|persen)", lo=4, hi=25),
+ "Default insurance price (5-year CDS)": dict(q=["CDS Indonesia 5 tahun bps", "credit default swap Indonesia tenor 5 tahun"],
+     rx=r"(?:cds|credit default swap)[^.%]{0,90}?(?:5 tahun|5-year|5y|tenor 5)[^.%]{0,60}?(\d{2,4}(?:[.,]\d{1,2})?)\s*(?:bps|basis poin|bp\b)", lo=30, hi=2000),
  "Foreign selling of stocks": dict(q=["asing jual bersih sepanjang tahun triliun", "net sell asing sejak awal tahun"],
      rx=r"(?:jual bersih|net sell)[^.]{0,70}?rp\s?(\d{1,3}(?:[.,]\d{1,2})?)\s*(?:t\b|triliun)", lo=0, hi=500,
      need=r"sepanjang|sejak awal tahun|year to date|ytd|tahun berjalan"),
@@ -87,6 +89,7 @@ def rating_level(t):
 def main():
     live = json.loads(OUT.read_text()) if OUT.exists() else {}
     sig = live.get("signals", {})
+    sig.pop("Street unrest", None)
     found = 0
     for name, spec in NUMERIC.items():
         pool = [i for q in spec["q"] for i in items(gnews(q, days=45))]
@@ -123,9 +126,6 @@ def main():
                     lvl, top = k, it
         sig[name] = {"level": lvl, "date": (top["date"].isoformat() if top else TODAY.isoformat()),
                      "headline": top["title"][:200] if top else "", "url": top["url"][:500] if top else "", "outlet": top["outlet"][:60] if top else ""}
-    scan(["demo ricuh", "unjuk rasa serentak", "demo di berbagai daerah"], 14,
-         [(1, r"demo|unjuk rasa|aksi massa"), (2, r"(?:demo|unjuk rasa|aksi)[^.]{0,120}(?:ricuh|bentrok|ditangkap|diamankan)|(?:ricuh|bentrok)[^.]{0,120}(?:demo|unjuk rasa)"),
-          (3, r"(?:demo|unjuk rasa|aksi)[^.]{0,120}(?:serentak|di berbagai (?:daerah|kota)|puluhan kota|seluruh indonesia|nasional)")], "Street unrest")
     scan(["burden sharing BI SBN", "BI beli SBN pasar perdana defisit"], 60,
          [(1, r"burden sharing|pasar perdana|monetisasi utang"), (2, r"(?:sepakat|kesepakatan|skb|resmi)[^.]{0,100}(?:burden sharing|pasar perdana)")], "Central bank financing the budget")
     scan(["rush money bank", "pembatasan penarikan dana bank", "kontrol devisa Indonesia"], 30,
