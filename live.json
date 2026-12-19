@@ -1,18 +1,18 @@
 {
  "fx": {
-  "value": 18447.0,
-  "date": "2026-12-17",
+  "value": 18420.0,
+  "date": "2026-12-18",
   "high": 18447.0,
   "source": "ECB reference rate (Frankfurter)"
  },
  "ihsg": {
-  "value": 5076.0,
+  "value": 5061.28,
   "peak": 9134.7,
-  "fall": 44.4,
-  "date": "2026-12-16",
+  "fall": 44.6,
+  "date": "2026-12-17",
   "source": "Yahoo Finance"
  },
- "updated": "2026-12-18T01:53:12+00:00",
+ "updated": "2026-12-19T01:48:05+00:00",
  "agencies": {
   "moodys": {
    "lvl": 1,
@@ -58,10 +58,10 @@
   },
   "Government bond yield (10-year)": {
    "now": 8.13,
-   "date": "2026-12-17",
-   "headline": "Imbal Hasil SBN 10 Tahun Tembus 8,13%, Mendekati Level Tertinggi Pandemi 2020",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOSnZySlpVT3YyTDhNSy1XdVZOUkY3RW00QWVfNm9DUExGeDBPaWtVQzlLbG10VmlGaXdWeFBvVmcxN2Rsd3JWUnJ1cXZtRl93Ukg3bTRRbEp3eG1oQ2hnSjdKaFI0aXNhLWplT1M3a21xQUYtUnJEX3R4azNQTm10bEc2VzIxRm8xak5hQl9NbXpjdFlwLW04bWUzVzV6enFVbXIxUmFyWG1TV3ZVczRpNA?oc=5",
-   "outlet": "Datasatu"
+   "date": "2026-12-18",
+   "headline": "Yield SBN 10 Tahun Tembus 8,13%, PEFINDO Wanti-wanti Tekanan Berlanjut hingga 2027",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPUEtaYUd3MDI4SkJvZVY0RV8wVGdQV29zNGNJNnladXdRRWJUWnExSGdpT3c2X3liMGdPNkFLZzJKYXdiaEJLRzQ1UHFnd25qYlJsU2lWZVJFQjEzMk1NUkQySG1ycmxsaUZWYTc2d2l5c0xKZ1h4RGxLcXg1eU9Yb2ZjNzZkUW5FaG5SUWI0WTFDY3gtMWd3Y3VEZGdrWld1ZFVOQWlEWjF5XzlwSHQyMF9wd3NfdWZ6OUxZ?oc=5",
+   "outlet": "InvestorTrust"
   },
   "Foreign selling of stocks": {
    "now": 98.0,
@@ -79,18 +79,18 @@
   },
   "Central bank financing the budget": {
    "level": 0,
-   "date": "2026-12-18",
+   "date": "2026-12-19",
    "headline": "",
    "url": "",
    "outlet": ""
   },
   "Capital controls or bank runs": {
-   "level": 0,
-   "date": "2026-12-18",
-   "headline": "",
-   "url": "",
-   "outlet": ""
+   "level": 2,
+   "date": "2026-12-09",
+   "headline": "MNC Bank Batasi Penarikan Tunai di Tengah Tekanan Likuiditas",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPOXZia2FqU3ExcXZ2QlpyQkFMMnB5Q2EwQVVGNktsUUhFUFJtdmxweExwSi1VRFdtWjFRWVBmS3R3bGlHT2ZUYVpBMndNTWVYYk5XVm5YSnVBejNPQ2RBUV9GRExGd20yaDdSb29PMEVYa0hDSWpNVG5FdVVMcW9DTGtpb01IVnAzLS10ZWJR?oc=5",
+   "outlet": "Demokratis.co.id"
   }
  },
- "signals_updated": "2026-12-18T01:53:19+00:00"
+ "signals_updated": "2026-12-19T01:48:12+00:00"
 }
