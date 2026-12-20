@@ -6,13 +6,13 @@
   "source": "ECB reference rate (Frankfurter)"
  },
  "ihsg": {
-  "value": 5061.28,
+  "value": 5191.5,
   "peak": 9134.7,
-  "fall": 44.6,
-  "date": "2026-12-17",
+  "fall": 43.2,
+  "date": "2026-12-18",
   "source": "Yahoo Finance"
  },
- "updated": "2026-12-19T01:48:05+00:00",
+ "updated": "2026-12-20T01:34:18+00:00",
  "agencies": {
   "moodys": {
    "lvl": 1,
@@ -31,9 +31,9 @@
   "Foreign-exchange reserves": {
    "now": 5.2,
    "date": "2026-12-07",
-   "headline": "BI: Cadangan Devisa Indonesia Naik Jadi US$147,9 Miliar, Setara 5,2 Bulan Impor",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPQ0JLYnJ1eDBUb0NMbGN2T2FWdXVFcUZYaE45Mkx2LWFhODVjVTBzYXEybmpyVS1hWG9qUnoxMkZjb251ZDNJUjQwZzlIZ2dKVHdiamx0TUw3TWY1TnZQV2s5akk1MVF2Ml9vc1paSF9sb3lIakVjWVN5WS11cS00VGo5WGY2QS1HNkthaFBNTnVhMl9CV2NDNENhaUdoLWp6dEpN?oc=5",
-   "outlet": "Berita Moneter"
+   "headline": "Cadangan Devisa RI Naik ke US$147,9 Miliar, Cukup untuk 5,2 Bulan Impor",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxONWNyZmloWXdvX0JQdmpnRThqVmtyS0RIOGljOEdpcWo4RGg5TFFJckpKc0NSVVZ2U1g4TVV4V0k2VUVkaG1YcXMwMkY5ZWVRTEpJUlZDODl4Snd6ZjJSXzdCU180ZHBERTkzU0thb3Z2VnJVQWdYRnJSSjJqVVIwMlB2bzY?oc=5",
+   "outlet": "Salingka Media"
   },
   "Inflation (since Prabowo took office)": {
    "now": 3.01,
@@ -79,7 +79,7 @@
   },
   "Central bank financing the budget": {
    "level": 0,
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "headline": "",
    "url": "",
    "outlet": ""
@@ -92,5 +92,5 @@
    "outlet": "Demokratis.co.id"
   }
  },
- "signals_updated": "2026-12-19T01:48:12+00:00"
+ "signals_updated": "2026-12-20T01:34:25+00:00"
 }
