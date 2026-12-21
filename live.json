@@ -12,7 +12,7 @@
   "date": "2026-12-18",
   "source": "Yahoo Finance"
  },
- "updated": "2026-12-20T01:34:18+00:00",
+ "updated": "2026-12-21T01:43:36+00:00",
  "agencies": {
   "moodys": {
    "lvl": 1,
@@ -57,11 +57,11 @@
    "outlet": "CNN Indonesia"
   },
   "Government bond yield (10-year)": {
-   "now": 8.13,
-   "date": "2026-12-18",
-   "headline": "Yield SBN 10 Tahun Tembus 8,13%, PEFINDO Wanti-wanti Tekanan Berlanjut hingga 2027",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPUEtaYUd3MDI4SkJvZVY0RV8wVGdQV29zNGNJNnladXdRRWJUWnExSGdpT3c2X3liMGdPNkFLZzJKYXdiaEJLRzQ1UHFnd25qYlJsU2lWZVJFQjEzMk1NUkQySG1ycmxsaUZWYTc2d2l5c0xKZ1h4RGxLcXg1eU9Yb2ZjNzZkUW5FaG5SUWI0WTFDY3gtMWd3Y3VEZGdrWld1ZFVOQWlEWjF5XzlwSHQyMF9wd3NfdWZ6OUxZ?oc=5",
-   "outlet": "InvestorTrust"
+   "now": 7.7,
+   "date": "2026-12-20",
+   "headline": "Yield SUN 10 Tahun Diproyeksi Bertahan di Atas 7,7%",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNbjFaMFVxNFhGQURHY1phUU1kMk5JOUdmZWdBLTBIMlM2WlZzS2FZVGtkaFl3U2Q0V3hxdW5HMUd1V3FfMUdJeHVONmR2ZGNndG5mSC12Z25CQzc1N254SVZnbVpxSHQ1Q2FDQXk4VzJraGplNTZMb0RCNERPYlprTWhQOV9IQnlrLU9r?oc=5",
+   "outlet": "investor.id"
   },
   "Foreign selling of stocks": {
    "now": 98.0,
@@ -79,7 +79,7 @@
   },
   "Central bank financing the budget": {
    "level": 0,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "headline": "",
    "url": "",
    "outlet": ""
@@ -92,5 +92,5 @@
    "outlet": "Demokratis.co.id"
   }
  },
- "signals_updated": "2026-12-20T01:34:25+00:00"
+ "signals_updated": "2026-12-21T01:43:43+00:00"
 }
