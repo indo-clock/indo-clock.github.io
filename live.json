@@ -1,18 +1,18 @@
 {
  "fx": {
-  "value": 18420.0,
-  "date": "2026-12-18",
+  "value": 18380.0,
+  "date": "2026-12-21",
   "high": 18447.0,
   "source": "ECB reference rate (Frankfurter)"
  },
  "ihsg": {
-  "value": 5191.5,
+  "value": 5163.18,
   "peak": 9134.7,
-  "fall": 43.2,
-  "date": "2026-12-18",
+  "fall": 43.5,
+  "date": "2026-12-22",
   "source": "Yahoo Finance"
  },
- "updated": "2026-12-21T01:43:36+00:00",
+ "updated": "2026-12-22T03:38:09+00:00",
  "agencies": {
   "moodys": {
    "lvl": 1,
@@ -37,17 +37,17 @@
   },
   "Inflation (since Prabowo took office)": {
    "now": 3.01,
-   "date": "2026-12-16",
+   "date": "2026-12-18",
    "headline": "Inflasi Indonesia 2026 Turun ke 3,01% pada November (YoY)",
    "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9oV0pOTEJFQXZ1OHVseklvbGMzaFBFZUlSbXR1TWpCNTJZVXhjMFl5OUZ1ak1sNTN0WWJxcWUyUHA5MkU0Q0pXalg5RHBLejZDYmcyUjNkbUFYUTNZeDl6MHA4QQ?oc=5",
    "outlet": "Gotrade"
   },
   "Fiscal deficit": {
-   "now": 1.8,
-   "date": "2026-12-15",
-   "headline": "Kemenkeu Catat Defisit APBN 1,8% PDB hingga November 2026",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNWnpsWWxlaWJ2OS1EYmZKVHZKVXJ2M2MzWHEzeEQ2SDV4MG5JelRSOXRsS3N6LXQ1bnVveFY0b21NWlc2cS0xeG5XYVlKZE0tVWpqSFVCaEt1ZnA4b2VMNHphWURaQW10cVU4aFNFMlVoOW1fd0ZSTi1GYXJoQnVFN3hRXzQwYWRNX1F6VjROTVlmcnh2aV9WT1UtTmFzV3c?oc=5",
-   "outlet": "MetroTVNews.com"
+   "now": 2.85,
+   "date": "2026-12-21",
+   "headline": "Defisit APBN 2026 Diproyeksi 2,85 Persen PDB, Peringkat RI Bertahan di BBB+",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZnFqMVJuNTZJRzY5NENZckZQRDJwbXJqMUYyRkVRU2MyZUJXQTVkMmpKWEJlMEtEa09pQlVEOWUxZjBSZUhpMHZtZl9jTTI0cV9FbGxubk1hT0g4cml0VDJxNXM1bklDeEFVeU1jTktqOTJLSlh3SkoweFN1cmp6WnFKclJjTFFyM29VbXdsdWpzVEFtb3lkNFBOUDQ0d0pEZkJ0aEJ4U1JOOHo5SjltadIBswFBVV95cUxOank1eTdTcEdyWm0wbTAwV2QyeFlrVkZvTWctWUFsbGxfWTNoa0VpaG5yMWtsQlNHR0RiQ0FqRW5jVHpHU3hrd2JxTFR3ME9tZ3FEUXRTMkxLal9GUTdRdUNIUWFRLWUxcTZaWDAxcUN5VDdNNmgyeXRHdWlHRGJxUFdGX2diSWNzdlRIVV9TdVhjRldnWG5mVnM0Ny0tLTF6bG8",
+   "outlet": "IDX Channel"
   },
   "Interest bill": {
    "now": 19.3,
@@ -57,11 +57,11 @@
    "outlet": "CNN Indonesia"
   },
   "Government bond yield (10-year)": {
-   "now": 7.7,
-   "date": "2026-12-20",
-   "headline": "Yield SUN 10 Tahun Diproyeksi Bertahan di Atas 7,7%",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNbjFaMFVxNFhGQURHY1phUU1kMk5JOUdmZWdBLTBIMlM2WlZzS2FZVGtkaFl3U2Q0V3hxdW5HMUd1V3FfMUdJeHVONmR2ZGNndG5mSC12Z25CQzc1N254SVZnbVpxSHQ1Q2FDQXk4VzJraGplNTZMb0RCNERPYlprTWhQOV9IQnlrLU9r?oc=5",
-   "outlet": "investor.id"
+   "now": 8.127,
+   "date": "2026-12-21",
+   "headline": "Yield SBN 10 Tahun Naik ke 8,127% pada 21 Desember 2026",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBIaW0za2pfWks1M09ITmhNemN5cDJYRzFvSm5mbENVcnJMazFzY25pczBGNUVwMUFLb0ZzcUZqY2NMTlJJNzZIdjNPeTVYMkpBYzhKcHBpbHY5ajdjY2J0WkRSdXNqd28wZVRmVlhMZmlycE0?oc=5",
+   "outlet": "www.suaralandak.co.id"
   },
   "Foreign selling of stocks": {
    "now": 98.0,
@@ -79,7 +79,7 @@
   },
   "Central bank financing the budget": {
    "level": 0,
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "headline": "",
    "url": "",
    "outlet": ""
@@ -92,5 +92,5 @@
    "outlet": "Demokratis.co.id"
   }
  },
- "signals_updated": "2026-12-21T01:43:43+00:00"
+ "signals_updated": "2026-12-22T03:38:15+00:00"
 }
