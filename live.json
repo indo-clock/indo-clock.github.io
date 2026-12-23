@@ -1,18 +1,18 @@
 {
  "fx": {
-  "value": 18380.0,
-  "date": "2026-12-21",
+  "value": 18430.0,
+  "date": "2026-12-22",
   "high": 18447.0,
   "source": "ECB reference rate (Frankfurter)"
  },
  "ihsg": {
-  "value": 5163.18,
+  "value": 5235.15,
   "peak": 9134.7,
-  "fall": 43.5,
-  "date": "2026-12-22",
+  "fall": 42.7,
+  "date": "2026-12-23",
   "source": "Yahoo Finance"
  },
- "updated": "2026-12-22T03:38:09+00:00",
+ "updated": "2026-12-23T03:00:20+00:00",
  "agencies": {
   "moodys": {
    "lvl": 1,
@@ -43,18 +43,18 @@
    "outlet": "Gotrade"
   },
   "Fiscal deficit": {
-   "now": 2.85,
-   "date": "2026-12-21",
-   "headline": "Defisit APBN 2026 Diproyeksi 2,85 Persen PDB, Peringkat RI Bertahan di BBB+",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZnFqMVJuNTZJRzY5NENZckZQRDJwbXJqMUYyRkVRU2MyZUJXQTVkMmpKWEJlMEtEa09pQlVEOWUxZjBSZUhpMHZtZl9jTTI0cV9FbGxubk1hT0g4cml0VDJxNXM1bklDeEFVeU1jTktqOTJLSlh3SkoweFN1cmp6WnFKclJjTFFyM29VbXdsdWpzVEFtb3lkNFBOUDQ0d0pEZkJ0aEJ4U1JOOHo5SjltadIBswFBVV95cUxOank1eTdTcEdyWm0wbTAwV2QyeFlrVkZvTWctWUFsbGxfWTNoa0VpaG5yMWtsQlNHR0RiQ0FqRW5jVHpHU3hrd2JxTFR3ME9tZ3FEUXRTMkxLal9GUTdRdUNIUWFRLWUxcTZaWDAxcUN5VDdNNmgyeXRHdWlHRGJxUFdGX2diSWNzdlRIVV9TdVhjRldnWG5mVnM0Ny0tLTF6bG8",
-   "outlet": "IDX Channel"
+   "now": 2.4,
+   "date": "2026-12-22",
+   "headline": "Pemerintah tetapkan defisit APBN 2027 sebesar 2,40 persen PDB",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOVmxDdEIycHd1aTlTekZJZWhPZjR1MFN2NUhxVG1ZSkVBaXczdmxjV0IwNTAxNzRkVjV1ZjdZMEU3a1luUlJJYU1oa2lFekIteWpmOFM3RGZsOHRRWmFKUi1GZWUzbjZqY0ZvSlJCalpjRFBUSl94YlF0THNtaXppOHdGTnk4ZHpEQ2o0UGR1ZGQzdTFjOUE?oc=5",
+   "outlet": "Traders Union"
   },
   "Interest bill": {
-   "now": 19.3,
-   "date": "2026-12-10",
-   "headline": "Beban Bunga Utang RI Diramal Tembus 19,3 Persen dari Pendapatan Negara",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNVzBUOHE0ZXpWd0s1N2o0a0lJSXRSSDRNR2tjMWFhekNRNzRNS0JiRVZMXzMxbGRYMHM4N0Rwc3VxZzBwM2R0cUxnQ0xXTkREckxLa2pwZjRueGk5a3dBOFRjbG5EblpEMnBrS2VHOE1kbldTNlo0ODRmUU1Dcnp2c0tPRGV2MEgweWR3NmN1UmszMDlLTDVWTEZmalUzTDRnNmlxZ3hQVkd0eU0zQUIxSmxwWHdZelpWT2FHZTFhMlQ3NDMzbURUbUpQTUk3UdIB0wFBVV95cUxQUDZUWGVfS2c5SksxRU5fYWlVSndLNkdHWkFFN3dTZU1yV1NvMTBpc1JaMGh6MnVlUzJzTlh0Vi1Sa29mLVFuWTVQOTNmXzFKc3VfbTAzZEd5V2t1WDV6NnRfTzM2OURpaV92cGdsSU9UNTAtY3gxa2ZHczYtM2Z1MHQwdy1",
-   "outlet": "CNN Indonesia"
+   "now": 18.6,
+   "date": "2026-12-22",
+   "headline": "Bunga Utang Pemerintah Rp 547 Triliun, Setara Hampir 19 Persen Pendapatan",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOeWpBOTV1Um5qQU5PQWVHZ3JSdmxSdklnX2hwMXNXSldXV3NUSHU4ZU9mbHFRYVM3OFF1ZFRMVWFhU2xXSHR1NXJKVHFxa2JOWWExejE1d1RmOHlwWnNNdWtNczM1MFI1M29qYzJPeHk3NmVmZWpUcjlINHcyeXBwM29UR2tnVHFlN3MwVDlCZ3lKNkxD?oc=5",
+   "outlet": "gadget.qoo10.co.id"
   },
   "Government bond yield (10-year)": {
    "now": 8.127,
@@ -79,18 +79,18 @@
   },
   "Central bank financing the budget": {
    "level": 0,
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "headline": "",
    "url": "",
    "outlet": ""
   },
   "Capital controls or bank runs": {
    "level": 2,
-   "date": "2026-12-09",
-   "headline": "MNC Bank Batasi Penarikan Tunai di Tengah Tekanan Likuiditas",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPOXZia2FqU3ExcXZ2QlpyQkFMMnB5Q2EwQVVGNktsUUhFUFJtdmxweExwSi1VRFdtWjFRWVBmS3R3bGlHT2ZUYVpBMndNTWVYYk5XVm5YSnVBejNPQ2RBUV9GRExGd20yaDdSb29PMEVYa0hDSWpNVG5FdVVMcW9DTGtpb01IVnAzLS10ZWJR?oc=5",
-   "outlet": "Demokratis.co.id"
+   "date": "2026-12-08",
+   "headline": "MNC Bank Batasi Penarikan Tunai Nasabah Maksimal Rp 2 Juta per Hari via ATM",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNWHNRTi1wRWlZelYxbVpPN3ZtZHg5aFY5cUlMS2pqR0VuZlBxV0NYaGs1YndDS0Z4bGtZRUNudS1Vc3RyeXhaRDV6OEduNE1oVXYyUUtEMDlSMGVpSlozaDFqcGlsYzZNU3hudW5vNXdfb0lpQ3VlYTI4NmZSYVJ2djNVV0dEbVlFamtnVUlvem5QTGsxUW4teWUzcG5aZ043dm44d3AxQmhBcFBQaGtydDJ2cHpRLS1oY1dyLWppTDg3dw?oc=5",
+   "outlet": "republika.co.id"
   }
  },
- "signals_updated": "2026-12-22T03:38:15+00:00"
+ "signals_updated": "2026-12-23T03:00:27+00:00"
 }
