@@ -1,18 +1,18 @@
 {
  "fx": {
-  "value": 18430.0,
-  "date": "2026-12-22",
+  "value": 18426.0,
+  "date": "2026-12-23",
   "high": 18447.0,
   "source": "ECB reference rate (Frankfurter)"
  },
  "ihsg": {
-  "value": 5235.15,
+  "value": 5189.21,
   "peak": 9134.7,
-  "fall": 42.7,
+  "fall": 43.2,
   "date": "2026-12-23",
   "source": "Yahoo Finance"
  },
- "updated": "2026-12-23T03:00:20+00:00",
+ "updated": "2026-12-24T02:58:45+00:00",
  "agencies": {
   "moodys": {
    "lvl": 1,
@@ -45,9 +45,9 @@
   "Fiscal deficit": {
    "now": 2.4,
    "date": "2026-12-22",
-   "headline": "Pemerintah tetapkan defisit APBN 2027 sebesar 2,40 persen PDB",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOVmxDdEIycHd1aTlTekZJZWhPZjR1MFN2NUhxVG1ZSkVBaXczdmxjV0IwNTAxNzRkVjV1ZjdZMEU3a1luUlJJYU1oa2lFekIteWpmOFM3RGZsOHRRWmFKUi1GZWUzbjZqY0ZvSlJCalpjRFBUSl94YlF0THNtaXppOHdGTnk4ZHpEQ2o0UGR1ZGQzdTFjOUE?oc=5",
-   "outlet": "Traders Union"
+   "headline": "Defisit APBN 2027 Dipatok 2,40 Persen PDB, BI dan Kemenkeu Siapkan Strategi",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQVDZCQU5ZU2RQQnFBVnI0bGFITzN0ZzY0NkdPX0IzTWw5UFZPSU1uRXhXd0ttbmFSZmhHTTlBRE85cm01czZ0ckF3VkVNZFJMSmx1OGlCTDdSbnpzT3E3RWZ2TWo3ZnlseDJyZXNXX0lyQjNQZmlHTW9hTXpMNUQ3NzEwYkZSV2V5QzVaNkREaWpBYlltcUZWRUVVS0lsbXMwNWRKSmdJWklUNklSeTFUVFRYM3ZuWk9UWDZxSmRTQ3ZpYzBP?oc=5",
+   "outlet": "Pikiran-Rakyat.com"
   },
   "Interest bill": {
    "now": 18.6,
@@ -79,18 +79,18 @@
   },
   "Central bank financing the budget": {
    "level": 0,
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "headline": "",
    "url": "",
    "outlet": ""
   },
   "Capital controls or bank runs": {
    "level": 2,
-   "date": "2026-12-08",
-   "headline": "MNC Bank Batasi Penarikan Tunai Nasabah Maksimal Rp 2 Juta per Hari via ATM",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNWHNRTi1wRWlZelYxbVpPN3ZtZHg5aFY5cUlMS2pqR0VuZlBxV0NYaGs1YndDS0Z4bGtZRUNudS1Vc3RyeXhaRDV6OEduNE1oVXYyUUtEMDlSMGVpSlozaDFqcGlsYzZNU3hudW5vNXdfb0lpQ3VlYTI4NmZSYVJ2djNVV0dEbVlFamtnVUlvem5QTGsxUW4teWUzcG5aZ043dm44d3AxQmhBcFBQaGtydDJ2cHpRLS1oY1dyLWppTDg3dw?oc=5",
-   "outlet": "republika.co.id"
+   "date": "2026-12-07",
+   "headline": "Pembatasan Penarikan Dana per Hari, OJK Desak MNC Bank Benahi Layanan",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNYzZyYTdSSUF4bXRPOHNRQUpjV3EzTjJ5dENxWGJRbWQycUZpdTBPRDhyZ1FLMFEtYXI5d0FLa0dfSWgtMjJLd21wdzMwdEhZR2VlTXV6eGNIdnZ5dXZMNjc1T1I3SUpHSWVCWmMxV0dSbnE0NjVkcDhrNzhjdGEtRzdRS2NkVGtQUVIwdm1VRWVxTG12YXZ4aFZvbXNYbjhMemFj?oc=5",
+   "outlet": "putraindonews"
   }
  },
- "signals_updated": "2026-12-23T03:00:27+00:00"
+ "signals_updated": "2026-12-24T02:58:50+00:00"
 }
