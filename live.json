@@ -1,7 +1,7 @@
 {
  "fx": {
-  "value": 18426.0,
-  "date": "2026-12-23",
+  "value": 18429.0,
+  "date": "2026-12-24",
   "high": 18447.0,
   "source": "ECB reference rate (Frankfurter)"
  },
@@ -12,7 +12,7 @@
   "date": "2026-12-23",
   "source": "Yahoo Finance"
  },
- "updated": "2026-12-24T02:58:45+00:00",
+ "updated": "2026-12-25T02:51:29+00:00",
  "agencies": {
   "moodys": {
    "lvl": 1,
@@ -31,9 +31,9 @@
   "Foreign-exchange reserves": {
    "now": 5.2,
    "date": "2026-12-07",
-   "headline": "Cadangan Devisa RI Naik ke US$147,9 Miliar, Cukup untuk 5,2 Bulan Impor",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxONWNyZmloWXdvX0JQdmpnRThqVmtyS0RIOGljOEdpcWo4RGg5TFFJckpKc0NSVVZ2U1g4TVV4V0k2VUVkaG1YcXMwMkY5ZWVRTEpJUlZDODl4Snd6ZjJSXzdCU180ZHBERTkzU0thb3Z2VnJVQWdYRnJSSjJqVVIwMlB2bzY?oc=5",
-   "outlet": "Salingka Media"
+   "headline": "BI: Cadangan Devisa Indonesia Naik Jadi US$147,9 Miliar, Setara 5,2 Bulan Impor",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPQ0JLYnJ1eDBUb0NMbGN2T2FWdXVFcUZYaE45Mkx2LWFhODVjVTBzYXEybmpyVS1hWG9qUnoxMkZjb251ZDNJUjQwZzlIZ2dKVHdiamx0TUw3TWY1TnZQV2s5akk1MVF2Ml9vc1paSF9sb3lIakVjWVN5WS11cS00VGo5WGY2QS1HNkthaFBNTnVhMl9CV2NDNENhaUdoLWp6dEpN?oc=5",
+   "outlet": "Berita Moneter"
   },
   "Inflation (since Prabowo took office)": {
    "now": 3.01,
@@ -64,11 +64,11 @@
    "outlet": "www.suaralandak.co.id"
   },
   "Foreign selling of stocks": {
-   "now": 98.0,
-   "date": "2026-11-19",
-   "headline": "Jual Bersih Asing Hampir Rp100 Triliun Sepanjang 2026, Saham Bank Paling Banyak Dilepas",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOdmRtNTNVS2xSOC1RdHNjQWNTcFJZcGdja2RRbXRiQWIxRWhwblRVMWdnWUlGV1JtM1Vodk5tNHdlV01yMVJ3SXBiSmF0NzA2VGVqWl9pX2dPM1h1RUNhcC04b3ZHOW9RaXM4ejExR3NCTlp3d3JLS0h2Z09kdTMzR1E4eGptQmVWTzZ3dkpabnRfYmVvRGlaYjBFLUt0VlpmN0lRbVhQX3l5ZXZTMVZITVhhSQ?oc=5",
-   "outlet": "Berita Moneter"
+   "now": 9.9,
+   "date": "2026-12-25",
+   "headline": "Saham BUMI Anjlok 65 Persen Sepanjang 2026, Asing Jual Bersih Rp9,9 Triliun",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNeFAyWWFNaVJ2MEZPcmJvUXVORnZpWjY5ZmxZVXFHSUs1cGppcVFUdU05MWZ3d3V2Q244LXB3eVhOMERLZlVoTUhqQXRJNmRSWVJMemVLX1ZjQmhXQ0xaMnJ3azk5cmMyVjU1LTd2VEthV1g2VjZKRnNRWW8zOGVCNFpIc2NqSnVreXRGSlE1UmpDNHhhb2ZGbFJn?oc=5",
+   "outlet": "Bewara"
   },
   "Sovereign rating": {
    "level": 1,
@@ -79,18 +79,18 @@
   },
   "Central bank financing the budget": {
    "level": 0,
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "headline": "",
    "url": "",
    "outlet": ""
   },
   "Capital controls or bank runs": {
    "level": 2,
-   "date": "2026-12-07",
-   "headline": "Pembatasan Penarikan Dana per Hari, OJK Desak MNC Bank Benahi Layanan",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNYzZyYTdSSUF4bXRPOHNRQUpjV3EzTjJ5dENxWGJRbWQycUZpdTBPRDhyZ1FLMFEtYXI5d0FLa0dfSWgtMjJLd21wdzMwdEhZR2VlTXV6eGNIdnZ5dXZMNjc1T1I3SUpHSWVCWmMxV0dSbnE0NjVkcDhrNzhjdGEtRzdRS2NkVGtQUVIwdm1VRWVxTG12YXZ4aFZvbXNYbjhMemFj?oc=5",
-   "outlet": "putraindonews"
+   "date": "2026-12-09",
+   "headline": "MNC Bank Batasi Penarikan Tunai ATM Rp 2 Juta Per Hari",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1oZ3VBQklDZkxiUUhKdlBxZ1ViV2otN001WTNZb25McU03R0hOOFV4b2Jjbnlxakw0eEtXd2tEMUpBMUJHQ3dOdU9UR3hlYjlWQUxmN0JCbm9TbnVHRzZnZC1seWdneHExY2ZjbVh0U1ZoZw?oc=5",
+   "outlet": "BeritaJejaring.co.id"
   }
  },
- "signals_updated": "2026-12-24T02:58:50+00:00"
+ "signals_updated": "2026-12-25T02:51:36+00:00"
 }
