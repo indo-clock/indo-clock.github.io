@@ -6,13 +6,13 @@
   "source": "ECB reference rate (Frankfurter)"
  },
  "ihsg": {
-  "value": 5189.21,
+  "value": 5192.27,
   "peak": 9134.7,
   "fall": 43.2,
-  "date": "2026-12-23",
+  "date": "2026-12-28",
   "source": "Yahoo Finance"
  },
- "updated": "2026-12-27T02:08:26+00:00",
+ "updated": "2026-12-28T02:32:57+00:00",
  "agencies": {
   "moodys": {
    "lvl": 1,
@@ -45,9 +45,9 @@
   "Fiscal deficit": {
    "now": 2.4,
    "date": "2026-12-22",
-   "headline": "Defisit APBN 2027 Dipatok 2,40 Persen PDB, BI dan Kemenkeu Siapkan Strategi",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQVDZCQU5ZU2RQQnFBVnI0bGFITzN0ZzY0NkdPX0IzTWw5UFZPSU1uRXhXd0ttbmFSZmhHTTlBRE85cm01czZ0ckF3VkVNZFJMSmx1OGlCTDdSbnpzT3E3RWZ2TWo3ZnlseDJyZXNXX0lyQjNQZmlHTW9hTXpMNUQ3NzEwYkZSV2V5QzVaNkREaWpBYlltcUZWRUVVS0lsbXMwNWRKSmdJWklUNklSeTFUVFRYM3ZuWk9UWDZxSmRTQ3ZpYzBP?oc=5",
-   "outlet": "Pikiran-Rakyat.com"
+   "headline": "Defisit APBN Dipatok 2,40 Persen PDB pada 2027",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdnlsR00zcUFReHl0WkY2bjlKbkxRR2Q3bEhPY2FHbGdPU2JNZ1JfaUMwU09IdmptNHFScHlwRGtudzdZTldTZmFndHA3dGhCbkxtdUNkbkFZSDF6czlSWUdXRmpqWm0tQnViQWdLQXhGZ3FPQWFxVUtXTDdlWkpOY0lsbGpjTU5hLU1TbUJkYlpDOVVralE0b1pvMlRuUGNBb3RON9IBowFBVV95cUxNU3k5WWVkWW0zTGFjcjctMnQ3ZXVOR1BIaXRteUh4YVFLcHBFWkp6OWtyTGxzYmU4bm96V1dnOVo3Z0xrY2h2ckRPbHVRZUFYTUxmclJPM2NiMC1haE9sM01iR3IzTklEN3lLREtlZFBSSUM1TmVMTTJ6ZkM5Y01aUkwzaGpQb2ZVRlFFRms5SWVBc2ZlZW5mMDhMMGlEbTg1d1dr?oc=5",
+   "outlet": "economy.okezone.com"
   },
   "Interest bill": {
    "now": 18.6,
@@ -79,7 +79,7 @@
   },
   "Central bank financing the budget": {
    "level": 0,
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "headline": "",
    "url": "",
    "outlet": ""
@@ -92,5 +92,5 @@
    "outlet": "Demokratis.co.id"
   }
  },
- "signals_updated": "2026-12-27T02:08:32+00:00"
+ "signals_updated": "2026-12-28T02:33:03+00:00"
 }
