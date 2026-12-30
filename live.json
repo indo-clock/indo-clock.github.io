@@ -1,18 +1,18 @@
 {
  "fx": {
-  "value": 18448.0,
-  "date": "2026-12-28",
-  "high": 18448.0,
+  "value": 18471.0,
+  "date": "2026-12-29",
+  "high": 18471.0,
   "source": "ECB reference rate (Frankfurter)"
  },
  "ihsg": {
-  "value": 5093.83,
+  "value": 5124.05,
   "peak": 9134.7,
-  "fall": 44.2,
-  "date": "2026-12-29",
+  "fall": 43.9,
+  "date": "2026-12-30",
   "source": "Yahoo Finance"
  },
- "updated": "2026-12-29T04:31:15+00:00",
+ "updated": "2026-12-30T03:10:30+00:00",
  "agencies": {
   "moodys": {
    "lvl": 1,
@@ -57,11 +57,11 @@
    "outlet": "gadget.qoo10.co.id"
   },
   "Government bond yield (10-year)": {
-   "now": 5.02,
-   "date": "2026-12-22",
-   "headline": "Yield UST 10 Tahun Tembus 5,02% — Alarm Baru bagi Rupiah",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNcFV5S1dSaVN1cHVBcFJLLWJiVzR1THUwLTV4SXRDNC1vaUVJMFJBbnN3TDBzLVhfTXdicl9idUYzOVJYMWRXZmlWM3RSSjJUb0tSMXFmWW5rTW8yQ2FDS0dRNkluTHlERmtLZmczYlUzbEEtbWhQWWhmcjh6UGFxY3lSVko0Sm00bXc?oc=5",
-   "outlet": "https://feedberry.com/"
+   "now": 8.117,
+   "date": "2026-12-28",
+   "headline": "SBN Hari Ini 28 Desember 2026: Yield 10 Tahun 8,117%, Selisih 311 Bps dari AS",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQUTBXbHAzdHJ6dllOWFliQnptZFp5bGlHVVl2RkV6RnNCR1ZtR05XX3FQMVMyOGZhOTJ0bW9WUjFKdTV2U2ZybXFnd1lvVS1FbFJXN2tBbEpYbkhaLThWajVtOG52Y3VkU1gyVnhZbTlHUFU2Y2pfZmNRT2lkdEtWTlcxWHNIME9QQ0VBanBteW9MTExrRjBIMjQ1cFRteDMxRXdiN0Y4MkFJNUNQTy1oZUs1VQ?oc=5",
+   "outlet": "Industry.co.id"
   },
   "Foreign selling of stocks": {
    "now": 9.9,
@@ -79,7 +79,7 @@
   },
   "Central bank financing the budget": {
    "level": 0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "headline": "",
    "url": "",
    "outlet": ""
@@ -92,5 +92,5 @@
    "outlet": "Demokratis.co.id"
   }
  },
- "signals_updated": "2026-12-29T04:31:22+00:00"
+ "signals_updated": "2026-12-30T03:10:36+00:00"
 }
