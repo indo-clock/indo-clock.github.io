@@ -1,18 +1,18 @@
 {
  "fx": {
-  "value": 18471.0,
-  "date": "2026-12-29",
-  "high": 18471.0,
+  "value": 18501.0,
+  "date": "2026-12-30",
+  "high": 18501.0,
   "source": "ECB reference rate (Frankfurter)"
  },
  "ihsg": {
-  "value": 5124.05,
+  "value": 5151.49,
   "peak": 9134.7,
-  "fall": 43.9,
+  "fall": 43.6,
   "date": "2026-12-30",
   "source": "Yahoo Finance"
  },
- "updated": "2026-12-30T03:10:30+00:00",
+ "updated": "2026-12-31T03:16:14+00:00",
  "agencies": {
   "moodys": {
    "lvl": 1,
@@ -44,10 +44,10 @@
   },
   "Fiscal deficit": {
    "now": 2.85,
-   "date": "2026-12-28",
-   "headline": "Pemerintah Masih Hitung Defisit APBN 2026, Target Sekitar 2,85% PDB - kumparan.com",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZHh0UFZSa1RxOExiZEFLaXQwY2U5VnFHa21TbnJrbEUxYjFBblhTVmxpVUNyNlFOemQ1TFJiYnI5dzh5NU92RTlmcG8xdnZsQXFNYkdjMDNGWFl1UDl4YkROYk9uLVB5UmJSdG5pRl9IckUyZ0UzanNYeDJ0QklfbVA3VmphRVlXQmdFcXhXY2VWRWFzcjV5NC1BWlhmRHAtTlY1aFF2VHVBSTlETHJ6TWhkUdIBuwFBVV95cUxQY1dqcnB6YUN0ZU52c3dhMXBpbEJQUUxSQ2wwbEpwNFpZMmVPdnJZYi1QUDVVUUZiYUlnUV9xX04yM3VHWVlzd1d2RWtGUkdIZnJZNmpEVmM5eTdsU19UQjZxQXlYNkhHeEt1NWxDRUU5WUQ1ZmZlY2JQNGNIcFVPUUpqcy1JczBzdXE1eFFqR0hEM0FIbng0di1wOUw0WVJ",
-   "outlet": "Kumparan.com"
+   "date": "2026-12-29",
+   "headline": "Pemerintah Bidik Defisit APBN 2026 Tetap di Sekitar 2,85 Persen PDB",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNdE1sNHpNdFo1VHNaQ2ljUHB4amxEcXdUbzhXSnRBcFp1NVRTdmoxVEFvNjlycDBOTmpUaDFnaGZnd1h5OUtaN1RsWDVzc2Y0ZXBXc1JtMzRzbklaUlFZbXJNNFVuUGdCMWZRbGEzVGp0SG4zUjFiQ2kwNUZEVFl1TS1iby1kZk9oVnVFUThvRjJzYW1uS2pud3JPRUVocjhsWUpYVXg2TkdSa2hBLV9xM0VYYWtyUG9rS2c?oc=5",
+   "outlet": "Jawa Pos"
   },
   "Interest bill": {
    "now": 18.6,
@@ -64,11 +64,11 @@
    "outlet": "Industry.co.id"
   },
   "Foreign selling of stocks": {
-   "now": 9.9,
-   "date": "2026-12-26",
-   "headline": "Asing Jual Bersih Saham BUMI Rp 9,9 Triliun Sepanjang 2026",
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE14V05GWEhSa2dUdFVHRU14aFUzMlo3ZENHQmJVVEdLdW5LNlF4MmNySXY2WGg0bzBwTjJudktTUFVHSzA0YWtoZnBLZjlsc0dQZlktT1hFQU5PZ1UxOTZtVXpuMA?oc=5",
-   "outlet": "CentralBatam"
+   "now": 103.94,
+   "date": "2026-12-30",
+   "headline": "IHSG Menguat 0,6%, Jual Bersih Asing Sepanjang 2026 Menyusut Jadi Rp103,94 Triliun",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOdUVpa1NPdFZXbnhFNjFnUnA3TXZuaC04bi0tV2ZnNENybzhnZ0ZhUk5qcmttLXBtem1aaTNoSE9nQnlpcGY4VTh0dENBZWpOQlJ1MXdzMDJLdnh1NUVkcFJLR3FxYVZZNnhUdlIxWHZEeDlRZ1J0bUJfLWdQUy1SZ0k0TFk3ZmZkZVpORXdNbFBnSDlMVE9jbjlCOWM0RkFIcDVuYk5MVERIcjhp?oc=5",
+   "outlet": "SWA.co.id"
   },
   "Sovereign rating": {
    "level": 1,
@@ -79,7 +79,7 @@
   },
   "Central bank financing the budget": {
    "level": 0,
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "headline": "",
    "url": "",
    "outlet": ""
@@ -92,5 +92,5 @@
    "outlet": "Demokratis.co.id"
   }
  },
- "signals_updated": "2026-12-30T03:10:36+00:00"
+ "signals_updated": "2026-12-31T03:16:21+00:00"
 }
