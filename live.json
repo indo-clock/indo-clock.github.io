@@ -1,8 +1,8 @@
 {
  "fx": {
-  "value": 18501.0,
-  "date": "2026-12-30",
-  "high": 18501.0,
+  "value": 18522.0,
+  "date": "2026-12-31",
+  "high": 18522.0,
   "source": "ECB reference rate (Frankfurter)"
  },
  "ihsg": {
@@ -12,7 +12,7 @@
   "date": "2026-12-30",
   "source": "Yahoo Finance"
  },
- "updated": "2026-12-31T03:16:14+00:00",
+ "updated": "2027-01-01T03:28:13+00:00",
  "agencies": {
   "moodys": {
    "lvl": 1,
@@ -92,5 +92,5 @@
    "outlet": "Demokratis.co.id"
   }
  },
- "signals_updated": "2026-12-31T03:16:21+00:00"
+ "signals_updated": "2027-01-01T03:30:37+00:00"
 }
