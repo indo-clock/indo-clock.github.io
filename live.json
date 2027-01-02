@@ -12,7 +12,7 @@
   "date": "2026-12-30",
   "source": "Yahoo Finance"
  },
- "updated": "2027-01-01T03:28:13+00:00",
+ "updated": "2027-01-02T03:00:07+00:00",
  "agencies": {
   "moodys": {
    "lvl": 1,
@@ -32,7 +32,7 @@
    "now": 4.5,
    "date": "2026-12-28",
    "headline": "Kekuatan Riil Cadangan Devisa Indonesia Cuma Cukup 4,5 Bulan Impor, Kok Bisa?",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVGhlY1F6Q0plbk8zQXdnNW9FeU90OTFFOVo4cVpYY1JzZWVXQjhvMjZ4ZTdxM0daWnRzTjJlZ2VxUERKaUJCRTlPUW9CQzBkOU5yM2FyckYweThicnJKR0ZxS0JjdVhTY2RHT2ZEQkhDVFczOFpqQXUzbml4Q29oS3phUDBTRWVvV09qd1RqLWZERDA0SnpranpiVzc0RURhb1A2RDVZMWpKZw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPMk1QcjZlSFlpUlQwYmdKRXRDaV9raVFIUmZiS0dFZm1GZU0xNEFzOWRFb1BQbGpEUjJTd1hod3ZDUG9qVVBwNm1DcTFwNkJTVTVTd3B2U2dGQ0FCQVJyM0RHUjRUZUR0a0xXOGNKdFVKOUpQcTg4M04yLUUwTXVrWTFRMDUySUQyYmliM3hYNklvZ2tkSUlpdFNDLWtYWE41YThlSmlOZnhJckc1X3dR?oc=5",
    "outlet": "Akurat.co"
   },
   "Inflation (since Prabowo took office)": {
@@ -64,11 +64,11 @@
    "outlet": "Industry.co.id"
   },
   "Foreign selling of stocks": {
-   "now": 103.94,
-   "date": "2026-12-30",
-   "headline": "IHSG Menguat 0,6%, Jual Bersih Asing Sepanjang 2026 Menyusut Jadi Rp103,94 Triliun",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOdUVpa1NPdFZXbnhFNjFnUnA3TXZuaC04bi0tV2ZnNENybzhnZ0ZhUk5qcmttLXBtem1aaTNoSE9nQnlpcGY4VTh0dENBZWpOQlJ1MXdzMDJLdnh1NUVkcFJLR3FxYVZZNnhUdlIxWHZEeDlRZ1J0bUJfLWdQUy1SZ0k0TFk3ZmZkZVpORXdNbFBnSDlMVE9jbjlCOWM0RkFIcDVuYk5MVERIcjhp?oc=5",
-   "outlet": "SWA.co.id"
+   "now": 103.0,
+   "date": "2026-12-31",
+   "headline": "Asing Jual Bersih Rp103 Triliun Sepanjang 2026, Hari Terakhir Beli Rp982 Miliar",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOZHVsM3FZYTBTWmpoN1o1dDNUM0lwTWp6TE5Jb0dWTmNud21IS1VGVDNNSm1FVWJ1LWRld2V0T0hLTTZGaDBuMnczSURNcWtWcEY2TUI1bEN4YmtELW9CN3YyZXlzNWJuLUdXRVV5UnRfWFp6SmE3NXNPOW5LQmlfVzVYMzIxT2pucTVOaEVRRjVkNDBJdm1vOUlFaGk0cEFVSUNRZnNESll5cmFMZ2pmZWR3STFtWHFNM0JGZjZ6SzV3NDZHT1ZOMHRXVWpkV2s?oc=5",
+   "outlet": "Jurnal Ngawi"
   },
   "Sovereign rating": {
    "level": 1,
@@ -79,7 +79,7 @@
   },
   "Central bank financing the budget": {
    "level": 0,
-   "date": "2026-12-31",
+   "date": "2027-01-02",
    "headline": "",
    "url": "",
    "outlet": ""
@@ -92,5 +92,5 @@
    "outlet": "Demokratis.co.id"
   }
  },
- "signals_updated": "2027-01-01T03:30:37+00:00"
+ "signals_updated": "2027-01-02T03:00:13+00:00"
 }
